@@ -18,6 +18,21 @@ function atualizarTopo() {
 window.addEventListener("scroll", atualizarTopo);
 atualizarTopo();
 
+// ---------- Modo claro e escuro ----------
+// O tema fica guardado no navegador (localStorage), então a escolha
+// continua da próxima vez que a pessoa abrir o site.
+document.getElementById("tema-botao").addEventListener("click", () => {
+  const html = document.documentElement;
+  const claro = html.dataset.tema !== "claro";
+
+  if (claro) html.dataset.tema = "claro";
+  else delete html.dataset.tema;
+
+  try {
+    localStorage.setItem("orka-tema", claro ? "claro" : "escuro");
+  } catch (e) {}
+});
+
 // ---------- Menu do celular ----------
 const menuBotao = document.getElementById("menu-botao");
 
