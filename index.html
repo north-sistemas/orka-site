@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,10 +33,9 @@
     <!-- Escolhe o tema antes de desenhar a página, para não piscar -->
     <script>
       try {
-        const salvo = localStorage.getItem("orka-tema");
-        const prefereClaro = window.matchMedia("(prefers-color-scheme: light)").matches;
-        if (salvo === "claro" || (!salvo && prefereClaro)) {
-          document.documentElement.dataset.tema = "claro";
+        // O padrão é o claro (com faixas escuras). Escuro só se a pessoa escolher.
+        if (localStorage.getItem("orka-tema") === "escuro") {
+          delete document.documentElement.dataset.tema;
         }
       } catch (e) {}
     </script>
@@ -44,7 +43,7 @@
 
   <body>
     <!-- ========== TOPO ========== -->
-    <header class="topo" id="topo">
+    <header class="topo escura" id="topo">
       <a href="#" class="logo" aria-label="ORKA, voltar ao início">
         <img class="so-escuro" src="img/logo-branca.svg" alt="ORKA" />
         <img class="so-claro" src="img/logo-oceano.svg" alt="ORKA" />
@@ -53,6 +52,7 @@
       <nav class="menu" id="menu">
         <a href="#como-funciona">Como funciona</a>
         <a href="#telas">O sistema</a>
+        <a href="#recursos">Recursos</a>
         <a href="#planos">Planos</a>
         <a href="#perguntas">Dúvidas</a>
         <a href="#contato">Contato</a>
@@ -74,7 +74,7 @@
 
     <main>
       <!-- ========== 01. HERO ========== -->
-      <section class="hero">
+      <section class="hero escura">
         <div class="aurora" aria-hidden="true">
           <span></span>
           <span></span>
@@ -172,7 +172,7 @@
       </section>
 
       <!-- ========== 03. COMO FUNCIONA ========== -->
-      <section class="secao" id="como-funciona">
+      <section class="secao clara" id="como-funciona">
         <div class="secao-topo revelar">
           <p class="secao-etiqueta">Como funciona</p>
           <h2>Três passos. Pedido andando.</h2>
@@ -265,9 +265,56 @@
         </div>
       </section>
 
-      <!-- ========== 05. ORIGEM ========== -->
+
+      <!-- ========== 05. RECURSOS ========== -->
+      <section class="secao escura recursos" id="recursos">
+        <div class="aurora aurora-baixa" aria-hidden="true"><span></span><span></span></div>
+
+        <div class="secao-topo revelar">
+          <p class="secao-etiqueta">Recursos</p>
+          <h2>Tudo que a sua produção precisa, <span>no mesmo lugar.</span></h2>
+        </div>
+
+        <!-- Abas: o JavaScript mostra só o grupo da aba escolhida -->
+        <div class="abas revelar" role="tablist">
+          <button class="aba ativa" data-aba="producao" role="tab">Produção</button>
+          <button class="aba" data-aba="gestao" role="tab">Gestão</button>
+          <button class="aba" data-aba="integracao" role="tab">Integração</button>
+        </div>
+
+        <div class="recursos-grupo ativo revelar" data-grupo="producao">
+          <span class="recurso">Código de barras em todas as etapas</span>
+          <span class="recurso">App da bancada no celular</span>
+          <span class="recurso">Aviso na hora que o pedido chega</span>
+          <span class="recurso">Distribuição de pedidos</span>
+          <span class="recurso">Balcão: passar o pedido para o próximo</span>
+          <span class="recurso">Controle de peso e material</span>
+          <span class="recurso">Revisão de qualidade</span>
+          <span class="recurso">Expedição</span>
+        </div>
+        <div class="recursos-grupo" data-grupo="gestao">
+          <span class="recurso">Painel em tempo real</span>
+          <span class="recurso">Modo TV para a fábrica</span>
+          <span class="recurso">Resumo do dia</span>
+          <span class="recurso">Pedidos parados e atrasados</span>
+          <span class="recurso">Histórico de cada pedido</span>
+          <span class="recurso">Metas das vendedoras</span>
+          <span class="recurso">Permissões por pessoa</span>
+          <span class="recurso">Telas da produção sem preços</span>
+        </div>
+        <div class="recursos-grupo" data-grupo="integracao">
+          <span class="recurso">Tiny (Olist)</span>
+          <span class="recurso recurso-breve">Bling · em breve</span>
+          <span class="recurso">Pedidos entram sozinhos</span>
+          <span class="recurso">Situação atualizada no ERP</span>
+          <span class="recurso">Observações escritas no ERP na hora</span>
+          <span class="recurso">Conferência entre sistema e ERP</span>
+        </div>
+      </section>
+
+      <!-- ========== 06. ORIGEM ========== -->
       <section class="secao origem">
-        <div class="origem-caixa revelar">
+        <div class="origem-caixa escura revelar">
           <div class="origem-marca" aria-hidden="true">
             <img class="so-escuro" src="img/montanha-branca.svg" alt="" />
             <img class="so-claro" src="img/montanha-oceano.svg" alt="" />
@@ -282,8 +329,8 @@
         </div>
       </section>
 
-      <!-- ========== 06. PLANOS ========== -->
-      <section class="secao" id="planos">
+      <!-- ========== 07. PLANOS ========== -->
+      <section class="secao clara" id="planos">
         <div class="secao-topo revelar">
           <p class="secao-etiqueta">Planos</p>
           <h2>Um plano para cada tamanho de operação.</h2>
@@ -330,6 +377,7 @@
               <li>Logo e cores da sua empresa</li>
               <li>Nome do sistema definido por você</li>
               <li>A marca ORKA sai da tela</li>
+              <li>Acesso antecipado aos recursos novos</li>
               <li>Atendimento prioritário</li>
             </ul>
             <p class="plano-preco">Investimento: consulte</p>
@@ -342,7 +390,7 @@
         </p>
       </section>
 
-      <!-- ========== 07. PERGUNTAS ========== -->
+      <!-- ========== 08. PERGUNTAS ========== -->
       <section class="secao perguntas" id="perguntas">
         <div class="secao-topo revelar">
           <p class="secao-etiqueta">Perguntas frequentes</p>
@@ -378,9 +426,9 @@
         </div>
       </section>
 
-      <!-- ========== 08. CONTATO ========== -->
+      <!-- ========== 09. CONTATO ========== -->
       <section class="secao contato" id="contato">
-        <div class="contato-caixa revelar">
+        <div class="contato-caixa escura revelar">
           <div class="contato-texto">
             <p class="secao-etiqueta">Contato</p>
             <h2>Vamos conhecer sua fábrica?</h2>
@@ -428,8 +476,8 @@
       </section>
     </main>
 
-    <!-- ========== 09. RODAPÉ ========== -->
-    <footer class="rodape">
+    <!-- ========== 10. RODAPÉ ========== -->
+    <footer class="rodape clara">
       <div class="rodape-grade">
         <div class="rodape-marca">
           <img class="so-escuro" src="img/logo-branca.svg" alt="ORKA" />
@@ -441,6 +489,7 @@
           <h4>Navegação</h4>
           <a href="#como-funciona">Como funciona</a>
           <a href="#telas">O sistema</a>
+          <a href="#recursos">Recursos</a>
           <a href="#planos">Planos</a>
           <a href="#perguntas">Dúvidas</a>
         </div>

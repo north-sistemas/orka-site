@@ -65,6 +65,21 @@ document.querySelectorAll(".revelar").forEach((bloco, i) => {
   observador.observe(bloco);
 });
 
+// ---------- Abas dos recursos ----------
+document.querySelectorAll(".aba").forEach((aba) => {
+  aba.addEventListener("click", () => {
+    document.querySelectorAll(".aba").forEach((a) => a.classList.remove("ativa"));
+    aba.classList.add("ativa");
+
+    document.querySelectorAll(".recursos-grupo").forEach((grupo) => {
+      // mostra só o grupo com o mesmo nome da aba (data-aba = data-grupo)
+      const mostrar = grupo.dataset.grupo === aba.dataset.aba;
+      grupo.classList.toggle("ativo", mostrar);
+      if (mostrar) grupo.classList.add("visivel");
+    });
+  });
+});
+
 // ---------- WhatsApp e formulário ----------
 function abrirConversa(texto) {
   if (WHATSAPP) {

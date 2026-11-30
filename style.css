@@ -26,6 +26,9 @@
   --sombra: rgba(0, 0, 0, 0.8);
   --luz: screen; /* como as faixas da aurora se misturam */
   --luz-forca: 1;
+  --faixa: #0f2427; /* fundo das seções "clara" */
+  --cartao-faixa: #14302f;
+  --sombra-cartao: none;
   --raio: 20px; /* cantos dos cartões */
   --largura: 1160px; /* largura máxima do conteúdo */
 }
@@ -46,12 +49,61 @@
   --sombra: rgba(11, 27, 30, 0.18);
   --luz: normal;
   --luz-forca: 0.55;
+  --faixa: #ffffff;
+  --cartao-faixa: #f4f7f6;
+  --sombra-cartao: 0 14px 34px -20px rgba(11, 27, 30, 0.28);
+}
+
+/* Faixa escura: usa as cores do tema escuro, mesmo no modo claro */
+.escura {
+  --fundo: #0b1b1e;
+  --cartao: #102629;
+  --texto: #f4f7f6;
+  --texto-2: rgba(244, 247, 246, 0.75);
+  --suave: #82939b;
+  --linha: rgba(244, 247, 246, 0.09);
+  --vidro: rgba(244, 247, 246, 0.04);
+  --vidro-2: rgba(244, 247, 246, 0.1);
+  --contorno: rgba(244, 247, 246, 0.22);
+  --destaque: #34d3b1;
+  --topo-rolou: rgba(11, 27, 30, 0.75);
+  --sombra: rgba(0, 0, 0, 0.8);
+  --luz: screen;
+  --luz-forca: 1;
+  --sombra-cartao: none;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* Faixa clara: um tom diferente do fundo, para separar as seções */
+.clara {
+  --cartao: var(--cartao-faixa);
+  background: var(--faixa);
+}
+
+/* O topo é escuro sobre o hero. No modo claro, ao rolar, ele fica claro. */
+.topo.escura {
+  background: transparent;
+}
+[data-tema="claro"] .topo.rolou {
+  --fundo: #f4f7f6;
+  --texto: #0b1b1e;
+  --suave: #5b6c73;
+  --linha: rgba(11, 27, 30, 0.1);
+  --vidro: rgba(11, 27, 30, 0.03);
+  --vidro-2: rgba(11, 27, 30, 0.07);
+  --topo-rolou: rgba(244, 247, 246, 0.85);
+  color: var(--texto);
 }
 
 /* Logo branca no escuro, logo escura no claro */
 .so-claro { display: none !important; }
 [data-tema="claro"] .so-claro { display: block !important; }
 [data-tema="claro"] .so-escuro { display: none !important; }
+.escura .so-claro { display: none !important; }
+.escura .so-escuro { display: block !important; }
+[data-tema="claro"] .topo.rolou .so-claro { display: block !important; }
+[data-tema="claro"] .topo.rolou .so-escuro { display: none !important; }
 
 * {
   margin: 0;
@@ -540,9 +592,9 @@ img {
 /* ---------- Seções (padrão) ---------- */
 
 .secao {
-  max-width: var(--largura);
-  margin: 0 auto;
-  padding: 72px 5%;
+  position: relative;
+  /* o fundo vai de ponta a ponta; o conteúdo fica no meio, até 1160px */
+  padding: 80px max(5%, calc((100% - var(--largura)) / 2));
 }
 
 .secao-topo {
@@ -571,6 +623,17 @@ img {
   margin-top: 16px;
   color: var(--suave);
   font-size: 17px;
+}
+
+/* Cartões com sombra suave no modo claro */
+.cartao,
+.passo,
+.tela,
+.plano,
+details,
+.painel-previa,
+.formulario {
+  box-shadow: var(--sombra-cartao);
 }
 
 /* ---------- Problema ---------- */
@@ -654,7 +717,7 @@ img {
 
 .passo {
   position: relative;
-  background: linear-gradient(180deg, var(--cartao), var(--fundo));
+  background: var(--cartao);
   border: 1px solid var(--linha);
   border-radius: var(--raio);
   padding: 32px 28px;
@@ -853,10 +916,108 @@ img {
   background: var(--vidro-2);
 }
 
+/* ---------- Recursos ---------- */
+
+.recursos {
+  overflow: hidden;
+  text-align: center;
+}
+
+.recursos > *:not(.aurora) {
+  position: relative;
+  z-index: 1;
+}
+
+.secao h2 span {
+  color: var(--destaque);
+}
+
+/* Aurora mais fraca, saindo de baixo */
+.aurora-baixa {
+  inset: auto 0 0 0;
+  height: 100%;
+  mask-image: linear-gradient(to top, black 10%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to top, black 10%, transparent 80%);
+}
+
+.aurora-baixa span:nth-child(1) { top: auto; bottom: -80px; opacity: 0.35; }
+.aurora-baixa span:nth-child(2) { top: auto; bottom: -40px; opacity: 0.25; }
+
+.abas {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  background: var(--vidro);
+  margin-bottom: 32px;
+}
+
+.aba {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--suave);
+  background: transparent;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.aba.ativa {
+  background: var(--aurora);
+  color: #0b1b1e;
+}
+
+.recursos-grupo {
+  display: none; /* só o grupo da aba escolhida aparece */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.recursos-grupo.ativo {
+  display: flex;
+}
+
+.recurso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  background: var(--vidro);
+}
+
+.recurso::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aurora);
+}
+
+.recurso-breve {
+  color: var(--suave);
+  border-style: dashed;
+}
+
+.recurso-breve::before {
+  background: var(--suave);
+}
+
 /* ---------- Origem ---------- */
 
 .origem-caixa {
   position: relative;
+  color: var(--texto);
   display: grid;
   grid-template-columns: 170px 1fr;
   gap: 56px;
@@ -864,7 +1025,7 @@ img {
   padding: 64px;
   border-radius: 28px;
   border: 1px solid var(--linha);
-  background: radial-gradient(ellipse at 0% 0%, rgba(52, 211, 177, 0.16), transparent 60%), var(--cartao);
+  background: radial-gradient(ellipse at 0% 0%, rgba(52, 211, 177, 0.22), transparent 60%), var(--fundo);
   overflow: hidden;
 }
 
@@ -927,10 +1088,10 @@ img {
 
 /* O plano do meio fica maior e com borda verde, para chamar atenção */
 .plano-destaque {
+  --sombra-cartao: 0 30px 80px -30px rgba(52, 211, 177, 0.45);
   border-color: rgba(52, 211, 177, 0.5);
   background: radial-gradient(ellipse at 50% 0%, rgba(52, 211, 177, 0.18), transparent 65%), var(--cartao);
   transform: scale(1.03);
-  box-shadow: 0 30px 80px -30px rgba(52, 211, 177, 0.35);
 }
 
 .plano-selo {
@@ -1061,7 +1222,8 @@ details p {
   padding: 64px;
   border-radius: 28px;
   border: 1px solid rgba(52, 211, 177, 0.25);
-  background: radial-gradient(ellipse at 100% 100%, rgba(52, 211, 177, 0.18), transparent 60%), var(--cartao);
+  background: radial-gradient(ellipse at 100% 100%, rgba(52, 211, 177, 0.25), transparent 60%),
+    radial-gradient(ellipse at 0% 0%, rgba(52, 211, 177, 0.12), transparent 50%), var(--fundo);
 }
 
 .contato-texto p:not(.secao-etiqueta) {
@@ -1156,7 +1318,6 @@ details p {
 
 .rodape {
   border-top: 1px solid var(--linha);
-  margin-top: 40px;
   padding: 56px 5% 28px;
 }
 
@@ -1292,7 +1453,7 @@ details p {
   .painel-etapas { grid-template-columns: repeat(2, 1fr); }
   .linha { grid-template-columns: 1fr auto; }
   .linha span:nth-child(2) { display: none; }
-  .secao { padding: 56px 5%; }
+  .secao { padding: 60px 5%; }
   .rodape-grade { grid-template-columns: 1fr; }
   .hero-botoes .botao { width: 100%; }
 }
