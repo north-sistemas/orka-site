@@ -21,3 +21,198 @@ h1 {
   font-family: "Sora", sans-serif;
   font-weight: 800;
 }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 6%;
+}
+
+.logo {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font: size 24px;
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+  color: var(--neblina);
+}
+
+nav a:hover {
+  color: var(--gelo);
+}
+
+.botao {
+  background: var(--aurora);
+  color: var(--oceano);
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 10px;
+}
+
+.botao-contorno {
+  background: transparent;
+  color: var(--gelo);
+  border: 1px solid var(--neblina);
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 6% 80px;
+  overflow: hidden;
+}
+
+.hero > *:not(.aurora) {
+  position: relative;
+  z-index: 1;
+}
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: surgir 2.5s ease-out forwards;
+  mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
+}
+
+.aurora span {
+  position: absolute;
+  width: 90%;
+  height: 38%;
+  border-radius: 50%;
+  filter: blur(70px);
+  mix-blend-mode: screen;
+}
+
+.aurora span:nth-child(1) {
+  background: #34d3b1;
+  top: 2%;
+  left: -20%;
+  opacity: 0.6;
+  animation: onda1 16s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(2) {
+  background: #7cf2d0;
+  top: 15%;
+  left: 20%;
+  opacity: 0.4;
+  animation: onda2 20s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(3) {
+  background: #12a88f;
+  top: -5%;
+  left: 35%;
+  opacity: 0.5;
+  animation: onda3 24s ease-in-out infinite alternate;
+}
+
+@keyframes surgir {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes onda1 {
+  from {
+    transform: translateX(-10%) rotate(-10deg);
+  }
+  to {
+    transform: translateX(20%) rotate(5deg) scaleY(1.3);
+  }
+}
+
+@keyframes onda2 {
+  from {
+    transform: translateX(15%) rotate(8deg) scaleX(0.8);
+  }
+  to {
+    transform: translateX(-15%) rotate(-6deg) scaleX(1.2);
+  }
+}
+
+@keyframes onda3 {
+  from {
+    transform: translateX(-5%) rotate(-4deg);
+  }
+  to {
+    transform: translateX(-30%) rotate(10deg) scaleY(1.4);
+  }
+}
+
+.hero h1,
+.hero p,
+.hero-botoes {
+  opacity: 0;
+  animation: subir 0.9s ease-out forwards;
+}
+
+.hero p {
+  animation-delay: 0.2s;
+}
+.hero-botoes {
+  animation-delay: 0.4s;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 {
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: var(--aurora);
+}
+
+.hero p {
+  color: var(--neblina);
+  font-size: 19px;
+  max-width: 560px;
+  margin: 24px auto 0;
+}
+
+.hero-botoes {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(52, 211, 177, 0.18),
+    transparent 70%
+  );
+  pointer-events: none;
+}
