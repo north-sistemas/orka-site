@@ -1,0 +1,23 @@
+:root {
+  --oceano: #0b1b1e;
+  --aurora: #34d3b1;
+  --gelo: #f4f7f6;
+  --neblina: #82939b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--oceano);
+  color: var(--gelo);
+}
+
+h1 {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+}
