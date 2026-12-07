@@ -1244,6 +1244,10 @@ details p {
   margin-top: 16px;
 }
 
+/* min-width 0: sem isso o conteúdo empurra a caixa para fora da tela no celular */
+.contato-caixa > * { min-width: 0; }
+.formulario input, .formulario select { min-width: 0; width: 100%; }
+
 .contato-canais {
   display: grid;
   gap: 12px;
@@ -1420,7 +1424,7 @@ details p {
   .plano-destaque,
   .plano-destaque.revelar.visivel { transform: none; }
   .origem-caixa,
-  .contato-caixa { grid-template-columns: 1fr; padding: 40px 28px; gap: 32px; }
+  .contato-caixa { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; gap: 32px; }
   .origem-marca { width: 120px; }
 }
 
@@ -1481,4 +1485,35 @@ details p {
     transition-duration: 0.01ms !important;
   }
   .revelar { opacity: 1; transform: none; }
+}
+
+/* ---------- Mascotes (Orki, a orca, e Alp, o alerta) ---------- */
+/* Ficam em cima do título de cada seção, flutuando de leve. */
+.mascote {
+  display: block;
+  width: 104px;
+  height: auto;
+  margin: 0 auto 6px;
+  animation: flutuar 5s ease-in-out infinite;
+}
+.mascote.so-claro, .mascote.so-escuro { margin-left: auto; margin-right: auto; }
+.formulario-topo { display: flex; align-items: center; gap: 10px; }
+.mascote-pequeno { width: 64px; margin: -8px 0 -8px -6px; animation-duration: 4s; }
+.rodape-orki { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--suave); max-width: 320px; }
+.mascote-rodape { width: 56px; margin: 0; flex: none; animation: respirar 4s ease-in-out infinite; }
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes respirar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@media (max-width: 600px) {
+  .mascote { width: 84px; }
+  .mascote-pequeno { width: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascote, .mascote-pequeno, .mascote-rodape { animation: none; }
 }
