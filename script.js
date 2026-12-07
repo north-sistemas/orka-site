@@ -3,9 +3,9 @@
 // =========================================================
 
 // Número do WhatsApp da ORKA, só números, com 55 e DDD. Ex.: "5516999998888".
-// Enquanto estiver vazio, o formulário e o botão abrem o e-mail.
-const WHATSAPP = "";
-const EMAIL = "contato@usaorka.com.br";
+// Se ficar vazio, o formulário e o botão abrem o e-mail.
+const WHATSAPP = "5516992407453";
+const EMAIL = "usaorka@gmail.com";
 
 // ---------- Topo muda quando a página rola ----------
 const topo = document.getElementById("topo");
