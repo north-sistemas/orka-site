@@ -82,6 +82,7 @@
       .linha > [data-p="enterprise"] { background: var(--alvo); box-shadow: inset 2px 0 var(--ac), inset -2px 0 var(--ac); }
       .cab.compacto .pra, .cab.compacto .preco-nota, .cab.compacto .selo, .cab.compacto .cab-nota { display: none; }
       .nome-col { align-self: end; padding: 0 0 22px 16px; }
+      .link-ac { color: var(--ac-texto); font-weight: 600; text-decoration: none; } .link-ac:hover { text-decoration: underline; }
       .cab-nota { font-size: 13px; color: var(--suave); line-height: 1.5; }
       /* Exclusive: cartão escuro, com o nome em degradê */
       .plano.premium { padding-top: 14px; color: #f4f7f6; }
@@ -142,8 +143,11 @@
       .topo-menu a { text-decoration: none; } .topo-menu a:hover, .topo-menu a[aria-current] { color: var(--texto); }
       .topo-menu a[aria-current] { font-weight: 600; }
       .topo-fim { justify-self: end; display: flex; align-items: center; gap: 10px; }
-      @media (max-width: 1080px) { .topo-menu { gap: 18px; } }
+      @media (max-width: 1180px) { .topo-menu { gap: 16px; } .cta-longo { display: none; } }
+      .cta-curto { display: none; } @media (min-width: 861px) and (max-width: 1180px) { .cta-curto { display: inline; } }
       @media (max-width: 860px) { .topo { grid-template-columns: 1fr auto; } .topo-menu { display: none; } }
+    
+      @media (min-width: 861px) and (max-width: 1000px) { .topo-fim .botao { display: none; } .topo { grid-template-columns: 1fr auto 1fr !important; } .topo-menu { gap: 14px; font-size: 13px; } }
     </style>
   </head>
   <body>
@@ -155,15 +159,16 @@
         <a href="/#telas">O sistema</a>
         <a href="/#recursos">Recursos</a>
         <a href="/compare" aria-current="page">Planos</a>
+        <a href="/novidades">Novidades</a>
         <a href="/#perguntas">Dúvidas</a>
       </nav>
-      <div class="topo-fim"><button type="button" class="tema-botao" id="tema-botao" aria-label="Trocar entre modo claro e escuro"><svg class="icone-lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icone-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a href="/#contato" class="botao botao-pequeno">Agendar demonstração</a></div>
+      <div class="topo-fim"><button type="button" class="tema-botao" id="tema-botao" aria-label="Trocar entre modo claro e escuro"><svg class="icone-lua" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icone-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a href="/#contato" class="botao botao-pequeno"><span class="cta-longo">Agendar demonstração</span><span class="cta-curto">Demonstração</span></a></div>
     </header>
 
     <main>
       <section class="abre">
         <h1>Compare os planos.</h1>
-        <p>Todos têm 30 dias grátis, sem cartão. Escolha o que sua fábrica precisa hoje e mude de plano quando quiser.</p>
+        <p>Todos têm 30 dias grátis, sem cartão. Escolha o que sua fábrica precisa hoje e mude de plano quando quiser. Quer saber o que vem por aí? <a href="/novidades" class="link-ac">Veja as novidades</a>.</p>
         <div class="ciclo" role="group" aria-label="Forma de pagamento">
           <button type="button" class="on" data-ciclo="mensal">Mensal</button>
           <button type="button" data-ciclo="anual">Anual <small>2 meses grátis</small></button>
@@ -191,6 +196,7 @@
 
       <section class="perg">
         <h2>Perguntas sobre os planos</h2>
+        <details><summary>O que quer dizer "em breve"?</summary><p>São recursos que estamos construindo agora. Veja a lista e os prazos na página de <a href="/novidades">novidades</a>. Clientes Enterprise e Exclusive recebem primeiro.</p></details>
         <details><summary>Preciso de cartão para testar?</summary><p>Não. Os 30 dias são grátis e sem cartão. No fim do teste, você escolhe o plano e a forma de pagamento: cartão, boleto ou Pix.</p></details>
         <details><summary>Posso mudar de plano depois?</summary><p>Sim, a qualquer momento. Subindo de plano, os recursos liberam na hora. Descendo, a mudança vale a partir da próxima cobrança.</p></details>
         <details><summary>E se eu cancelar?</summary><p>Você usa até o fim do período pago. Depois, seus dados ficam guardados por 30 dias, caso queira voltar sem perder nada.</p></details>
@@ -210,7 +216,7 @@
           { id: "enterprise", nome: "Enterprise", pra: "Tudo, com a marca da sua empresa.", mensal: 299, botao: "Testar grátis", alvo: true, selo: "Melhor escolha" },
           { id: "exclusive", nome: "Exclusive", pra: "A ORKA feita sob medida para você.", mensal: 907, botao: "Falar com a ORKA", premium: true, selo: "Sob medida", nota: "Implantação presencial inclusa" }
         ];
-        // Recursos: [nome, dica, essencial, pro, enterprise, exclusive]. true = tem, false = não tem, texto = o que vale.
+        // Recursos: [nome, dica, essencial, pro, enterprise, exclusive, "breve"]. true = tem, false = não tem, texto = o que vale. "breve" no fim = ainda vai ser lançado.
         var BR = '<span class="breve">em breve</span>';
         var RECURSOS = [
           ["Produção", [
@@ -230,35 +236,35 @@
             ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
             ["Metas e desempenho das vendedoras", "", false, true, true, true],
             ["Relatórios em PDF e planilha", "", "Básicos", true, true, true],
-            ["Relatórios montados para a sua operação", "", false, false, false, true],
-            ["Visão de todas as unidades juntas", "Compare as fábricas no mesmo painel", false, false, false, true]
+            ["Relatórios montados para a sua operação", "", false, false, false, true, "breve"],
+            ["Visão de todas as unidades juntas", "Compare as fábricas no mesmo painel", false, false, false, true, "breve"]
           ]],
           ["Pedidos", [
-            ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
-            ["Importação por planilha", "", true, true, true, true],
+            ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true, "breve"],
+            ["Importação por planilha", "", true, true, true, true, "breve"],
             ["Integração com Tiny (Olist)", "Os pedidos chegam sozinhos", false, true, true, true],
-            ["Integração com Bling", "", false, BR, BR, BR],
-            ["Integrações sob medida e API", "", false, false, false, true]
+            ["Integração com Bling", "", false, true, true, true, "breve"],
+            ["Integrações sob medida e API", "", false, false, false, true, "breve"]
           ]],
           ["Sua marca", [
-            ["Logo e cores da sua empresa", "", false, false, true, true],
-            ["Nome do sistema definido por você", "A marca ORKA sai da tela", false, false, true, true],
-            ["Ficha de impressão com a sua logo", "", false, false, true, true],
-            ["Endereço próprio", "sistema.suaempresa.com.br", false, false, true, true],
-            ["App no celular com o seu ícone", "", false, false, true, true],
+            ["Logo e cores da sua empresa", "", false, false, true, true, "breve"],
+            ["Nome do sistema definido por você", "A marca ORKA sai da tela", false, false, true, true, "breve"],
+            ["Ficha de impressão com a sua logo", "", false, false, true, true, "breve"],
+            ["Endereço próprio", "sistema.suaempresa.com.br", false, false, true, true, "breve"],
+            ["App no celular com o seu ícone", "", false, false, true, true, "breve"],
             ["Temas e cores de pedras para cada pessoa", "", true, true, true, true]
           ]],
           ["Equipe e segurança", [
             ["Pessoas usando", "", "Até 5", "Até 15", "Até 40", "Ilimitado"],
-            ["Unidades (fábricas)", "", "1", "1", "1", "Quantas precisar"],
+            ["Unidades (fábricas)", "Mais de uma unidade chega em breve", "1", "1", "Até 5", "Quantas precisar", "breve"],
             ["Permissões por pessoa", "Cada um vê só as telas dele", true, true, true, true],
-            ["Login com app autenticador", "", true, true, true, true],
+            ["Login com app autenticador", "", true, true, true, true, "breve"],
             ["Histórico de quem fez o quê", "", "30 dias", "1 ano", "Completo", "Completo"]
           ]],
           ["Atendimento", [
             ["Suporte", "", "E-mail", "WhatsApp", "WhatsApp prioritário", "Gerente de conta só seu"],
             ["Tempo de resposta", "", "Até 2 dias úteis", "No mesmo dia", "Até 2 horas", "Até 30 minutos"],
-            ["Implantação", "Ajuda para colocar a fábrica no sistema", "Guiada por vídeo", "Online", "Online, acompanhada", "Presencial"],
+            ["Implantação", "Presencial só na região de Franca (SP). No resto do Brasil, por chamada de vídeo", "Guiada por vídeo", "Online", "Online, acompanhada", "Presencial ou online, acompanhada"],
             ["Treinamento da equipe", "", false, "1 sessão", "Ilimitado", "Ilimitado"],
             ["Reunião de resultados", "Os números da fábrica revisados com você", false, false, "A cada 3 meses", "Todo mês"],
             ["Telas feitas sob medida", "Pensadas para o jeito da sua fábrica", false, false, false, true],
@@ -292,7 +298,7 @@
           RECURSOS.forEach(function (g) {
             h += '<section class="grupo"><h3>' + g[0] + "</h3>";
             g[1].forEach(function (r) {
-              h += '<div class="grade linha"><div class="nome-linha">' + r[0] + (r[1] ? '<span class="dica">' + r[1] + "</span>" : "") + "</div>";
+              h += '<div class="grade linha"><div class="nome-linha"><span>' + r[0] + (r[6] === "breve" ? BR : "") + "</span>" + (r[1] ? '<span class="dica">' + r[1] + "</span>" : "") + "</div>";
               PLANOS.forEach(function (p, i) { h += '<div data-p="' + p.id + '">' + celula(r[i + 2]) + "</div>"; });
               h += "</div>";
             });
@@ -329,6 +335,14 @@
         var cab = document.getElementById("cab"), corpoEl = document.getElementById("corpo");
         function rolou() { cab.classList.toggle("compacto", corpoEl.getBoundingClientRect().top < 160); }
         window.addEventListener("scroll", rolou, { passive: true }); rolou();
+      })();
+    </script>
+      <script>
+      // Menu sempre no meio: o lado da logo fica da mesma largura que o lado dos botões
+      (function () {
+        var topo = document.querySelector(".topo"), esq = topo.firstElementChild, dir = topo.lastElementChild;
+        function igualar() { esq.style.minWidth = ""; if (innerWidth > 1000) esq.style.minWidth = dir.getBoundingClientRect().width + "px"; }
+        addEventListener("resize", igualar); igualar(); if (document.fonts) document.fonts.ready.then(igualar);
       })();
     </script>
   </body>

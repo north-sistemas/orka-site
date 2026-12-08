@@ -263,3 +263,13 @@ if (grupoInicial) {
   }, { threshold: 0.3 });
   o.observe(grupoInicial);
 }
+
+// ---------- Menu sempre no meio ----------
+// O lado da logo fica com a mesma largura do lado dos botões.
+(function () {
+  const esq = topo.firstElementChild, dir = topo.querySelector(".topo-acoes");
+  if (!esq || !dir) return;
+  function igualar() { esq.style.minWidth = ""; if (innerWidth > 1000) esq.style.minWidth = dir.getBoundingClientRect().width + "px"; }
+  addEventListener("resize", igualar); igualar();
+  if (document.fonts) document.fonts.ready.then(igualar);
+})();

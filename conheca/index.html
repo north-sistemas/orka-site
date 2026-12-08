@@ -209,8 +209,11 @@
       .topo-menu a { text-decoration: none; } .topo-menu a:hover, .topo-menu a[aria-current] { color: var(--texto); }
       .topo-menu a[aria-current] { font-weight: 600; }
       .topo-fim { justify-self: end; }
-      @media (max-width: 1080px) { .topo-menu { gap: 18px; } }
+      @media (max-width: 1180px) { .topo-menu { gap: 16px; } .cta-longo { display: none; } }
+      .cta-curto { display: none; } @media (min-width: 861px) and (max-width: 1180px) { .cta-curto { display: inline; } }
       @media (max-width: 860px) { .topo { grid-template-columns: 1fr auto; } .topo-menu { display: none; } }
+    
+      @media (min-width: 861px) and (max-width: 1000px) { .topo-fim .botao { display: none; } .topo { grid-template-columns: 1fr auto 1fr !important; } .topo-menu { gap: 14px; font-size: 13px; } }
     </style>
   </head>
   <body>
@@ -222,9 +225,10 @@
         <a href="/#telas">O sistema</a>
         <a href="/#recursos">Recursos</a>
         <a href="/compare">Planos</a>
+        <a href="/novidades">Novidades</a>
         <a href="/#perguntas">Dúvidas</a>
       </nav>
-      <div class="topo-fim"><a href="/#contato" class="botao botao-pequeno">Agendar demonstração</a></div>
+      <div class="topo-fim"><a href="/#contato" class="botao botao-pequeno"><span class="cta-longo">Agendar demonstração</span><span class="cta-curto">Demonstração</span></a></div>
     </header>
 
     <main>
@@ -516,6 +520,14 @@
         // Relógio do Modo TV andando
         var rel = document.getElementById("relogio"), min = 39;
         setInterval(function () { min = (min + 1) % 60; rel.textContent = "11:" + String(min).padStart(2, "0"); }, 4000);
+      })();
+    </script>
+      <script>
+      // Menu sempre no meio: o lado da logo fica da mesma largura que o lado dos botões
+      (function () {
+        var topo = document.querySelector(".topo"), esq = topo.firstElementChild, dir = topo.lastElementChild;
+        function igualar() { esq.style.minWidth = ""; if (innerWidth > 1000) esq.style.minWidth = dir.getBoundingClientRect().width + "px"; }
+        addEventListener("resize", igualar); igualar(); if (document.fonts) document.fonts.ready.then(igualar);
       })();
     </script>
   </body>

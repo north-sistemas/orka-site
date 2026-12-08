@@ -1615,3 +1615,9 @@ details p {
 .conversa .balao-resposta { align-self: flex-end; }
 .ps-digitado:empty::before { content: "Peso, material, observação…"; color: var(--suave); font-weight: 500; }
 .passo.digitando .ps-digitado:empty::before { content: ""; }
+@media (min-width: 821px) and (max-width: 1180px) { .menu { gap: 16px; font-size: 13.5px; } }
+@media (min-width: 821px) and (max-width: 1000px) { .menu { gap: 12px; font-size: 13px; } }
+
+/* Menu sempre no meio: em telas médias o botão de demonstração sai do topo */
+@media (min-width: 821px) and (max-width: 1000px) { .topo-acoes .botao { display: none; } .topo { grid-template-columns: 1fr auto 1fr !important; } }
+@media (min-width: 821px) and (max-width: 1320px) { .cta-longo { display: none; } .cta-curto { display: inline; } }
