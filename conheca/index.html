@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conheça a ORKA | Controle de produção para fábricas</title>
+    <meta name="description" content="Conheça a ORKA em um minuto: como um pedido anda pela fábrica, o que o gestor vê e como o sistema avisa antes de atrasar." />
+    <meta name="theme-color" content="#071214" />
+    <meta property="og:title" content="Conheça a ORKA" />
+    <meta property="og:description" content="Bipou. Informou. Concluiu. O controle de produção feito dentro de uma fábrica em Franca, SP." />
+    <meta property="og:image" content="https://usaorka.com.br/img/compartilhar.jpg" />
+    <meta property="og:url" content="https://usaorka.com.br/conheca" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* =========================================================
+         ORKA · Conheça
+         Uma história que anda com a rolagem. Cada .cena é alta e
+         tem um palco preso na tela; o script põe em --p quanto da
+         cena já foi rolado (de 0 a 1) e o CSS usa isso para mexer
+         nas coisas.
+         ========================================================= */
+      :root {
+        --fundo: #071214;
+        --fundo-2: #0b1b1e;
+        --cartao: #102629;
+        --texto: #f4f7f6;
+        --texto-2: rgba(244, 247, 246, 0.72);
+        --suave: rgba(244, 247, 246, 0.45);
+        --linha: rgba(244, 247, 246, 0.1);
+        --ac: #34d3b1;
+        --alerta: #ff6b5e;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: var(--fundo); color: var(--texto); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      body { overflow-x: clip; }
+      img { display: block; max-width: 100%; height: auto; }
+      a { color: inherit; }
+      h1, h2, h3 { font-family: Sora, Inter, sans-serif; letter-spacing: -0.03em; line-height: 1.04; }
+
+      /* ---------- topo ---------- */
+      .topo { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 20px; height: 56px; padding: 0 clamp(16px, 4vw, 40px); background: rgba(7, 18, 20, 0.7); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--linha); }
+      .topo img { height: 22px; width: auto; }
+      .topo nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: var(--texto-2); }
+      .topo nav a { text-decoration: none; }
+      .topo nav a:hover { color: var(--texto); }
+      .botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 24px; border-radius: 999px; background: var(--ac); color: #071214; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+      .botao:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -12px var(--ac); }
+      .botao-pequeno { height: 34px; padding: 0 16px; font-size: 13px; color: #071214 !important; }
+      .botao-contorno { background: transparent; color: var(--texto); border: 1px solid rgba(244, 247, 246, 0.3); }
+      @media (max-width: 640px) { .topo nav a:not(.botao) { display: none; } }
+
+      /* ---------- cenas ---------- */
+      .cena { position: relative; height: var(--altura, 300vh); }
+      .palco { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 72px clamp(18px, 5vw, 64px) 32px; }
+      .centro { text-align: center; max-width: 980px; margin: 0 auto; }
+      .etiqueta { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ac); margin-bottom: 18px; }
+      .grande { font-size: clamp(44px, 9vw, 120px); font-weight: 800; }
+      .media { font-size: clamp(34px, 6vw, 76px); font-weight: 800; }
+      .texto { font-size: clamp(17px, 2vw, 22px); line-height: 1.5; color: var(--texto-2); max-width: 640px; margin: 22px auto 0; }
+      .verde { color: var(--ac); }
+
+      /* 1. Abertura: a pergunta some e entra a resposta */
+      .abre .pergunta { opacity: calc(1 - var(--p) * 2.4); transform: scale(calc(1 + var(--p) * 0.5)); filter: blur(calc(var(--p) * 18px)); }
+      .abre .resposta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20px; opacity: clamp(0, (var(--p) - 0.42) * 3, 1); transform: translateY(calc((1 - clamp(0, (var(--p) - 0.42) * 3, 1)) * 40px)); }
+      .abre .orca { width: clamp(90px, 14vw, 150px); margin-bottom: 26px; color: var(--ac); }
+      .abre .rolar { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--suave); opacity: calc(1 - var(--p) * 6); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .abre .rolar i { width: 22px; height: 34px; border: 2px solid var(--suave); border-radius: 12px; position: relative; }
+      .abre .rolar i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: var(--suave); animation: rodinha 1.6s infinite; }
+      @keyframes rodinha { 0% { opacity: 0; transform: translateY(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(9px); } }
+
+      /* 2. O caos: as mensagens chegam uma por uma */
+      .caos .palco { flex-direction: column; gap: 34px; }
+      .conversa { width: min(440px, 100%); display: flex; flex-direction: column; gap: 10px; }
+      .msg { max-width: 82%; padding: 11px 15px; border-radius: 18px 18px 18px 6px; background: #1d2c2f; font-size: 15.5px; line-height: 1.35; opacity: 0; transform: translateY(18px) scale(0.96); transition: opacity 0.35s, transform 0.35s; }
+      .msg small { display: block; font-size: 11.5px; color: var(--suave); margin-bottom: 2px; font-weight: 600; }
+      .msg.eu { align-self: flex-end; background: #155a4c; border-radius: 18px 18px 6px 18px; }
+      .msg.on { opacity: 1; transform: none; }
+      .caos h2 { text-align: center; opacity: clamp(0, (var(--p) - 0.72) * 5, 1); }
+
+      /* 3. Bipou, informou, concluiu: o pedido anda pela fábrica */
+      .anda .palco { flex-direction: column; gap: clamp(26px, 5vh, 50px); }
+      .palavras { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.35em; font-family: Sora, sans-serif; font-weight: 800; font-size: clamp(38px, 7.5vw, 104px); letter-spacing: -0.035em; line-height: 1.05; }
+      .palavras span { color: rgba(244, 247, 246, 0.14); transition: color 0.4s; }
+      .palavras span.on { color: var(--texto); }
+      .palavras span.on:last-child { color: var(--ac); }
+      .trilho { width: min(900px, 100%); }
+      .etapas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; position: relative; }
+      .etapa { text-align: center; font-size: 13px; color: var(--suave); padding-top: 26px; position: relative; transition: color 0.3s; }
+      .etapa::before { content: ""; position: absolute; top: 0; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--fundo); border: 2px solid rgba(244, 247, 246, 0.25); transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; }
+      .etapa.on { color: var(--texto); }
+      .etapa.on::before { background: var(--ac); border-color: var(--ac); box-shadow: 0 0 0 6px rgba(52, 211, 177, 0.18); }
+      .linha-trilho { position: absolute; top: 6px; left: 10%; right: 10%; height: 2px; background: rgba(244, 247, 246, 0.12); z-index: -1; }
+      .linha-trilho i { display: block; height: 100%; width: calc(var(--andou, 0) * 100%); background: var(--ac); transition: width 0.3s; }
+      .ficha { margin: 26px auto 0; width: min(420px, 100%); background: var(--cartao); border: 1px solid var(--linha); border-radius: 20px; padding: 16px 18px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+      .ficha b { font-family: Sora, sans-serif; font-size: 20px; }
+      .ficha .chip { justify-self: end; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(52, 211, 177, 0.15); color: var(--ac); }
+      .ficha .quem { grid-column: 1 / -1; font-size: 13.5px; color: var(--texto-2); }
+      .ficha .bip { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(52, 211, 177, 0.12); color: var(--ac); }
+
+      /* 4. O gestor vê tudo: o painel cresce até ocupar a tela */
+      .ve .palco { flex-direction: column; justify-content: flex-start; padding-top: clamp(84px, 12vh, 120px); }
+      .ve .centro { opacity: clamp(0, 1 - (var(--p) - 0.55) * 4, 1); }
+      .tela { margin-top: clamp(24px, 4vh, 44px); width: min(1180px, 100%); border-radius: 18px; overflow: hidden; border: 1px solid var(--linha); background: var(--fundo-2); box-shadow: 0 50px 120px -40px rgba(52, 211, 177, 0.25), 0 30px 80px -30px rgba(0, 0, 0, 0.9); transform: perspective(1400px) rotateX(calc((1 - min(var(--p) * 2.2, 1)) * 22deg)) scale(calc(0.72 + min(var(--p) * 2.2, 1) * 0.28)) translateY(calc(var(--p) * -6vh)); transform-origin: 50% 0; }
+      .tela-barra { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #0e2023; border-bottom: 1px solid var(--linha); }
+      .tela-barra i { width: 9px; height: 9px; border-radius: 50%; background: rgba(244, 247, 246, 0.18); }
+      .tela-barra span { margin: 0 auto; font-size: 11.5px; color: var(--suave); }
+      .tela img { width: 100%; height: auto; }
+
+      /* 5. Avisa antes de atrasar */
+      .avisa .palco { gap: clamp(24px, 6vw, 80px); }
+      .avisa .lado { max-width: 520px; }
+      .avisa .lado .texto { margin-left: 0; }
+      .alp { width: clamp(72px, 9vw, 120px); margin-bottom: 10px; transform: translateY(calc(sin(var(--p) * 6.28) * 8px)); }
+      .alertas { display: flex; flex-direction: column; gap: 12px; width: min(420px, 100%); }
+      .alerta { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--cartao); border: 1px solid var(--linha); font-size: 14.5px; opacity: 0; transform: translateX(40px); transition: opacity 0.4s, transform 0.4s; }
+      .alerta.on { opacity: 1; transform: none; }
+      .alerta em { font-style: normal; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255, 107, 94, 0.15); color: var(--alerta); flex: none; }
+      .alerta em.ok { background: rgba(52, 211, 177, 0.15); color: var(--ac); }
+      @media (max-width: 860px) { .avisa .palco { flex-direction: column; text-align: center; gap: 18px; justify-content: flex-start; padding-top: 76px; } .avisa .lado .texto { margin: 12px auto 0; font-size: 15.5px; } .alp { margin: 0 auto 6px; width: 64px; } .avisa .etiqueta { margin-bottom: 8px; } .alertas { gap: 8px; } .alerta { padding: 10px 12px; font-size: 13.5px; text-align: left; } }
+
+      /* 6. Modo TV */
+      .tv-moldura { width: min(980px, 100%); margin: clamp(22px, 4vh, 40px) auto 0; padding: 12px; border-radius: 22px; background: #050c0d; border: 1px solid var(--linha); box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9); transform: scale(calc(0.86 + min(var(--p) * 2, 1) * 0.14)); opacity: clamp(0, var(--p) * 4, 1); }
+      .tv { border-radius: 12px; background: var(--fundo-2); padding: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: left; }
+      .tv-topo { grid-column: 1 / -1; display: flex; justify-content: space-between; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(14px, 1.6vw, 18px); }
+      .tv-topo span { color: var(--ac); font-variant-numeric: tabular-nums; }
+      .col { background: var(--cartao); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+      .col b { font-size: 12px; color: var(--texto-2); display: flex; justify-content: space-between; }
+      .col p { font-size: 12px; padding: 8px; border-radius: 9px; background: rgba(244, 247, 246, 0.05); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .col p.tarde { background: rgba(255, 107, 94, 0.14); color: #ffb3ab; animation: pisca 1.8s infinite; }
+      @keyframes pisca { 50% { opacity: 0.55; } }
+      @media (max-width: 600px) { .tv { grid-template-columns: repeat(2, 1fr); } .col:nth-child(n + 4) { display: none; } }
+
+      /* 7. Do seu jeito: a cor muda com a rolagem */
+      .jeito .palco { flex-direction: column; transition: background 0.5s; background: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--cor, #34d3b1) 30%, transparent), transparent 60%); }
+      .jeito .media span { color: var(--cor, #34d3b1); transition: color 0.4s; }
+      .pedras { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+      .pedra { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 8px; border-radius: 999px; border: 1px solid var(--linha); font-size: 14px; color: var(--texto-2); transition: border-color 0.3s, color 0.3s, background 0.3s; }
+      .pedra i { width: 24px; height: 24px; border-radius: 50%; background: var(--c); }
+      .pedra.on { border-color: var(--c); color: var(--texto); background: color-mix(in srgb, var(--c) 14%, transparent); }
+
+      /* 8. Origem e convite (seções comuns, sem palco preso) */
+      .bloco { padding: clamp(90px, 16vh, 160px) clamp(18px, 5vw, 64px); text-align: center; }
+      .origem { background: linear-gradient(180deg, var(--fundo), var(--fundo-2)); }
+      .origem img { width: clamp(110px, 14vw, 160px); margin: 0 auto 22px; }
+      .convite { background: var(--fundo-2); }
+      .convite .botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+      .rodape { padding: 30px 20px 40px; text-align: center; font-size: 13px; color: var(--suave); background: var(--fundo-2); border-top: 1px solid var(--linha); }
+      .rodape a { color: var(--texto-2); }
+
+@media (max-width: 760px) { .ve .palco { justify-content: center; padding-top: 72px; } .ve .centro { opacity: 1; } .tela { transform: scale(calc(0.9 + min(var(--p) * 2.2, 1) * 0.1)); } }
+
+      /* Movimento reduzido: tudo aparece parado, sem palco preso */
+      @media (prefers-reduced-motion: reduce) {
+        .cena { height: auto; }
+        .palco { position: relative; height: auto; min-height: 100vh; }
+        .cena, .cena * { --p: 1 !important; transition: none !important; animation: none !important; }
+        .abre .pergunta { display: none; }
+        .abre .resposta { position: relative; }
+        .msg, .alerta { opacity: 1; transform: none; }
+        .palavras span { color: var(--texto); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topo">
+      <a href="/" aria-label="ORKA, página inicial"><img src="/img/logo-branca.svg" alt="ORKA" width="96" height="22" /></a>
+      <nav>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/#planos">Planos</a>
+        <a href="/#contato" class="botao botao-pequeno">Agendar demonstração</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. Abertura -->
+      <section class="cena abre" style="--altura: 220vh">
+        <div class="palco">
+          <h1 class="grande pergunta">Cadê esse pedido?</h1>
+          <div class="resposta">
+            <svg class="orca" viewBox="150 280 720 470" fill="currentColor" aria-hidden="true"><path id="orca" d="" /></svg>
+            <h2 class="media">Com a ORKA,<br /><span class="verde">você sabe.</span></h2>
+            <p class="texto">O controle de produção que mostra onde cada pedido está, com quem e o que vai atrasar.</p>
+          </div>
+          <p class="rolar"><i></i>Role para conhecer</p>
+        </div>
+      </section>
+
+      <!-- 2. O caos de hoje -->
+      <section class="cena caos" style="--altura: 260vh">
+        <div class="palco">
+          <div class="conversa" aria-label="Exemplo de conversa da fábrica sem controle">
+            <p class="msg" data-de="0.06"><small>Cliente</small>Oi! Minha aliança fica pronta quando?</p>
+            <p class="msg eu" data-de="0.16">Vou ver com a produção e já te falo.</p>
+            <p class="msg" data-de="0.26"><small>Produção</small>Acho que tá com o Dener</p>
+            <p class="msg" data-de="0.36"><small>Dener</small>Comigo não, já mandei pra revisão</p>
+            <p class="msg" data-de="0.46"><small>Revisão</small>Não chegou aqui não 🤔</p>
+            <p class="msg" data-de="0.56"><small>Cliente</small>Já faz uma semana…</p>
+          </div>
+          <h2 class="media">Toda fábrica já <span class="verde">viveu isso.</span></h2>
+        </div>
+      </section>
+
+      <!-- 3. O pedido anda -->
+      <section class="cena anda" style="--altura: 340vh">
+        <div class="palco">
+          <div class="palavras" aria-label="Bipou. Informou. Concluiu.">
+            <span data-de="0.08">Bipou.</span><span data-de="0.3">Informou.</span><span data-de="0.52">Concluiu.</span>
+          </div>
+          <div class="trilho">
+            <div class="etapas">
+              <div class="linha-trilho"><i></i></div>
+              <div class="etapa">Separação</div><div class="etapa">Produção</div><div class="etapa">Bancada</div><div class="etapa">Revisão</div><div class="etapa">Pronto</div>
+            </div>
+            <div class="ficha" aria-live="polite">
+              <span class="bip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M17 5v14M20 5v14" /></svg></span>
+              <b>#1823</b><span class="chip" id="chip">Separação</span>
+              <span class="quem" id="quem">Aliança Mavie 3mm · liberada para produção às 09:12</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. O gestor vê tudo -->
+      <section class="cena ve" style="--altura: 260vh">
+        <div class="palco">
+          <div class="centro">
+            <span class="etiqueta">Painel do gestor</span>
+            <h2 class="media">O gestor vê tudo.<br /><span class="verde">Em tempo real.</span></h2>
+          </div>
+          <figure class="tela">
+            <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span>app.usaorka.com.br · Painel do gestor</span></div>
+            <img src="/img/painel-gestor.jpg" width="1920" height="1040" loading="lazy" alt="Painel do gestor da ORKA com pedidos em produção, em revisão, prontos, alertas e gráfico de produção por dia" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5. Avisa antes de atrasar -->
+      <section class="cena avisa" style="--altura: 240vh">
+        <div class="palco">
+          <div class="lado">
+            <img class="alp" src="/img/mascotes/alp-alerta-aurora.png" alt="" aria-hidden="true" width="512" height="512" loading="lazy" />
+            <span class="etiqueta">Alertas</span>
+            <h2 class="media">Ele avisa antes de <span class="verde">atrasar.</span></h2>
+            <p class="texto">Pedido parado, prazo vencendo, peça que saiu sem passar pela revisão. O gestor fica sabendo na hora, e às 18h recebe o resumo do dia no celular.</p>
+          </div>
+          <div class="alertas">
+            <p class="alerta" data-de="0.12"><em>Parado</em>#1823 parado há 2 dias na bancada</p>
+            <p class="alerta" data-de="0.26"><em>Vence hoje</em>#1831 Solitário Astrid, com o Bruno</p>
+            <p class="alerta" data-de="0.4"><em>Atenção</em>#1840 saiu da produção sem revisão</p>
+            <p class="alerta" data-de="0.54"><em class="ok">Resumo</em>18 prontos, 14 em revisão e 9 urgentes hoje</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Modo TV -->
+      <section class="cena tvc" style="--altura: 200vh">
+        <div class="palco" style="flex-direction: column">
+          <div class="centro">
+            <span class="etiqueta">Modo TV</span>
+            <h2 class="media">Na parede da fábrica.</h2>
+            <p class="texto">Uma TV mostra a produção para todo mundo. Os atrasados piscam, e ninguém precisa perguntar.</p>
+          </div>
+          <div class="tv-moldura" aria-hidden="true">
+            <div class="tv">
+              <div class="tv-topo"><b>Produção agora</b><span id="relogio">11:39</span></div>
+              <div class="col"><b>Separação <span>4</span></b><p>#1842 Lucas F.</p><p>#1851 Thiago C.</p><p>#1860 Rodrigo N.</p></div>
+              <div class="col"><b>Produção <span>6</span></b><p class="tarde">#1823 Mariana S.</p><p>#1845 Ana Clara</p><p>#1853 Juliana P.</p></div>
+              <div class="col"><b>Revisão <span>3</span></b><p class="tarde">#1847 Pedro H.</p><p>#1840 Beatriz A.</p><p>#1858 Larissa M.</p></div>
+              <div class="col"><b>Pronto <span>3</span></b><p>#1850 Gabriela M.</p><p>#1855 Fernanda D.</p><p>#1863 Vinícius A.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Do seu jeito -->
+      <section class="cena jeito" style="--altura: 240vh">
+        <div class="palco">
+          <div class="centro">
+            <span class="etiqueta">Personalização</span>
+            <h2 class="media">Com a cara da <span>sua empresa.</span></h2>
+            <p class="texto">Cada pessoa escolhe o tema e a cor. No plano Enterprise, o sistema leva o nome, a logo e as cores da sua marca.</p>
+            <div class="pedras">
+              <span class="pedra" style="--c: #34d3b1"><i></i>Turmalina</span>
+              <span class="pedra" style="--c: #4c8dff"><i></i>Safira</span>
+              <span class="pedra" style="--c: #9b7bff"><i></i>Ametista</span>
+              <span class="pedra" style="--c: #e8a33a"><i></i>Citrino</span>
+              <span class="pedra" style="--c: #f0705a"><i></i>Coral</span>
+              <span class="pedra" style="--c: #e2475f"><i></i>Rubi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Origem -->
+      <section class="bloco origem">
+        <img src="/img/mascotes/orki-comemorando.png" alt="" aria-hidden="true" width="512" height="512" loading="lazy" />
+        <span class="etiqueta">De onde veio</span>
+        <h2 class="media">Nasceu dentro de uma fábrica.</h2>
+        <p class="texto">A ORKA começou como o sistema de uma fábrica de joias em Franca, SP. Cada tela foi testada no chão de fábrica, com pedido de verdade e prazo de verdade, antes de chegar até você.</p>
+      </section>
+
+      <!-- 9. Convite -->
+      <section class="bloco convite">
+        <h2 class="grande" style="font-size: clamp(40px, 7vw, 92px)">Bipou. Informou.<br /><span class="verde">Concluiu.</span></h2>
+        <p class="texto">Veja a ORKA funcionando com os pedidos da sua fábrica.</p>
+        <div class="botoes">
+          <a href="/#contato" class="botao">Agendar demonstração</a>
+          <a href="/#topo" class="botao botao-contorno">Mexer no painel de exemplo</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      ORKA · Controle de produção para fábricas · <a href="/">usaorka.com.br</a>
+    </footer>
+
+    <script>
+      (function () {
+        // Orca oficial: reaproveita o desenho da demo do site para não duplicar
+        fetch("/demo.js").then(function (r) { return r.text(); }).then(function (t) {
+          var m = t.match(/const ORCA = "([^"]+)"/); if (m) document.getElementById("orca").setAttribute("d", m[1]);
+        }).catch(function () {});
+
+        var cenas = [].slice.call(document.querySelectorAll(".cena"));
+        var ETAPAS = [
+          ["Separação", "Aliança Mavie 3mm · liberada para produção às 09:12"],
+          ["Produção", "Distribuída para o Dener às 10:40"],
+          ["Bancada", "Recebida na bancada do Dener às 11:05"],
+          ["Revisão", "Terminada na bancada · 4,8 g · 16:22"],
+          ["Pronto", "Revisão aprovada às 09:48 · pronta para enviar"],
+        ];
+        var CORES = ["#34d3b1", "#4c8dff", "#9b7bff", "#e8a33a", "#f0705a", "#e2475f"];
+        var ultimaEtapa = -1;
+
+        function progresso(c) {
+          var r = c.getBoundingClientRect(), total = c.offsetHeight - window.innerHeight;
+          return total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
+        }
+        function ligar(c, p) {
+          c.querySelectorAll("[data-de]").forEach(function (el) { el.classList.toggle("on", p >= parseFloat(el.dataset.de)); });
+        }
+        function quadro() {
+          cenas.forEach(function (c) {
+            var r = c.getBoundingClientRect();
+            if (r.bottom < -50 || r.top > window.innerHeight + 50) return; // fora da tela: não gasta
+            var p = progresso(c);
+            c.style.setProperty("--p", p.toFixed(4));
+            ligar(c, p);
+            if (c.classList.contains("anda")) {
+              var k = Math.max(0, Math.min(4, Math.floor((p - 0.08) / 0.15)));
+              if (p < 0.08) k = 0;
+              c.style.setProperty("--andou", k / 4);
+              c.querySelectorAll(".etapa").forEach(function (e, i) { e.classList.toggle("on", i <= k); });
+              if (k !== ultimaEtapa) { ultimaEtapa = k; document.getElementById("chip").textContent = ETAPAS[k][0]; document.getElementById("quem").textContent = ETAPAS[k][1]; }
+            }
+            if (c.classList.contains("jeito")) {
+              var j = Math.min(CORES.length - 1, Math.floor(p * CORES.length));
+              c.style.setProperty("--cor", CORES[j]);
+              c.querySelectorAll(".pedra").forEach(function (e, i) { e.classList.toggle("on", i === j); });
+            }
+          });
+          pedido = false;
+        }
+        var pedido = false;
+        function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
+        window.addEventListener("scroll", pedir, { passive: true });
+        window.addEventListener("resize", pedir);
+        quadro();
+
+        // Relógio do Modo TV andando
+        var rel = document.getElementById("relogio"), min = 39;
+        setInterval(function () { min = (min + 1) % 60; rel.textContent = "11:" + String(min).padStart(2, "0"); }, 4000);
+      })();
+    </script>
+  </body>
+</html>
