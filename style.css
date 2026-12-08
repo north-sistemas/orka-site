@@ -1520,3 +1520,9 @@ details p {
 
 /* Quadro da demonstração: no celular o endereço some para o selo caber */
 @media (max-width: 600px) { .painel-previa .painel-endereco { display: none; } }
+
+/* Preço e link de comparar planos */
+.plano-preco small { font-size: 0.55em; font-weight: 500; opacity: 0.7; margin-left: 2px; }
+.planos-comparar { display: inline-block; margin-left: 6px; color: var(--destaque); font-weight: 600; text-decoration: none; }
+.planos-comparar:hover { text-decoration: underline; }
+.planos .plano-preco { font-family: Sora, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--texto); }

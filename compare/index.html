@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compare os planos | ORKA</title>
+    <meta name="description" content="Compare os planos da ORKA lado a lado: Essencial, Pro, Enterprise e Corporativo. 30 dias grátis em qualquer plano." />
+    <meta name="theme-color" content="#071214" />
+    <meta property="og:title" content="Compare os planos da ORKA" />
+    <meta property="og:description" content="Essencial, Pro, Enterprise e Corporativo lado a lado. 30 dias grátis." />
+    <meta property="og:image" content="https://usaorka.com.br/img/compartilhar.jpg" />
+    <meta property="og:url" content="https://usaorka.com.br/compare" />
+    <link rel="icon" href="/img/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* =========================================================
+         ORKA · Compare os planos
+         Os planos e os recursos ficam na lista PLANOS e RECURSOS
+         no fim da página: mudar preço ou recurso é só mexer lá.
+         ========================================================= */
+      :root {
+        --fundo: #071214; --fundo-2: #0b1b1e; --cartao: #102629;
+        --texto: #f4f7f6; --texto-2: rgba(244, 247, 246, 0.72); --suave: rgba(244, 247, 246, 0.45);
+        --linha: rgba(244, 247, 246, 0.1); --ac: #34d3b1;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: var(--fundo); color: var(--texto); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-padding-top: 140px; }
+      body { overflow-x: clip; }
+      a { color: inherit; }
+      h1, h2, h3 { font-family: Sora, Inter, sans-serif; letter-spacing: -0.03em; }
+      .topo { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 20px; height: 56px; padding: 0 clamp(16px, 4vw, 40px); background: rgba(7, 18, 20, 0.78); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--linha); }
+      .topo img { height: 22px; width: auto; display: block; }
+      .topo nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: var(--texto-2); }
+      .topo nav a { text-decoration: none; } .topo nav a:hover { color: var(--texto); }
+      .botao { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ac); color: #071214; font-weight: 600; font-size: 14.5px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
+      .botao:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -12px var(--ac); }
+      .botao-contorno { background: transparent; color: var(--texto); border: 1px solid rgba(244, 247, 246, 0.3); }
+      .botao-pequeno { height: 34px; padding: 0 16px; font-size: 13px; }
+      @media (max-width: 640px) { .topo nav a:not(.botao) { display: none; } }
+
+      main { max-width: 1160px; margin: 0 auto; padding: 120px clamp(16px, 4vw, 32px) 80px; }
+      .abre { text-align: center; margin-bottom: 48px; }
+      .abre h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 800; line-height: 1.04; }
+      .abre p { margin: 18px auto 0; max-width: 620px; font-size: clamp(16px, 2vw, 20px); color: var(--texto-2); line-height: 1.5; }
+      .ciclo { display: inline-flex; margin-top: 28px; padding: 4px; border-radius: 999px; background: var(--cartao); border: 1px solid var(--linha); }
+      .ciclo button { border: 0; background: none; color: var(--texto-2); font: 600 14px Inter, sans-serif; height: 38px; padding: 0 18px; border-radius: 999px; cursor: pointer; }
+      .ciclo button.on { background: var(--texto); color: #071214; }
+      .ciclo small { color: var(--ac); font-weight: 700; margin-left: 4px; }
+      .ciclo button.on small { color: #0a7d66; }
+
+      /* grade: 1 coluna de nomes + 4 planos (no celular, 2 planos escolhidos) */
+      .grade { display: grid; grid-template-columns: minmax(180px, 1.15fr) repeat(4, minmax(0, 1fr)); }
+      .cab { position: sticky; top: 56px; z-index: 20; background: var(--fundo); padding-top: 14px; }
+      .cab.compacto { border-bottom: 1px solid var(--linha); box-shadow: 0 16px 24px -16px rgba(0, 0, 0, 0.6); }
+      .cab .grade { align-items: end; }
+      .plano { padding: 0 12px 18px; text-align: center; position: relative; }
+      .plano .selo { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #071214; background: var(--ac); padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+      .plano .selo.vazio { visibility: hidden; }
+      .plano h2 { font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; }
+      .plano .pra { font-size: 13.5px; color: var(--texto-2); margin-top: 6px; min-height: 2.6em; line-height: 1.35; }
+      .preco { margin: 12px 0 4px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.03em; }
+      .preco small { font: 500 14px Inter, sans-serif; color: var(--suave); letter-spacing: 0; }
+      .preco-nota { font-size: 12.5px; color: var(--suave); min-height: 1.4em; }
+      .plano .botao { margin-top: 14px; width: 100%; max-width: 200px; }
+      .plano.alvo::before { content: ""; position: absolute; inset: 0 0 0 0; border-radius: 20px 20px 0 0; background: linear-gradient(180deg, rgba(52, 211, 177, 0.14), rgba(52, 211, 177, 0.06)); border: 1px solid rgba(52, 211, 177, 0.35); border-bottom: 0; z-index: -1; pointer-events: none; }
+      .plano.alvo { padding-top: 14px; }
+      .linha > [data-p="enterprise"] { background: rgba(52, 211, 177, 0.06); box-shadow: inset 1px 0 rgba(52, 211, 177, 0.35), inset -1px 0 rgba(52, 211, 177, 0.35); }
+      .cab.compacto .pra, .cab.compacto .preco-nota, .cab.compacto .selo { display: none; }
+      .cab.compacto .preco { font-size: 20px; margin: 4px 0 0; }
+      .cab.compacto .plano .botao { height: 32px; margin-top: 8px; font-size: 12.5px; }
+      .cab.compacto .plano h2 { font-size: 18px; }
+      .escolha { display: none; }
+
+      .corpo { position: relative; z-index: 1; }
+      .grupo { margin-top: 44px; }
+      .grupo h3 { font-size: 22px; font-weight: 700; padding: 0 0 14px; border-bottom: 1px solid var(--linha); }
+      .linha { border-bottom: 1px solid var(--linha); }
+      .linha > div { padding: 18px 12px; font-size: 15px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--texto); line-height: 1.35; }
+      .linha > div:first-child { flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; color: var(--texto-2); padding-left: 0; }
+      .linha .dica { display: block; font-size: 12.5px; color: var(--suave); margin-top: 3px; }
+      .sim { width: 26px; height: 26px; border-radius: 50%; background: rgba(52, 211, 177, 0.16); color: var(--ac); display: inline-grid; place-items: center; }
+      .nao { width: 18px; height: 2px; border-radius: 2px; background: var(--suave); opacity: 0.5; display: inline-block; }
+      .breve { font-size: 11px; font-weight: 700; color: var(--ac); border: 1px solid rgba(52, 211, 177, 0.4); padding: 2px 7px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+
+      .fim { text-align: center; margin-top: 80px; padding: 56px 24px; border-radius: 28px; background: var(--fundo-2); border: 1px solid var(--linha); }
+      .fim h2 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; }
+      .fim p { color: var(--texto-2); margin: 14px auto 26px; max-width: 560px; line-height: 1.5; }
+      .fim .botoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .perg { max-width: 760px; margin: 72px auto 0; }
+      .perg h2 { font-size: 28px; margin-bottom: 18px; }
+      .perg details { border-bottom: 1px solid var(--linha); padding: 18px 0; }
+      .perg summary { cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+      .perg summary::after { content: "+"; color: var(--ac); font-size: 22px; line-height: 1; }
+      .perg details[open] summary::after { content: "–"; }
+      .perg p { color: var(--texto-2); margin-top: 10px; line-height: 1.55; }
+      .rodape { padding: 30px 20px 40px; text-align: center; font-size: 13px; color: var(--suave); border-top: 1px solid var(--linha); }
+
+      /* Celular: compara 2 planos, escolhidos nas caixinhas (igual à Apple) */
+      @media (max-width: 760px) {
+        .grade { grid-template-columns: 1fr 1fr; }
+        .grade > .nome-col { display: none; }
+        .grade > [data-p]:not(.ver) { display: none; }
+        .linha { grid-template-columns: 1fr 1fr; }
+        .linha > div:first-child { grid-column: 1 / -1; align-items: center; text-align: center; padding: 16px 0 0; font-size: 14px; }
+        .linha > div:first-child .dica { display: none; }
+        .linha > div { padding: 10px 8px 16px; font-size: 14px; }
+        .escolha { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+        .escolha select { appearance: none; -webkit-appearance: none; height: 42px; border-radius: 999px; border: 1px solid var(--linha); background: var(--cartao) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f4f7f6' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--texto); font: 600 14px Inter, sans-serif; padding: 0 34px 0 16px; }
+        .plano { padding: 0 6px 14px; }
+        .plano .pra { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topo">
+      <a href="/" aria-label="ORKA, página inicial"><img src="/img/logo-branca.svg" alt="ORKA" width="96" height="22" /></a>
+      <nav>
+        <a href="/conheca">Conheça</a>
+        <a href="/#planos">Planos</a>
+        <a href="/#contato" class="botao botao-pequeno">Agendar demonstração</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="abre">
+        <h1>Compare os planos.</h1>
+        <p>Todos têm 30 dias grátis, sem cartão. Escolha o que sua fábrica precisa hoje e mude de plano quando quiser.</p>
+        <div class="ciclo" role="group" aria-label="Forma de pagamento">
+          <button type="button" class="on" data-ciclo="mensal">Mensal</button>
+          <button type="button" data-ciclo="anual">Anual <small>2 meses grátis</small></button>
+        </div>
+      </section>
+
+      <div class="cab" id="cab">
+        <div class="escolha">
+          <select id="esc1" aria-label="Primeiro plano para comparar"></select>
+          <select id="esc2" aria-label="Segundo plano para comparar"></select>
+        </div>
+        <div class="grade" id="planos"></div>
+      </div>
+
+      <div class="corpo" id="corpo"></div>
+
+      <section class="fim">
+        <h2>Teste 30 dias com os seus pedidos.</h2>
+        <p>Sem cartão de crédito. A gente ajuda a colocar a sua fábrica no sistema e você decide o plano no fim do teste.</p>
+        <div class="botoes">
+          <a href="/#contato" class="botao">Começar o teste grátis</a>
+          <a href="/conheca" class="botao botao-contorno">Conhecer a ORKA</a>
+        </div>
+      </section>
+
+      <section class="perg">
+        <h2>Perguntas sobre os planos</h2>
+        <details><summary>Preciso de cartão para testar?</summary><p>Não. Os 30 dias são grátis e sem cartão. No fim do teste, você escolhe o plano e a forma de pagamento: cartão, boleto ou Pix.</p></details>
+        <details><summary>Posso mudar de plano depois?</summary><p>Sim, a qualquer momento. Subindo de plano, os recursos liberam na hora. Descendo, a mudança vale a partir da próxima cobrança.</p></details>
+        <details><summary>E se eu cancelar?</summary><p>Você usa até o fim do período pago. Depois, seus dados ficam guardados por 30 dias, caso queira voltar sem perder nada.</p></details>
+        <details><summary>Preciso usar o Tiny?</summary><p>Não. Se você usa o Tiny (Olist), os pedidos chegam sozinhos. Se não usa, cadastra os pedidos direto na ORKA ou importa por planilha.</p></details>
+        <details><summary>Qual a diferença do Enterprise para o Corporativo?</summary><p>O Enterprise é a ORKA completa com a marca da sua empresa, para uma fábrica. O Corporativo é para quem tem mais de uma unidade, precisa de integração sob medida e quer implantação presencial com gerente de conta.</p></details>
+      </section>
+    </main>
+
+    <footer class="rodape">ORKA · Controle de produção para fábricas · <a href="/">usaorka.com.br</a></footer>
+
+    <script>
+      (function () {
+        // Planos: mudar preço ou nome é aqui.
+        var PLANOS = [
+          { id: "essencial", nome: "Essencial", pra: "Para organizar a produção.", mensal: 99, botao: "Testar grátis" },
+          { id: "pro", nome: "Pro", pra: "Controle de toda a operação.", mensal: 197, botao: "Testar grátis" },
+          { id: "enterprise", nome: "Enterprise", pra: "Tudo, com a marca da sua empresa.", mensal: 299, botao: "Testar grátis", alvo: true, selo: "Melhor escolha" },
+          { id: "corporativo", nome: "Corporativo", pra: "Para mais de uma unidade.", mensal: 907, botao: "Falar com a ORKA" }
+        ];
+        // Recursos: [nome, dica, essencial, pro, enterprise, corporativo]. true = tem, false = não tem, texto = o que vale.
+        var BR = '<span class="breve">em breve</span>';
+        var RECURSOS = [
+          ["Produção", [
+            ["Pedidos e etapas da produção", "Cada pedido com etapa, prazo e quem está com ele", true, true, true, true],
+            ["Código de barras em todas as etapas", "Bipou, a etapa muda na hora", true, true, true, true],
+            ["App da bancada no celular", "", true, true, true, true],
+            ["Distribuição de tarefas", "", true, true, true, true],
+            ["Revisão de qualidade", "", false, true, true, true],
+            ["Controle de peso e material", "", false, true, true, true],
+            ["Calendário de pedidos", "", true, true, true, true]
+          ]],
+          ["Gestão", [
+            ["Painel do gestor completo", "Números, gráficos e alertas em tempo real", false, true, true, true],
+            ["Alertas de pedidos atrasados e parados", "", false, true, true, true],
+            ["Resumo do dia às 18h no celular", "", false, true, true, true],
+            ["Modo TV para a fábrica", "", false, true, true, true],
+            ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
+            ["Metas e desempenho das vendedoras", "", false, true, true, true],
+            ["Relatórios em PDF e planilha", "", "Básicos", true, true, true]
+          ]],
+          ["Pedidos", [
+            ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
+            ["Importação por planilha", "", true, true, true, true],
+            ["Integração com Tiny (Olist)", "Os pedidos chegam sozinhos", false, true, true, true],
+            ["Integração com Bling", "", false, BR, BR, BR],
+            ["Integrações sob medida e API", "", false, false, false, true]
+          ]],
+          ["Sua marca", [
+            ["Logo e cores da sua empresa", "", false, false, true, true],
+            ["Nome do sistema definido por você", "A marca ORKA sai da tela", false, false, true, true],
+            ["Ficha de impressão com a sua logo", "", false, false, true, true],
+            ["Temas e cores de pedras para cada pessoa", "", true, true, true, true]
+          ]],
+          ["Equipe e segurança", [
+            ["Pessoas usando", "", "Até 5", "Até 15", "Até 40", "Ilimitado"],
+            ["Unidades (fábricas)", "", "1", "1", "1", "Até 5"],
+            ["Permissões por pessoa", "Cada um vê só as telas dele", true, true, true, true],
+            ["Login com app autenticador", "", true, true, true, true],
+            ["Histórico de quem fez o quê", "", "30 dias", "1 ano", "Completo", "Completo"]
+          ]],
+          ["Atendimento", [
+            ["Suporte", "", "E-mail", "WhatsApp", "WhatsApp prioritário", "Gerente de conta"],
+            ["Implantação", "Ajuda para colocar a fábrica no sistema", "Guiada por vídeo", "Online", "Online, acompanhada", "Presencial"],
+            ["Treinamento da equipe", "", false, "1 sessão", "Ilimitado", "Ilimitado"],
+            ["Acesso antecipado aos recursos novos", "", false, false, true, true]
+          ]]
+        ];
+
+        var ciclo = "mensal", ver = ["pro", "enterprise"];
+        var reais = function (n) { return "R$ " + n.toLocaleString("pt-BR"); };
+        var celula = function (v) {
+          if (v === true) return '<span class="sim" aria-label="Incluso"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>';
+          if (v === false) return '<span class="nao" aria-label="Não incluso"></span>';
+          return v;
+        };
+        function cabecalho() {
+          var h = '<div class="nome-col"></div>';
+          PLANOS.forEach(function (p) {
+            var mes = ciclo === "anual" ? Math.round((p.mensal * 10) / 12) : p.mensal;
+            var nota = ciclo === "anual" ? reais(p.mensal * 10) + " por ano" : (p.id === "enterprise" ? "Só R$ 102 a mais que o Pro" : "");
+            h += '<div class="plano' + (p.alvo ? " alvo" : "") + '" data-p="' + p.id + '">' +
+              '<span class="selo' + (p.selo ? "" : " vazio") + '">' + (p.selo || "-") + "</span>" +
+              "<h2>" + p.nome + '</h2><p class="pra">' + p.pra + "</p>" +
+              '<p class="preco">' + reais(mes) + "<small>/mês</small></p>" +
+              '<p class="preco-nota">' + nota + "</p>" +
+              '<a class="botao' + (p.alvo ? "" : " botao-contorno") + '" href="/#contato">' + p.botao + "</a></div>";
+          });
+          document.getElementById("planos").innerHTML = h;
+        }
+        function corpo() {
+          var h = "";
+          RECURSOS.forEach(function (g) {
+            h += '<section class="grupo"><h3>' + g[0] + "</h3>";
+            g[1].forEach(function (r) {
+              h += '<div class="grade linha"><div class="nome-linha">' + r[0] + (r[1] ? '<span class="dica">' + r[1] + "</span>" : "") + "</div>";
+              PLANOS.forEach(function (p, i) { h += '<div data-p="' + p.id + '">' + celula(r[i + 2]) + "</div>"; });
+              h += "</div>";
+            });
+            h += "</section>";
+          });
+          document.getElementById("corpo").innerHTML = h;
+        }
+        function marcarVisiveis() {
+          document.querySelectorAll("[data-p]").forEach(function (el) { el.classList.toggle("ver", ver.indexOf(el.dataset.p) > -1); });
+        }
+        function escolhas() {
+          ["esc1", "esc2"].forEach(function (id, k) {
+            var s = document.getElementById(id);
+            s.innerHTML = PLANOS.map(function (p) { return '<option value="' + p.id + '"' + (ver[k] === p.id ? " selected" : "") + ">" + p.nome + "</option>"; }).join("");
+            s.onchange = function () { ver[k] = s.value; marcarVisiveis(); };
+          });
+        }
+        function tudo() { cabecalho(); corpo(); marcarVisiveis(); }
+        document.querySelectorAll("[data-ciclo]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            ciclo = b.dataset.ciclo;
+            document.querySelectorAll("[data-ciclo]").forEach(function (x) { x.classList.toggle("on", x === b); });
+            cabecalho(); marcarVisiveis();
+          });
+        });
+        escolhas(); tudo();
+
+        // Cabeçalho fica compacto quando a pessoa rola a tabela
+        var cab = document.getElementById("cab"), corpoEl = document.getElementById("corpo");
+        function rolou() { cab.classList.toggle("compacto", corpoEl.getBoundingClientRect().top < 160); }
+        window.addEventListener("scroll", rolou, { passive: true }); rolou();
+      })();
+    </script>
+  </body>
+</html>
