@@ -81,7 +81,16 @@ document.querySelectorAll(".aba").forEach((aba) => {
 });
 
 // ---------- WhatsApp e formulário ----------
+// Código de indicação: quem chega por usaorka.com.br/?i=CODIGO fica marcado
+let indicacao = "";
+try {
+  const q = new URLSearchParams(location.search).get("i");
+  if (q) localStorage.setItem("orka-indicacao", q.replace(/[^\w-]/g, "").slice(0, 40));
+  indicacao = localStorage.getItem("orka-indicacao") || "";
+} catch (e) {}
+
 function abrirConversa(texto) {
+  if (indicacao) texto += "\n\nIndicado por: " + indicacao;
   if (WHATSAPP) {
     window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
   } else {

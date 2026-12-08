@@ -337,22 +337,34 @@
       </section>
 
       <!-- ========== CASO REAL ==========
-           Escondido (hidden) até chegarem os números de antes e depois do Tiny.
-           Para mostrar: tirar o "hidden" da section e preencher os data-ate. -->
-      <section class="secao caso" id="caso" hidden>
-        <div class="caso-caixa escura revelar">
+           Números tirados do próprio sistema da primeira fábrica (01 a 07/12/2026).
+           O bloco "caso-antes" fica escondido até chegarem os números do Tiny. -->
+      <section class="secao caso" id="caso">
+        <div class="caso-caixa revelar">
+          <div class="caso-luz" aria-hidden="true"></div>
           <p class="secao-etiqueta">A primeira fábrica</p>
-          <h2>Uma semana de ORKA, <span>em números.</span></h2>
-          <p class="caso-sub">Primeira semana com o sistema completo, de 1 a 7 de dezembro de 2026, numa fábrica de joias em Franca (SP).</p>
+          <h2>Uma semana de ORKA,<br /><span>em números.</span></h2>
+          <p class="caso-sub">A primeira semana com o sistema completo, de 1 a 7 de dezembro de 2026, numa fábrica de joias em Franca (SP).</p>
           <div class="caso-numeros">
-            <div class="caso-n"><b data-ate="75">0</b><span>pedidos entraram no sistema</span></div>
-            <div class="caso-n"><b data-ate="91">0</b><span>etapas registradas na hora</span></div>
-            <div class="caso-n"><b data-ate="47">0</b><span>peças revisadas e pesadas</span></div>
-            <div class="caso-n"><b data-ate="11">0</b><span>pessoas da equipe usando</span></div>
+            <div class="caso-n">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h4"/></svg></i>
+              <b data-ate="75">0</b><span>pedidos entraram<br />no sistema</span>
+            </div>
+            <div class="caso-n">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M12 5v14M15 5v14M19 5v14"/></svg></i>
+              <b data-ate="91">0</b><span>etapas registradas<br />na hora</span>
+            </div>
+            <div class="caso-n">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7Zm10 0-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></i>
+              <b data-ate="47">0</b><span>peças revisadas<br />e pesadas</span>
+            </div>
+            <div class="caso-n">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></i>
+              <b data-ate="4">0</b><span>setores no mesmo sistema:<br />vendas, produção, bancada e revisão</span>
+            </div>
           </div>
-          <div class="caso-antes" id="caso-antes" hidden>
-            <!-- Antes e depois, com os números do Tiny. Ex.: <div><small>Antes</small><b>X</b><small>Depois</small><b>Y</b><span>o que mede</span></div> -->
-          </div>
+          <div class="caso-antes" id="caso-antes" hidden></div>
+          <p class="caso-fonte">Números tirados do próprio sistema, sem arredondar.</p>
         </div>
       </section>
 
@@ -417,6 +429,39 @@
           <a href="/compare" class="botao botao-contorno">Comparar todos os planos</a>
           <p class="planos-nota">Todos com 30 dias grátis, sem cartão. Quer a ORKA feita sob medida? Conheça o Exclusive na comparação.</p>
         </div>
+      </section>
+
+      <!-- ========== INDICAÇÃO ========== -->
+      <section class="secao indica" id="indique">
+        <div class="secao-topo revelar">
+          <p class="secao-etiqueta">Indique uma fábrica</p>
+          <h2>Fábrica conhece fábrica.<br /><span>Indicar vale um mês grátis.</span></h2>
+          <p>Cada fábrica que você indicar e assinar a ORKA dá um mês grátis para você. E ela já começa com 20% de desconto.</p>
+        </div>
+
+        <div class="indica-link revelar" aria-hidden="true">
+          <span class="indica-url">usaorka.com.br/?i=<b>SUAFABRICA</b></span>
+          <span class="indica-copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><em>Copiar</em><em class="copiado">Copiado!</em></span>
+        </div>
+
+        <div class="indica-passos">
+          <article class="indica-passo revelar">
+            <span class="indica-num">1</span>
+            <h3>Mande o seu link</h3>
+            <p>Cada cliente tem um link próprio, que fica na conta dele, em Indicações.</p>
+          </article>
+          <article class="indica-passo revelar">
+            <span class="indica-num">2</span>
+            <h3>A fábrica assina</h3>
+            <p>Quem chega pelo seu link ganha 20% de desconto no primeiro mês. O código já vai junto, ninguém precisa lembrar de nada.</p>
+          </article>
+          <article class="indica-passo revelar">
+            <span class="indica-num">3</span>
+            <h3>Você ganha um mês</h3>
+            <p>Assim que ela pagar a primeira mensalidade, o seu próximo mês sai de graça. Até 3 indicações por ano.</p>
+          </article>
+        </div>
+        <p class="indica-nota revelar">O mês grátis vale depois que a fábrica indicada paga a primeira mensalidade, no plano em que você estiver.</p>
       </section>
 
       <!-- ========== 08. PERGUNTAS ========== -->
