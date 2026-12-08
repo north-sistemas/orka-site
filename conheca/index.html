@@ -65,7 +65,7 @@
       .verde { color: var(--ac); }
 
       /* 1. Abertura: a pergunta some e entra a resposta */
-      .abre .pergunta { opacity: calc(1 - var(--p) * 2.4); transform: scale(calc(1 + var(--p) * 0.5)); filter: blur(calc(var(--p) * 18px)); }
+      .abre .pergunta { text-align: center; opacity: calc(1 - var(--p) * 2.4); transform: scale(calc(1 + var(--p) * 0.5)); filter: blur(calc(var(--p) * 18px)); }
       .abre .resposta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20px; opacity: clamp(0, (var(--p) - 0.42) * 3, 1); transform: translateY(calc((1 - clamp(0, (var(--p) - 0.42) * 3, 1)) * 40px)); }
       .abre .orca { width: clamp(90px, 14vw, 150px); margin-bottom: 26px; color: var(--ac); }
       .abre .rolar { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--suave); opacity: calc(1 - var(--p) * 6); display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -153,6 +153,16 @@
       .rodape a { color: var(--texto-2); }
 
 @media (max-width: 760px) { .ve .palco { justify-content: center; padding-top: 72px; } .ve .centro { opacity: 1; } .tela { transform: scale(calc(0.9 + min(var(--p) * 2.2, 1) * 0.1)); } }
+
+      /* Modo vídeo (?video=1): usado para gravar o vídeo da página. Sem topo, e tudo
+         que aparecia de uma vez passa a aparecer suave conforme a rolagem. */
+      html.video .topo, html.video .rolar { display: none !important; }
+      html.video *, html.video *::before, html.video *::after { transition: none !important; }
+      html.video .msg, html.video .alerta { opacity: var(--r, 0); transform: translateY(calc((1 - var(--r, 0)) * 18px)) scale(calc(0.96 + var(--r, 0) * 0.04)); }
+      html.video .alerta { transform: translateX(calc((1 - var(--r, 0)) * 40px)); }
+      @media (max-width: 760px) { html.video .ve .tela { --k: clamp(0, (var(--p) - 0.25) * 2.2, 1); transform: translateY(calc(var(--k) * -24vh)) scale(calc(1 + var(--k) * 0.9)); transform-origin: 8% 0; transition: none; } html.video .ve .centro { opacity: clamp(0, 1 - (var(--p) - 0.3) * 4, 1); } }
+      html.video .palavras span { color: color-mix(in srgb, var(--texto) calc(var(--r, 0) * 100%), rgba(244, 247, 246, 0.14)); }
+      html.video .palavras span:last-child { color: color-mix(in srgb, var(--ac) calc(var(--r, 0) * 100%), rgba(244, 247, 246, 0.14)); }
 
       /* Movimento reduzido: tudo aparece parado, sem palco preso */
       @media (prefers-reduced-motion: reduce) {
@@ -341,9 +351,16 @@
           var r = c.getBoundingClientRect(), total = c.offsetHeight - window.innerHeight;
           return total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
         }
+        var VIDEO = /[?&]video=1/.test(location.search);
+        if (VIDEO) document.documentElement.classList.add("video");
         function ligar(c, p) {
-          c.querySelectorAll("[data-de]").forEach(function (el) { el.classList.toggle("on", p >= parseFloat(el.dataset.de)); });
+          c.querySelectorAll("[data-de]").forEach(function (el) {
+            var de = parseFloat(el.dataset.de);
+            el.classList.toggle("on", p >= de);
+            if (VIDEO) el.style.setProperty("--r", Math.max(0, Math.min(1, (p - de) / 0.07)).toFixed(3));
+          });
         }
+        window.orkaQuadro = function () { quadro(); }; // a gravação chama a cada quadro
         function quadro() {
           cenas.forEach(function (c) {
             var r = c.getBoundingClientRect();
