@@ -1675,3 +1675,16 @@ details p {
 .indica-nota { text-align: center; margin-top: 22px; font-size: 13.5px; color: var(--suave); }
 @media (max-width: 860px) { .indica-passos { grid-template-columns: 1fr; max-width: 460px; } .indica-passos::before { display: none; } }
 @media (prefers-reduced-motion: reduce) { .indica-link .indica-copiar *, .indica-link .indica-copiar svg { animation: none !important; } }
+
+/* Faixa de comparar planos, em destaque */
+.comparar-faixa { display: flex; align-items: center; gap: 22px; max-width: 920px; margin: 40px auto 0; padding: 22px 22px 22px 26px; border-radius: 26px; text-decoration: none; color: #f4f7f6; background: radial-gradient(120% 160% at 0% 0%, #17463f 0%, #0b1b1e 65%); border: 1px solid rgba(124, 242, 208, 0.25); box-shadow: 0 30px 60px -34px rgba(11, 27, 30, 0.7); transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s, opacity 0.8s ease-out, transform 0.8s ease-out; }
+@media (hover: hover) { .comparar-faixa:hover { scale: 1.02; border-color: rgba(124, 242, 208, 0.6); box-shadow: 0 34px 70px -30px rgba(52, 211, 177, 0.45); } .comparar-faixa:hover .comparar-botao svg { transform: translateX(4px); } }
+.comparar-icones { display: grid; grid-template-columns: repeat(4, 8px); align-items: end; gap: 5px; height: 40px; flex: none; padding: 0 4px; }
+.comparar-icones i { display: block; border-radius: 3px; background: var(--aurora); opacity: 0.45; }
+.comparar-icones i:nth-child(1) { height: 14px; } .comparar-icones i:nth-child(2) { height: 22px; } .comparar-icones i:nth-child(3) { height: 40px; opacity: 1; } .comparar-icones i:nth-child(4) { height: 30px; }
+.comparar-texto { flex: 1; text-align: left; }
+.comparar-texto b { display: block; font-family: "Sora", sans-serif; font-size: clamp(18px, 2.2vw, 22px); letter-spacing: -0.02em; }
+.comparar-texto small { display: block; margin-top: 4px; font-size: 14px; color: rgba(244, 247, 246, 0.72); line-height: 1.45; }
+.comparar-botao { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--aurora); color: #0b1b1e; font-weight: 700; font-size: 15px; white-space: nowrap; flex: none; }
+.comparar-botao svg { width: 18px; height: 18px; transition: transform 0.3s; }
+@media (max-width: 720px) { .comparar-faixa { flex-direction: column; align-items: stretch; text-align: center; padding: 24px 20px; } .comparar-icones { margin: 0 auto; } .comparar-texto { text-align: center; } .comparar-botao { justify-content: center; } }
