@@ -111,6 +111,40 @@
       .tela-barra span { margin: 0 auto; font-size: 11.5px; color: var(--suave); }
       .tela img { width: 100%; height: auto; }
 
+      /* 3b. Experimente: bipar aqui mesmo */
+      .bipe { background: var(--fundo); }
+      .leitor { width: min(520px, 100%); margin: 30px auto 0; background: var(--cartao); border: 1px solid var(--linha); border-radius: 26px; padding: 22px; box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.9); text-align: left; }
+      .codigo { height: 64px; border-radius: 14px; background: repeating-linear-gradient(90deg, #f4f7f6 0 3px, transparent 3px 6px, #f4f7f6 6px 7px, transparent 7px 11px, #f4f7f6 11px 15px, transparent 15px 17px); opacity: 0.85; position: relative; overflow: hidden; }
+      .codigo::after { content: ""; position: absolute; left: -10%; right: -10%; top: 50%; height: 3px; background: var(--alerta); box-shadow: 0 0 18px 4px rgba(255, 107, 94, 0.7); animation: feixe 1.8s ease-in-out infinite; }
+      @keyframes feixe { 0%, 100% { transform: translateY(-24px); } 50% { transform: translateY(24px); } }
+      .leitor label { display: block; margin: 18px 0 8px; font-size: 13.5px; color: var(--texto-2); }
+      .leitor input { width: 100%; height: 56px; border-radius: 16px; border: 1px solid rgba(244, 247, 246, 0.2); background: var(--fundo); color: var(--texto); font: 600 22px Sora, sans-serif; letter-spacing: 0.08em; padding: 0 18px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+      .leitor input:focus { border-color: var(--ac); box-shadow: 0 0 0 4px rgba(52, 211, 177, 0.18); }
+      .leitor .etapas { margin-top: 22px; isolation: isolate; }
+      .leitor .ficha { margin-top: 16px; width: 100%; }
+      .bipou-flash { animation: flash 0.6s; }
+      @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 177, 0.6); } 100% { box-shadow: 0 0 0 26px rgba(52, 211, 177, 0); } }
+
+      /* 4b. Tela dividida */
+      .divide .palco { flex-direction: column; }
+      .monitor { position: relative; width: min(980px, 100%); height: min(46vh, 440px); margin-top: clamp(22px, 4vh, 40px); border-radius: 22px; background: var(--fundo-2); border: 1px solid var(--linha); display: flex; gap: 10px; padding: 12px 12px 12px 64px; box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9); overflow: hidden; }
+      .mon-menu { position: absolute; left: 10px; top: 12px; bottom: 12px; width: 42px; border-radius: 16px; background: var(--cartao); display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 12px; }
+      .mon-menu i { width: 20px; height: 20px; border-radius: 7px; background: rgba(244, 247, 246, 0.14); }
+      .mon-menu i.on { background: var(--ac); }
+      .painel { position: relative; border-radius: 16px; background: var(--cartao); border: 1px solid var(--linha); overflow: hidden; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .painel h4 { font: 600 13px Inter, sans-serif; color: var(--texto); display: flex; align-items: center; gap: 8px; }
+      .painel h4::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); }
+      .painel .lin { height: 34px; border-radius: 10px; background: rgba(244, 247, 246, 0.05); display: flex; align-items: center; padding: 0 10px; font-size: 12px; color: var(--texto-2); white-space: nowrap; overflow: hidden; }
+      .painel .lin b { color: var(--texto); margin-right: 8px; }
+      .grade-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; flex: 1; }
+      .grade-cal span { border-radius: 7px; background: rgba(244, 247, 246, 0.05); font-size: 10px; color: var(--suave); padding: 4px; }
+      .grade-cal span.tem { background: rgba(52, 211, 177, 0.14); color: var(--ac); }
+      .p-esq { flex: 1 1 0; }
+      .p-dir { flex: 0 0 calc(var(--abre, 0) * (50% - 5px)); padding: calc(var(--abre, 0) * 12px); opacity: clamp(0, var(--abre, 0) * 3, 1); margin-left: calc((var(--abre, 0) - 1) * 10px); }
+      .p-dir.ativo { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
+      .arrasto { position: absolute; z-index: 3; left: calc(14px + var(--ax, 0) * 1%); top: calc(64px + var(--ay, 0) * 1%); display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--ac); color: #071214; font-size: 13px; font-weight: 600; box-shadow: 0 14px 30px -10px rgba(52, 211, 177, 0.6); opacity: var(--av, 0); pointer-events: none; white-space: nowrap; }
+      .alvo-d { position: absolute; z-index: 2; top: 12px; bottom: 12px; right: 12px; width: calc(50% - 40px); border: 2px dashed var(--ac); border-radius: 16px; background: color-mix(in srgb, var(--ac) 10%, var(--fundo-2)); opacity: var(--alv, 0); display: grid; place-items: center; color: var(--ac); font-size: 14px; font-weight: 600; }
+
       /* 5. Avisa antes de atrasar */
       .avisa .palco { gap: clamp(24px, 6vw, 80px); }
       .avisa .lado { max-width: 520px; }
@@ -235,6 +269,27 @@
         </div>
       </section>
 
+      <!-- 3b. Experimente -->
+      <section class="bloco bipe" id="experimente">
+        <span class="etiqueta">Experimente</span>
+        <h2 class="media">Bipe um pedido.</h2>
+        <p class="texto">Na fábrica, cada pessoa bipa o pedido quando ele chega e quando sai. Faça o teste: digite <b>1823</b>.</p>
+        <div class="leitor">
+          <div class="codigo" aria-hidden="true"></div>
+          <label for="bip">Número do pedido</label>
+          <input id="bip" inputmode="numeric" enterkeyhint="go" autocomplete="off" placeholder="1823" maxlength="6" />
+          <div class="etapas" id="bip-etapas">
+            <div class="linha-trilho"><i></i></div>
+            <div class="etapa">Separação</div><div class="etapa">Produção</div><div class="etapa">Bancada</div><div class="etapa">Revisão</div><div class="etapa">Pronto</div>
+          </div>
+          <div class="ficha" id="bip-ficha" aria-live="polite">
+            <span class="bip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M17 5v14M20 5v14" /></svg></span>
+            <b id="bip-n">#----</b><span class="chip" id="bip-chip">Esperando</span>
+            <span class="quem" id="bip-quem">Digite o número e veja o pedido andar pela fábrica.</span>
+          </div>
+        </div>
+      </section>
+
       <!-- 4. O gestor vê tudo -->
       <section class="cena ve" style="--altura: 260vh">
         <div class="palco">
@@ -246,6 +301,24 @@
             <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span>app.usaorka.com.br · Painel do gestor</span></div>
             <img src="/img/painel-gestor.jpg" width="1920" height="1040" loading="lazy" alt="Painel do gestor da ORKA com pedidos em produção, em revisão, prontos, alertas e gráfico de produção por dia" />
           </figure>
+        </div>
+      </section>
+
+      <!-- 4b. Tela dividida -->
+      <section class="cena divide" style="--altura: 260vh">
+        <div class="palco">
+          <div class="centro">
+            <span class="etiqueta">Tela dividida</span>
+            <h2 class="media">Duas telas, <span class="verde">lado a lado.</span></h2>
+            <p class="texto">Arraste um item do menu para o lado e acompanhe os pedidos e o calendário ao mesmo tempo.</p>
+          </div>
+          <div class="monitor" aria-hidden="true">
+            <div class="mon-menu"><i class="on"></i><i></i><i class="cal"></i><i></i><i></i></div>
+            <div class="painel p-esq"><h4>Pedidos</h4><div class="lin"><b>#1823</b>Mariana Souza · Bancada</div><div class="lin"><b>#1831</b>Rafael Lima · Produção</div><div class="lin"><b>#1840</b>Beatriz Alves · Revisão</div><div class="lin"><b>#1845</b>Ana Clara Rocha · Produção</div><div class="lin"><b>#1850</b>Gabriela Martins · Pronto</div></div>
+            <div class="painel p-dir"><h4>Calendário</h4><div class="grade-cal"></div></div>
+            <div class="alvo-d">Solte aqui</div>
+            <div class="arrasto">Calendário</div>
+          </div>
         </div>
       </section>
 
@@ -375,6 +448,20 @@
               c.querySelectorAll(".etapa").forEach(function (e, i) { e.classList.toggle("on", i <= k); });
               if (k !== ultimaEtapa) { ultimaEtapa = k; document.getElementById("chip").textContent = ETAPAS[k][0]; document.getElementById("quem").textContent = ETAPAS[k][1]; }
             }
+            if (c.classList.contains("divide")) {
+              var m = c.querySelector(".monitor");
+              var ar = Math.max(0, Math.min(1, (p - 0.12) / 0.3)); // arrastando
+              var ab = Math.max(0, Math.min(1, (p - 0.45) / 0.2)); // abrindo
+              var ez = ar < 0.5 ? 2 * ar * ar : 1 - Math.pow(-2 * ar + 2, 2) / 2;
+              m.style.setProperty("--ax", (ez * 62).toFixed(2));
+              m.style.setProperty("--ay", (ez * 18 + (1 - ez) * 12).toFixed(2));
+              m.style.setProperty("--av", (ar > 0 && ab < 1 ? Math.min(1, ar * 6) * (1 - ab) : 0).toFixed(3));
+              m.style.setProperty("--alv", (ar > 0.35 && ab < 1 ? Math.min(1, (ar - 0.35) * 4) * (1 - ab) : 0).toFixed(3));
+              var abz = 1 - Math.pow(1 - ab, 3);
+              m.style.setProperty("--abre", abz.toFixed(3));
+              m.querySelector(".p-dir").classList.toggle("ativo", ab >= 1);
+              m.querySelector(".mon-menu .cal").classList.toggle("on", ab >= 1);
+            }
             if (c.classList.contains("jeito")) {
               var j = Math.min(CORES.length - 1, Math.floor(p * CORES.length));
               c.style.setProperty("--cor", CORES[j]);
@@ -388,6 +475,36 @@
         window.addEventListener("scroll", pedir, { passive: true });
         window.addEventListener("resize", pedir);
         quadro();
+
+        // Calendário do painel da tela dividida
+        (function () { var g = document.querySelector(".grade-cal"), h = ""; for (var d = 1; d <= 28; d++) h += '<span class="' + ([3, 9, 12, 16, 23, 27].indexOf(d) >= 0 ? "tem" : "") + '">' + d + "</span>"; if (g) g.innerHTML = h; })();
+
+        // Experimente: bipar o 1823
+        (function () {
+          var inp = document.getElementById("bip"); if (!inp) return;
+          var et = document.querySelectorAll("#bip-etapas .etapa"), linha = document.querySelector("#bip-etapas .linha-trilho i");
+          var ficha = document.getElementById("bip-ficha"), rodando = null;
+          function mostrar(k) {
+            et.forEach(function (e, i) { e.classList.toggle("on", i <= k); });
+            linha.style.width = (k / 4) * 100 + "%";
+            document.getElementById("bip-chip").textContent = ETAPAS[k][0];
+            document.getElementById("bip-quem").textContent = ETAPAS[k][1];
+            ficha.classList.remove("bipou-flash"); void ficha.offsetWidth; ficha.classList.add("bipou-flash");
+          }
+          function tentar(avisar) {
+            var v = inp.value.replace(/\D/g, "");
+            if (v === "1823") {
+              clearInterval(rodando); inp.blur();
+              document.getElementById("bip-n").textContent = "#1823";
+              var k = 0; mostrar(0);
+              rodando = setInterval(function () { k++; if (k > 4) return clearInterval(rodando); mostrar(k); }, 900);
+            } else if (avisar || v.length >= 4) {
+              document.getElementById("bip-quem").textContent = "Esse número não existe no exemplo. Tente 1823.";
+            }
+          }
+          inp.addEventListener("input", function () { if (inp.value.replace(/\D/g, "").length >= 4) tentar(false); });
+          inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tentar(true); } });
+        })();
 
         // Relógio do Modo TV andando
         var rel = document.getElementById("relogio"), min = 39;
