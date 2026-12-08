@@ -280,7 +280,7 @@
   }
 
   // ---------- Personalizar ----------
-  const TEMAS = [["oceano", "Oceano", "Escuro"], ["quartzo", "Quartzo", "Claro"], ["grafite", "Grafite", "Escuro neutro"]];
+  const TEMAS = [["oceano", "Água-marinha", "Escuro oceano"], ["quartzo", "Quartzo", "Claro"], ["grafite", "Hematita", "Escuro neutro"]];
   const CORES = [["aurora", "#34d3b1", "Turmalina"], ["esmeralda", "#2fbf71", "Esmeralda"], ["azul", "#4c8dff", "Safira"], ["violeta", "#9b7bff", "Ametista"], ["ambar", "#e8a33a", "Citrino"], ["coral", "#f0705a", "Coral"], ["rubi", "#e2475f", "Rubi"]];
   const nomeCor = (id) => (CORES.find((c) => c[0] === id) || CORES[0])[2];
   function abrirGaveta() {
