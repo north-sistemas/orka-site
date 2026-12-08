@@ -1517,3 +1517,6 @@ details p {
 @media (prefers-reduced-motion: reduce) {
   .mascote, .mascote-pequeno, .mascote-rodape { animation: none; }
 }
+
+/* Quadro da demonstração: no celular o endereço some para o selo caber */
+@media (max-width: 600px) { .painel-previa .painel-endereco { display: none; } }

@@ -34,6 +34,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demo.css" />
 
     <!-- Escolhe o tema antes de desenhar a página, para não piscar -->
     <script>
@@ -113,12 +114,17 @@
         <figure class="painel-previa revelar">
           <div class="painel-barra" aria-hidden="true">
             <span class="ponto"></span><span class="ponto"></span><span class="ponto"></span>
-            <span class="painel-endereco">Joalheria Exemplo · Painel do gestor</span>
+            <span class="painel-endereco">app.usaorka.com.br · Painel do gestor</span>
           </div>
-          <img src="img/painel-gestor.jpg" width="1920" height="1040"
-            alt="Painel do gestor da ORKA com pedidos em produção, em revisão, prontos, alertas e gráfico de produção por dia" />
+          <span class="demo-selo">Demonstração interativa</span>
+          <div class="demo" id="demo">
+            <noscript>
+              <img src="img/painel-gestor.jpg" width="1920" height="1040"
+                alt="Painel do gestor da ORKA com pedidos em produção, em revisão, prontos, alertas e gráfico de produção por dia" />
+            </noscript>
+          </div>
         </figure>
-        <p class="hero-legenda">Tela real do sistema. Os dados são de exemplo.</p>
+        <p class="hero-legenda">Clique à vontade: abra pedidos, troque as telas e personalize. Os dados são de exemplo.</p>
       </section>
 
       <!-- ========== 02. O PROBLEMA ========== -->
@@ -498,6 +504,7 @@
       <p class="rodape-direitos">© <span id="ano">2026</span> ORKA. Todos os direitos reservados.</p>
     </footer>
 
+    <script src="demo.js" defer></script>
     <script src="script.js"></script>
   </body>
 </html>
