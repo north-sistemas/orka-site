@@ -1456,7 +1456,7 @@ details p {
   }
 
   .topo.menu-aberto { background: var(--fundo); }
-  .topo.menu-aberto .menu { max-height: 400px; }
+  .topo.menu-aberto .menu { max-height: 640px; } /* cabe a lista inteira, com folga para itens novos */
   .topo.menu-aberto .menu-botao span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .topo.menu-aberto .menu-botao span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 }
@@ -1526,3 +1526,17 @@ details p {
 .planos-comparar { display: inline-block; margin-left: 6px; color: var(--destaque); font-weight: 600; text-decoration: none; }
 .planos-comparar:hover { text-decoration: underline; }
 .planos .plano-preco { font-family: Sora, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--texto); }
+
+/* Menu: o item Contato só aparece na lista do celular (no computador o botão já leva lá) */
+@media (min-width: 821px) { .menu .menu-so-celular { display: none; } }
+/* Notebook: o menu continua no meio, mas sem encostar no logo nem no botão */
+@media (min-width: 821px) {
+  /* lados iguais sempre que cabem: o menu fica no meio exato da tela; se faltar espaço, desloca sem encostar */
+  .topo { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); column-gap: 24px; }
+  .menu { justify-self: center; }
+}
+@media (min-width: 821px) and (max-width: 1180px) { .menu { gap: 20px; } }
+.planos-comparar-caixa { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 36px; text-align: center; }
+.planos-comparar-caixa .planos-nota { margin: 0; }
+.cta-curto { display: none; }
+@media (min-width: 821px) and (max-width: 1180px) { .cta-longo { display: none; } .cta-curto { display: inline; } }

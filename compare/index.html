@@ -33,13 +33,10 @@
       h1, h2, h3 { font-family: Sora, Inter, sans-serif; letter-spacing: -0.03em; }
       .topo { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 20px; height: 56px; padding: 0 clamp(16px, 4vw, 40px); background: rgba(7, 18, 20, 0.78); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--linha); }
       .topo img { height: 22px; width: auto; display: block; }
-      .topo nav { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: var(--texto-2); }
-      .topo nav a { text-decoration: none; } .topo nav a:hover { color: var(--texto); }
       .botao { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 999px; background: var(--ac); color: #071214; font-weight: 600; font-size: 14.5px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
       .botao:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -12px var(--ac); }
       .botao-contorno { background: transparent; color: var(--texto); border: 1px solid rgba(244, 247, 246, 0.3); }
       .botao-pequeno { height: 34px; padding: 0 16px; font-size: 13px; }
-      @media (max-width: 640px) { .topo nav a:not(.botao) { display: none; } }
 
       main { max-width: 1160px; margin: 0 auto; padding: 120px clamp(16px, 4vw, 32px) 80px; }
       .abre { text-align: center; margin-bottom: 48px; }
@@ -112,16 +109,27 @@
         .plano { padding: 0 6px 14px; }
         .plano .pra { display: none; }
       }
+      .topo { display: grid !important; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); gap: 24px; }
+      .topo-menu { justify-self: center; display: flex; gap: 26px; font-size: 13.5px; color: var(--texto-2); }
+      .topo-menu a { text-decoration: none; } .topo-menu a:hover, .topo-menu a[aria-current] { color: var(--texto); }
+      .topo-menu a[aria-current] { font-weight: 600; }
+      .topo-fim { justify-self: end; }
+      @media (max-width: 1080px) { .topo-menu { gap: 18px; } }
+      @media (max-width: 860px) { .topo { grid-template-columns: 1fr auto; } .topo-menu { display: none; } }
     </style>
   </head>
   <body>
     <header class="topo">
       <a href="/" aria-label="ORKA, página inicial"><img src="/img/logo-branca.svg" alt="ORKA" width="96" height="22" /></a>
-      <nav>
+      <nav class="topo-menu" aria-label="Menu">
         <a href="/conheca">Conheça</a>
-        <a href="/#planos">Planos</a>
-        <a href="/#contato" class="botao botao-pequeno">Agendar demonstração</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/#telas">O sistema</a>
+        <a href="/#recursos">Recursos</a>
+        <a href="/compare" aria-current="page">Planos</a>
+        <a href="/#perguntas">Dúvidas</a>
       </nav>
+      <div class="topo-fim"><a href="/#contato" class="botao botao-pequeno">Agendar demonstração</a></div>
     </header>
 
     <main>
