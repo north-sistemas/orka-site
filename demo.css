@@ -57,6 +57,8 @@
 .d-app[data-cor="violeta"] { --d-ac: #9b7bff; --d-ac-txt: #fff; }
 .d-app[data-cor="ambar"] { --d-ac: #e8a33a; --d-ac-txt: #1b1204; }
 .d-app[data-cor="coral"] { --d-ac: #f0705a; --d-ac-txt: #fff; }
+.d-app[data-cor="esmeralda"] { --d-ac: #2fbf71; --d-ac-txt: #06200f; }
+.d-app[data-cor="rubi"] { --d-ac: #e2475f; --d-ac-txt: #fff; }
 
 .d-app button { font: inherit; color: inherit; cursor: pointer; }
 .d-app :focus-visible { outline: 2px solid var(--d-ac); outline-offset: 2px; }
@@ -233,7 +235,8 @@ button.d-linha:hover { background: var(--d-card-2); }
 .d-amostra-oceano { background: linear-gradient(135deg, #111a1b 55%, #172123 55%); }
 .d-amostra-quartzo { background: linear-gradient(135deg, #eef2f1 55%, #ffffff 55%); border: 1px solid rgba(11, 27, 30, 0.1); }
 .d-amostra-grafite { background: linear-gradient(135deg, #121212 55%, #1f1f20 55%); }
-.d-cores { display: flex; gap: 10px; }
+.d-cores { display: flex; flex-wrap: wrap; gap: 10px; }
+.d-cor-nome { display: block; margin-top: 6px; font-size: 12px; color: var(--d-txt-2, inherit); opacity: .85; }
 .d-cores button { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--d-card); background: var(--s); box-shadow: 0 0 0 1px var(--d-linha); padding: 0; }
 .d-cores button.on { box-shadow: 0 0 0 2px var(--s); }
 .d-nome { width: 100%; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--d-linha); background: var(--d-card-2); color: var(--d-txt); font: inherit; font-size: 13px; box-sizing: border-box; }

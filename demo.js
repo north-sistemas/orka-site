@@ -137,7 +137,7 @@
           <p>segunda-feira, 30 de novembro · <span class="d-frase">${FRASES[estado.frase]}</span></p>
         </div>
         <div class="d-acoes">
-          <label class="d-bipar">${svg("codigo", 16)}<input inputmode="numeric" placeholder="Bipar pedido (tente 1823)" aria-label="Bipar pedido" /></label>
+          <label class="d-bipar">${svg("codigo", 16)}<input inputmode="numeric" enterkeyhint="go" placeholder="Bipar pedido (tente 1823)" aria-label="Bipar pedido" /></label>
           <button type="button" class="d-btn" data-acao="resumo">Resumo do dia</button>
           <button type="button" class="d-btn" data-acao="personalizar">Personalizar painel</button>
           <button type="button" class="d-btn" data-aba="tv">Modo TV</button>
@@ -231,11 +231,17 @@
     });
     main.scrollTop = 0;
     const bip = main.querySelector(".d-bipar input");
-    if (bip) bip.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
-      const p = PEDIDOS.find((x) => x.n === bip.value.replace(/\D/g, ""));
-      if (p) { bip.value = ""; abrirPedido(p.n); } else toast("Esse número não está no exemplo. Tente 1823, 1831 ou 1840.");
-    });
+    if (bip) {
+      // Abre sozinho ao completar um número do exemplo (o teclado numérico do celular nem sempre tem Enter)
+      const tentar = (avisar) => {
+        const v = bip.value.replace(/\D/g, "");
+        const p = PEDIDOS.find((x) => x.n === v);
+        if (p) { bip.value = ""; bip.blur(); ultimoToque = bip; abrirPedido(p.n); }
+        else if (avisar) toast("Esse número não está no exemplo. Tente 1823, 1831 ou 1840.");
+      };
+      bip.addEventListener("input", () => { if (bip.value.replace(/\D/g, "").length >= 4) tentar(false); });
+      bip.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); tentar(true); } });
+    }
   }
 
   // ---------- Ficha do pedido ----------
@@ -275,7 +281,8 @@
 
   // ---------- Personalizar ----------
   const TEMAS = [["oceano", "Oceano", "Escuro"], ["quartzo", "Quartzo", "Claro"], ["grafite", "Grafite", "Escuro neutro"]];
-  const CORES = [["aurora", "#34d3b1"], ["azul", "#4c8dff"], ["violeta", "#9b7bff"], ["ambar", "#e8a33a"], ["coral", "#f0705a"]];
+  const CORES = [["aurora", "#34d3b1", "Turmalina"], ["esmeralda", "#2fbf71", "Esmeralda"], ["azul", "#4c8dff", "Safira"], ["violeta", "#9b7bff", "Ametista"], ["ambar", "#e8a33a", "Citrino"], ["coral", "#f0705a", "Coral"], ["rubi", "#e2475f", "Rubi"]];
+  const nomeCor = (id) => (CORES.find((c) => c[0] === id) || CORES[0])[2];
   function abrirGaveta() {
     gaveta.innerHTML = `
       <div class="d-gav" role="dialog" aria-modal="true" aria-label="Personalizar painel">
@@ -283,7 +290,8 @@
         <small class="d-gav-tit">Aparência</small>
         <div class="d-temas">${TEMAS.map(([id, t, s]) => `<button type="button" data-tema="${id}" class="${estado.tema === id ? "on" : ""}" aria-pressed="${estado.tema === id}"><i class="d-amostra d-amostra-${id}"></i><b>${t}</b><small>${s}</small></button>`).join("")}</div>
         <small class="d-gav-tit">Cor da sua empresa <span class="d-plano">Enterprise</span></small>
-        <div class="d-cores">${CORES.map(([id, c]) => `<button type="button" data-cor="${id}" style="--s:${c}" class="${estado.cor === id ? "on" : ""}" aria-label="Cor ${id}" aria-pressed="${estado.cor === id}"></button>`).join("")}</div>
+        <div class="d-cores">${CORES.map(([id, c, nm]) => `<button type="button" data-cor="${id}" style="--s:${c}" class="${estado.cor === id ? "on" : ""}" title="${nm}" aria-label="${nm}" aria-pressed="${estado.cor === id}"></button>`).join("")}</div>
+        <small class="d-cor-nome">${nomeCor(estado.cor)}</small>
         <small class="d-gav-tit">Nome no topo <span class="d-plano">Enterprise</span></small>
         <input class="d-nome" type="text" maxlength="28" value="${estado.nome.replace(/"/g, "&quot;")}" aria-label="Nome da empresa no topo" />
         <p class="d-nota">No plano Enterprise, a ORKA sai da tela e o sistema fica com o nome, a logo e as cores da sua empresa.</p>
@@ -300,6 +308,7 @@
   function aplicarAparencia() {
     app.dataset.tema = estado.tema; app.dataset.cor = estado.cor;
     gaveta.querySelectorAll("[data-tema]").forEach((b) => { b.classList.toggle("on", b.dataset.tema === estado.tema); b.setAttribute("aria-pressed", b.dataset.tema === estado.tema); });
+    const cn = gaveta.querySelector(".d-cor-nome"); if (cn) cn.textContent = nomeCor(estado.cor);
     gaveta.querySelectorAll("[data-cor]").forEach((b) => { b.classList.toggle("on", b.dataset.cor === estado.cor); b.setAttribute("aria-pressed", b.dataset.cor === estado.cor); });
   }
 
