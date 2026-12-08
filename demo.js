@@ -16,22 +16,22 @@
     pronto: { nome: "Pronto", cor: "var(--d-e-pronto)" },
   };
   const PEDIDOS = [
-    { n: "1823", cli: "Mariana Souza", peca: "Aliança Mavie 3mm · Ouro 18k", etapa: "producao", com: "Dener", prev: "28/11", vend: "Juliana", alerta: "Parado há 2 dias na bancada" },
-    { n: "1831", cli: "Rafael Lima", peca: "Solitário Astrid · Ouro 18k", etapa: "producao", com: "Bruno", prev: "30/11", vend: "Camila", alerta: "Vence hoje" },
-    { n: "1840", cli: "Beatriz Alves", peca: "Par de alianças Eternal · Prata 995", etapa: "revisao", com: "Revisão", prev: "01/12", vend: "Patrícia", alerta: "Prazo curto" },
-    { n: "1842", cli: "Lucas Ferreira", peca: "Aliança Always 4mm · Prata 995", etapa: "separacao", com: "", prev: "03/12", vend: "Juliana" },
-    { n: "1845", cli: "Ana Clara Rocha", peca: "Anel de formatura · Ouro 18k", etapa: "producao", com: "Dener", prev: "02/12", vend: "Camila" },
-    { n: "1847", cli: "Pedro Henrique", peca: "Aliança Londres 6mm · Ouro 18k", etapa: "revisao", com: "Revisão", prev: "30/11", vend: "Juliana" },
-    { n: "1850", cli: "Gabriela Martins", peca: "Aparador Estrela · Ouro 18k", etapa: "pronto", com: "", prev: "01/12", vend: "Patrícia" },
-    { n: "1851", cli: "Thiago Costa", peca: "Par de alianças Sol e Lua · Prata", etapa: "separacao", com: "", prev: "04/12", vend: "Camila" },
-    { n: "1853", cli: "Juliana Prado", peca: "Solitário 6 garras · Ouro 18k", etapa: "producao", com: "Bruno", prev: "03/12", vend: "Juliana" },
-    { n: "1855", cli: "Fernanda Dias", peca: "Aliança Bella 3mm · Prata 995", etapa: "pronto", com: "", prev: "30/11", vend: "Patrícia" },
-    { n: "1856", cli: "Carlos Eduardo", peca: "Aliança Heart of Gold 5mm · Ouro", etapa: "producao", com: "Dener", prev: "05/12", vend: "Camila" },
-    { n: "1858", cli: "Larissa Mendes", peca: "Combo Prism · Prata 995", etapa: "revisao", com: "Revisão", prev: "02/12", vend: "Juliana" },
-    { n: "1860", cli: "Rodrigo Nunes", peca: "Aliança Willa 5mm · Prata 995", etapa: "separacao", com: "", prev: "07/12", vend: "Patrícia" },
-    { n: "1861", cli: "Camila Teixeira", peca: "Aparador Sofie · Ouro 18k", etapa: "producao", com: "Bruno", prev: "04/12", vend: "Juliana" },
-    { n: "1863", cli: "Vinícius Araújo", peca: "Aliança Evelyn 5mm · Ouro 18k", etapa: "pronto", com: "", prev: "02/12", vend: "Camila" },
-    { n: "1864", cli: "Isabela Gomes", peca: "Pingente coração · Prata 995", etapa: "separacao", com: "", prev: "08/12", vend: "Patrícia" },
+    { n: "1823", cli: "Mariana Souza", peca: "Aliança lisa 3mm · Ouro 18k", etapa: "producao", com: "Otávio", prev: "28/11", vend: "Helena", alerta: "Parado há 2 dias na bancada" },
+    { n: "1831", cli: "Rafael Lima", peca: "Solitário clássico · Ouro 18k", etapa: "producao", com: "Renan", prev: "30/11", vend: "Bianca", alerta: "Vence hoje" },
+    { n: "1840", cli: "Beatriz Alves", peca: "Par de alianças de namoro · Prata 995", etapa: "revisao", com: "Revisão", prev: "01/12", vend: "Lívia", alerta: "Prazo curto" },
+    { n: "1842", cli: "Lucas Ferreira", peca: "Aliança abaulada 4mm · Prata 995", etapa: "separacao", com: "", prev: "03/12", vend: "Helena" },
+    { n: "1845", cli: "Ana Clara Rocha", peca: "Anel de formatura · Ouro 18k", etapa: "producao", com: "Otávio", prev: "02/12", vend: "Bianca" },
+    { n: "1847", cli: "Pedro Henrique", peca: "Aliança chanfrada 6mm · Ouro 18k", etapa: "revisao", com: "Revisão", prev: "30/11", vend: "Helena" },
+    { n: "1850", cli: "Gabriela Martins", peca: "Aparador cravejado · Ouro 18k", etapa: "pronto", com: "", prev: "01/12", vend: "Lívia" },
+    { n: "1851", cli: "Thiago Costa", peca: "Par de alianças finas · Prata", etapa: "separacao", com: "", prev: "04/12", vend: "Bianca" },
+    { n: "1853", cli: "Helena Prado", peca: "Solitário 6 garras · Ouro 18k", etapa: "producao", com: "Renan", prev: "03/12", vend: "Helena" },
+    { n: "1855", cli: "Fernanda Dias", peca: "Aliança fina 3mm · Prata 995", etapa: "pronto", com: "", prev: "30/11", vend: "Lívia" },
+    { n: "1856", cli: "Carlos Eduardo", peca: "Aliança com pedra 5mm · Ouro", etapa: "producao", com: "Otávio", prev: "05/12", vend: "Bianca" },
+    { n: "1858", cli: "Larissa Mendes", peca: "Combo aliança e aparador · Prata 995", etapa: "revisao", com: "Revisão", prev: "02/12", vend: "Helena" },
+    { n: "1860", cli: "Rodrigo Nunes", peca: "Aliança trançada 5mm · Prata 995", etapa: "separacao", com: "", prev: "07/12", vend: "Lívia" },
+    { n: "1861", cli: "Bianca Teixeira", peca: "Aparador meia-aliança · Ouro 18k", etapa: "producao", com: "Renan", prev: "04/12", vend: "Helena" },
+    { n: "1863", cli: "Vinícius Araújo", peca: "Aliança com friso 5mm · Ouro 18k", etapa: "pronto", com: "", prev: "02/12", vend: "Bianca" },
+    { n: "1864", cli: "Isabela Gomes", peca: "Pingente coração · Prata 995", etapa: "separacao", com: "", prev: "08/12", vend: "Lívia" },
   ];
   const FRASES = [
     "Tudo o que a mente humana pode conceber e acreditar, ela pode alcançar. (Napoleon Hill)",
@@ -248,7 +248,7 @@
   function abrirPedido(n) {
     const p = PEDIDOS.find((x) => x.n === n); if (!p) return;
     const passos = [["27/11 09:12", "Liberado para produção", "Separação"]];
-    if (p.etapa !== "separacao") passos.push(["27/11 10:40", "Distribuído para " + (p.com && p.com !== "Revisão" ? p.com : "Dener"), "Produção"], ["27/11 11:05", "Recebido na bancada", (p.com && p.com !== "Revisão" ? p.com : "Dener")]);
+    if (p.etapa !== "separacao") passos.push(["27/11 10:40", "Distribuído para " + (p.com && p.com !== "Revisão" ? p.com : "Otávio"), "Produção"], ["27/11 11:05", "Recebido na bancada", (p.com && p.com !== "Revisão" ? p.com : "Otávio")]);
     if (p.etapa === "revisao" || p.etapa === "pronto") passos.push(["29/11 16:22", "Terminado na bancada · 4,8 g", "Bancada"]);
     if (p.etapa === "pronto") passos.push(["30/11 09:48", "Revisão aprovada", "Revisão"]);
     modal.innerHTML = `
