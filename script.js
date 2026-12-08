@@ -273,3 +273,29 @@ if (grupoInicial) {
   addEventListener("resize", igualar); igualar();
   if (document.fonts) document.fonts.ready.then(igualar);
 })();
+
+// ---------- Contador: há quanto tempo a pessoa está na página ----------
+const relogio = document.getElementById("relogio");
+if (relogio) {
+  const inicio = Date.now();
+  setInterval(() => {
+    const s = Math.floor((Date.now() - inicio) / 1000);
+    relogio.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }, 1000);
+}
+
+// ---------- Caso real: os números sobem quando aparecem ----------
+document.querySelectorAll("[data-ate]").forEach((el) => {
+  const o = new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    const fim = +el.dataset.ate, t0 = performance.now(), dur = 1400;
+    const passo = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(fim * e).toLocaleString("pt-BR");
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }, { threshold: 0.5 });
+  o.observe(el);
+});

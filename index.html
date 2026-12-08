@@ -62,7 +62,6 @@
         <a href="#recursos">Recursos</a>
         <a href="#planos">Planos</a>
         <a href="/novidades">Novidades</a>
-        <a href="/tutoriais">Tutoriais</a>
         <a href="#perguntas">Dúvidas</a>
         <a href="#contato" class="menu-so-celular">Contato</a>
       </nav>
@@ -169,6 +168,7 @@
         </div>
 
         <p class="problema-fecho revelar">Sua produção precisa estar <span>visível.</span></p>
+        <p class="relogio revelar" aria-live="off"><span class="relogio-ponto" aria-hidden="true"></span><span>Você está nesta página há <b id="relogio">0:00</b>. Hoje, quanto tempo alguém da sua fábrica passou procurando pedido?</span></p>
       </section>
 
       <!-- ========== 03. COMO FUNCIONA ========== -->
@@ -332,6 +332,26 @@
             <p>Em Franca, São Paulo. A gente conhece a rotina: os pedidos chegando, as peças passando de mão em mão, as etapas acumulando, o cliente cobrando e o gestor tentando acompanhar tudo ao mesmo tempo.</p>
             <p>Foi dessa realidade que surgiu a ORKA. Primeiro, usamos na nossa própria operação. Agora, estamos preparando o sistema para outras fábricas.</p>
             <p class="origem-assinatura">Feito por quem vive a produção.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CASO REAL ==========
+           Escondido (hidden) até chegarem os números de antes e depois do Tiny.
+           Para mostrar: tirar o "hidden" da section e preencher os data-ate. -->
+      <section class="secao caso" id="caso" hidden>
+        <div class="caso-caixa escura revelar">
+          <p class="secao-etiqueta">A primeira fábrica</p>
+          <h2>Uma semana de ORKA, <span>em números.</span></h2>
+          <p class="caso-sub">Primeira semana com o sistema completo, de 1 a 7 de dezembro de 2026, numa fábrica de joias em Franca (SP).</p>
+          <div class="caso-numeros">
+            <div class="caso-n"><b data-ate="75">0</b><span>pedidos entraram no sistema</span></div>
+            <div class="caso-n"><b data-ate="91">0</b><span>etapas registradas na hora</span></div>
+            <div class="caso-n"><b data-ate="47">0</b><span>peças revisadas e pesadas</span></div>
+            <div class="caso-n"><b data-ate="11">0</b><span>pessoas da equipe usando</span></div>
+          </div>
+          <div class="caso-antes" id="caso-antes" hidden>
+            <!-- Antes e depois, com os números do Tiny. Ex.: <div><small>Antes</small><b>X</b><small>Depois</small><b>Y</b><span>o que mede</span></div> -->
           </div>
         </div>
       </section>
@@ -504,7 +524,6 @@
           <a href="#planos">Planos</a>
           <a href="/compare">Comparar planos</a>
           <a href="/novidades">Novidades</a>
-          <a href="/tutoriais">Tutoriais</a>
           <a href="#perguntas">Dúvidas</a>
         </div>
         <div>
