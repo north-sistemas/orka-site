@@ -1540,3 +1540,78 @@ details p {
 .planos-comparar-caixa .planos-nota { margin: 0; }
 .cta-curto { display: none; }
 @media (min-width: 821px) and (max-width: 1180px) { .cta-longo { display: none; } .cta-curto { display: inline; } }
+
+
+/* =========================================================
+   Movimento: cartões, passos com som, conversa e abas
+   ========================================================= */
+
+/* Todos os cartões crescem de leve ao passar o mouse */
+.cartao, .passo, .tela, .plano {
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out, scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s, background-color 0.35s;
+}
+@media (hover: hover) {
+  .cartao:hover, .passo:hover, .tela:hover, .plano:hover { scale: 1.025; translate: 0 -3px; box-shadow: 0 24px 50px -24px var(--sombra); border-color: rgba(52, 211, 177, 0.35); }
+}
+.cartao.visivel:hover { transform: translateY(0); }
+
+/* Linha de status no rodapé de cada passo */
+.passo { overflow: hidden; }
+.passo-status { position: relative; display: flex; align-items: center; gap: 2px; margin-top: 18px; min-height: 36px; padding: 0 14px; border-radius: 10px; background: var(--vidro); border: 1px solid var(--linha); font-size: 13.5px !important; font-weight: 600; color: var(--texto-2) !important; overflow: hidden; transition: background 0.35s, border-color 0.35s, color 0.35s; }
+.ps-vazio, .ps-cheio { transition: opacity 0.3s, transform 0.3s; white-space: nowrap; }
+.ps-cheio { position: absolute; left: 14px; opacity: 0; transform: translateY(8px); }
+.passo.feito .ps-vazio { opacity: 0; transform: translateY(-8px); }
+.passo.feito .ps-cheio { opacity: 1; transform: none; }
+.ps-vazio { color: var(--suave); font-weight: 500; }
+.ps-cursor { width: 2px; height: 16px; background: var(--destaque); border-radius: 2px; opacity: 0; }
+.passo.digitando .ps-cursor { opacity: 1; animation: piscar 0.8s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+
+/* 01 Bipa: a linha vermelha desce pelo cartão */
+.passo-laser { position: absolute; left: -10%; right: -10%; top: 0; height: 2px; background: #ff3b47; box-shadow: 0 0 12px 3px rgba(255, 59, 71, 0.55), 0 0 40px 8px rgba(255, 59, 71, 0.2); opacity: 0; pointer-events: none; z-index: 2; }
+.passo.lendo .passo-laser { animation: laser 0.9s cubic-bezier(0.45, 0, 0.55, 1) both; }
+@keyframes laser { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.passo[data-passo="bipa"].feito .passo-icone { animation: pulso 0.4s ease-out; }
+@keyframes pulso { 50% { transform: scale(1.12); } }
+
+/* 02 Informa: o lápis balança enquanto digita */
+.passo.digitando .passo-icone svg { animation: escrever 0.35s ease-in-out infinite alternate; }
+@keyframes escrever { from { transform: rotate(-8deg) translateX(-1px); } to { transform: rotate(6deg) translateX(1px); } }
+.passo[data-passo="informa"] .passo-status { color: var(--texto) !important; }
+
+/* 03 Conclui: fica verde e o visto se redesenha */
+.passo[data-passo="conclui"].feito { border-color: var(--aurora); background-color: color-mix(in srgb, var(--aurora) 9%, var(--cartao)); }
+.passo[data-passo="conclui"].feito .passo-icone { background: var(--aurora); color: #0b1b1e; animation: pulso 0.45s ease-out; }
+.passo[data-passo="conclui"].feito .passo-icone path { stroke-dasharray: 24; animation: visto 0.45s ease-out both; }
+@keyframes visto { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.passo[data-passo="conclui"].feito .passo-status { background: color-mix(in srgb, var(--aurora) 16%, transparent); border-color: color-mix(in srgb, var(--aurora) 45%, transparent); color: var(--destaque) !important; }
+
+/* Conversa do cartão 03: as mensagens sobem e trocam */
+.conversa { height: 132px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34px); mask-image: linear-gradient(to bottom, transparent 0, #000 34px); }
+.conversa .balao { margin: 0 0 8px; flex-shrink: 0; }
+.conversa .balao.entra { animation: balao 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes balao { from { opacity: 0; transform: translateY(14px) scale(0.92); max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; } 40% { max-height: 60px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 8px; } to { opacity: 1; transform: none; max-height: 60px; } }
+.conversa .balao.digitando-balao { display: inline-flex; gap: 4px; padding: 11px 14px; }
+.digitando-balao i { width: 6px; height: 6px; border-radius: 50%; background: var(--suave); animation: pontinho 1s infinite ease-in-out; }
+.digitando-balao i:nth-child(2) { animation-delay: 0.15s; } .digitando-balao i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pontinho { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-3px); opacity: 1; } }
+
+/* Abas dos recursos: a pílula desliza e os itens surgem um a um */
+.abas { position: relative; }
+.aba { position: relative; z-index: 1; }
+.aba.ativa { background: transparent; color: #0b1b1e; }
+.aba-pilula { position: absolute; top: 5px; bottom: 5px; left: 5px; width: 0; border-radius: 999px; background: var(--aurora); box-shadow: 0 8px 24px -8px rgba(52, 211, 177, 0.7); transition: left 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), width 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.recursos-grupo.anima .recurso { animation: chip 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes chip { from { opacity: 0; transform: translateY(12px) scale(0.92); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.recurso { transition: border-color 0.25s, background 0.25s, scale 0.25s; }
+@media (hover: hover) { .recurso:hover { scale: 1.04; border-color: rgba(52, 211, 177, 0.45); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao:hover, .passo:hover, .tela:hover, .plano:hover { scale: 1; translate: none; }
+  .passo-laser, .recursos-grupo.anima .recurso, .conversa .balao.entra { animation: none !important; }
+  .aba-pilula { transition: none; }
+}
+.conversa .balao { align-self: flex-start; }
+.conversa .balao-resposta { align-self: flex-end; }
+.ps-digitado:empty::before { content: "Peso, material, observação…"; color: var(--suave); font-weight: 500; }
+.passo.digitando .ps-digitado:empty::before { content: ""; }

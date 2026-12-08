@@ -5,10 +5,10 @@
     <script>try { if (localStorage.getItem("orka-tema") === "escuro") delete document.documentElement.dataset.tema; } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Compare os planos | ORKA</title>
-    <meta name="description" content="Compare os planos da ORKA lado a lado: Essencial, Pro, Enterprise e Corporativo. 30 dias grátis em qualquer plano." />
+    <meta name="description" content="Compare os planos da ORKA lado a lado: Essencial, Pro, Enterprise e Exclusive. 30 dias grátis em qualquer plano." />
     <meta name="theme-color" content="#071214" />
     <meta property="og:title" content="Compare os planos da ORKA" />
-    <meta property="og:description" content="Essencial, Pro, Enterprise e Corporativo lado a lado. 30 dias grátis." />
+    <meta property="og:description" content="Essencial, Pro, Enterprise e Exclusive lado a lado. 30 dias grátis." />
     <meta property="og:image" content="https://usaorka.com.br/img/compartilhar.jpg" />
     <meta property="og:url" content="https://usaorka.com.br/compare" />
     <link rel="icon" href="/img/icone.svg" type="image/svg+xml" />
@@ -53,11 +53,11 @@
       .botao-contorno { background: transparent; color: var(--texto); border: 1px solid var(--linha-forte); }
       .botao-pequeno { height: 34px; padding: 0 16px; font-size: 13px; }
 
-      main { max-width: 1160px; margin: 0 auto; padding: 120px clamp(16px, 4vw, 32px) 80px; }
-      .abre { text-align: center; margin-bottom: 48px; }
-      .abre h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 800; line-height: 1.04; }
-      .abre p { margin: 18px auto 0; max-width: 620px; font-size: clamp(16px, 2vw, 20px); color: var(--texto-2); line-height: 1.5; }
-      .ciclo { display: inline-flex; margin-top: 28px; padding: 4px; border-radius: 999px; background: var(--cartao); border: 1px solid var(--linha); }
+      main { max-width: 1160px; margin: 0 auto; padding: 96px clamp(16px, 4vw, 32px) 64px; }
+      .abre { text-align: center; margin-bottom: 24px; }
+      .abre h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1.04; }
+      .abre p { margin: 12px auto 0; max-width: 620px; font-size: clamp(16px, 2vw, 20px); color: var(--texto-2); line-height: 1.5; }
+      .ciclo { display: inline-flex; margin-top: 20px; padding: 4px; border-radius: 999px; background: var(--cartao); border: 1px solid var(--linha); }
       .ciclo button { border: 0; background: none; color: var(--texto-2); font: 600 14px Inter, sans-serif; height: 38px; padding: 0 18px; border-radius: 999px; cursor: pointer; }
       .ciclo button.on { background: var(--texto); color: var(--fundo); }
       .ciclo small { color: var(--ac-texto); font-weight: 700; margin-left: 4px; }
@@ -68,41 +68,53 @@
       .cab { position: sticky; top: 56px; z-index: 20; background: var(--fundo); padding-top: 14px; }
       .cab.compacto { border-bottom: 1px solid var(--linha); box-shadow: 0 16px 24px -16px rgba(0, 0, 0, 0.6); }
       .cab .grade { align-items: end; }
-      .plano { padding: 0 12px 18px; text-align: center; position: relative; }
-      .plano .selo { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #071214; background: var(--ac); padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+      .plano { padding: 0 12px 16px; text-align: center; position: relative; }
+      .plano .selo { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #071214; background: var(--ac); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
       .plano .selo.vazio { visibility: hidden; }
       .plano h2 { font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; }
       .plano .pra { font-size: 14px; color: var(--texto-2); margin-top: 6px; min-height: 2.6em; line-height: 1.35; }
-      .preco { margin: 12px 0 4px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.03em; }
+      .preco { margin: 8px 0 2px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.03em; }
       .preco small { font: 500 14px Inter, sans-serif; color: var(--suave); letter-spacing: 0; }
       .preco-nota { font-size: 12.5px; color: var(--suave); min-height: 1.4em; }
-      .plano .botao { margin-top: 14px; width: 100%; max-width: 200px; }
+      .plano .botao { margin-top: 10px; width: 100%; max-width: 200px; height: 40px; }
       .plano.alvo::before { content: ""; position: absolute; inset: 0 0 0 0; border-radius: 20px 20px 0 0; background: var(--alvo); border: 2px solid var(--ac); border-bottom: 0; z-index: -1; pointer-events: none; }
       .plano.alvo { padding-top: 14px; }
       .linha > [data-p="enterprise"] { background: var(--alvo); box-shadow: inset 2px 0 var(--ac), inset -2px 0 var(--ac); }
-      .cab.compacto .pra, .cab.compacto .preco-nota, .cab.compacto .selo { display: none; }
+      .cab.compacto .pra, .cab.compacto .preco-nota, .cab.compacto .selo, .cab.compacto .cab-nota { display: none; }
+      .nome-col { align-self: end; padding: 0 0 22px 16px; }
+      .cab-nota { font-size: 13px; color: var(--suave); line-height: 1.5; }
+      /* Exclusive: cartão escuro, com o nome em degradê */
+      .plano.premium { padding-top: 14px; color: #f4f7f6; }
+      .plano.premium::before { content: ""; position: absolute; inset: 0 4px; border-radius: 20px 20px 0 0; background: radial-gradient(120% 80% at 50% 0%, #17463f 0%, #0b1b1e 70%); border: 1px solid rgba(124, 242, 208, 0.28); border-bottom: 0; z-index: -1; pointer-events: none; }
+      .plano.premium h2 { background: linear-gradient(100deg, #ffffff 20%, #7cf2d0 60%, #ffffff 90%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brilho 6s ease-in-out infinite; }
+      @keyframes brilho { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+      .plano.premium .pra, .plano.premium .preco-nota, .plano.premium .preco small { color: rgba(244, 247, 246, 0.7); }
+      .plano.premium .selo { background: rgba(124, 242, 208, 0.12); color: #7cf2d0; border: 1px solid rgba(124, 242, 208, 0.4); }
+      .plano.premium .botao-contorno { color: #f4f7f6; border-color: rgba(244, 247, 246, 0.4); }
+      .plano.premium .botao-contorno:hover { background: #f4f7f6; color: #0b1b1e; }
+      @media (prefers-reduced-motion: reduce) { .plano.premium h2 { animation: none; } }
       .cab.compacto .preco { font-size: 20px; margin: 4px 0 0; }
       .cab.compacto .plano .botao { height: 32px; margin-top: 8px; font-size: 12.5px; }
       .cab.compacto .plano h2 { font-size: 18px; }
       .escolha { display: none; }
 
       .corpo { position: relative; z-index: 1; }
-      .grupo { margin-top: 44px; }
-      .grupo h3 { font-size: 21px; font-weight: 700; padding: 14px 16px; border-radius: 14px; background: var(--grupo); color: var(--texto); }
+      .grupo { margin-top: 36px; }
+      .grupo h3 { font-size: 19px; font-weight: 700; padding: 0 16px 12px; border-bottom: 1.5px solid var(--texto); color: var(--texto); }
       .linha { border-bottom: 1px solid var(--linha); }
-      .grupo .linha:nth-of-type(odd) { background: var(--faixa); }
-      .linha > div { padding: 18px 12px; font-size: 15.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--texto); line-height: 1.35; }
+      .grupo .linha:nth-of-type(even) { background: var(--faixa); }
+      .linha > div { padding: 14px 12px; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--texto); line-height: 1.35; }
       .linha > div:first-child { flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; color: var(--texto); font-weight: 600; padding-left: 16px; }
-      .linha .dica { display: block; font-size: 13px; font-weight: 400; color: var(--suave); margin-top: 3px; }
-      .sim { width: 28px; height: 28px; border-radius: 50%; background: var(--ac); color: #06201b; display: inline-grid; place-items: center; }
+      .linha .dica { display: block; font-size: 12.5px; font-weight: 400; color: var(--suave); margin-top: 3px; }
+      .sim { width: 24px; height: 24px; border-radius: 50%; background: var(--ac); color: #06201b; display: inline-grid; place-items: center; }
       .nao { width: 16px; height: 2px; border-radius: 2px; background: var(--suave); display: inline-block; }
       .breve { font-size: 11.5px; font-weight: 700; color: var(--ac-texto); border: 1px solid var(--ac-texto); padding: 2px 7px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
 
-      .fim { text-align: center; margin-top: 80px; padding: 56px 24px; border-radius: 28px; background: var(--fundo-2); border: 1px solid var(--linha); }
+      .fim { text-align: center; margin-top: 56px; padding: 44px 24px; border-radius: 28px; background: var(--fundo-2); border: 1px solid var(--linha); }
       .fim h2 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; }
       .fim p { color: var(--texto-2); margin: 14px auto 26px; max-width: 560px; line-height: 1.5; }
       .fim .botoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-      .perg { max-width: 760px; margin: 72px auto 0; }
+      .perg { max-width: 760px; margin: 52px auto 0; }
       .perg h2 { font-size: 28px; margin-bottom: 18px; }
       .perg details { border-bottom: 1px solid var(--linha); padding: 18px 0; }
       .perg summary { cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
@@ -183,7 +195,7 @@
         <details><summary>Posso mudar de plano depois?</summary><p>Sim, a qualquer momento. Subindo de plano, os recursos liberam na hora. Descendo, a mudança vale a partir da próxima cobrança.</p></details>
         <details><summary>E se eu cancelar?</summary><p>Você usa até o fim do período pago. Depois, seus dados ficam guardados por 30 dias, caso queira voltar sem perder nada.</p></details>
         <details><summary>Preciso usar o Tiny?</summary><p>Não. Se você usa o Tiny (Olist), os pedidos chegam sozinhos. Se não usa, cadastra os pedidos direto na ORKA ou importa por planilha.</p></details>
-        <details><summary>Qual a diferença do Enterprise para o Corporativo?</summary><p>O Enterprise é a ORKA completa com a marca da sua empresa, para uma fábrica. O Corporativo é para quem tem mais de uma unidade, precisa de integração sob medida e quer implantação presencial com gerente de conta.</p></details>
+        <details><summary>Qual a diferença do Enterprise para o Exclusive?</summary><p>O Enterprise é a ORKA completa com a marca da sua empresa, para uma fábrica. O Exclusive é feito sob medida: mais de uma unidade, telas criadas para a sua operação, integrações próprias, implantação presencial e um gerente de conta só seu.</p></details>
       </section>
     </main>
 
@@ -196,9 +208,9 @@
           { id: "essencial", nome: "Essencial", pra: "Para organizar a produção.", mensal: 99, botao: "Testar grátis" },
           { id: "pro", nome: "Pro", pra: "Controle de toda a operação.", mensal: 197, botao: "Testar grátis" },
           { id: "enterprise", nome: "Enterprise", pra: "Tudo, com a marca da sua empresa.", mensal: 299, botao: "Testar grátis", alvo: true, selo: "Melhor escolha" },
-          { id: "corporativo", nome: "Corporativo", pra: "Para mais de uma unidade.", mensal: 907, botao: "Falar com a ORKA" }
+          { id: "exclusive", nome: "Exclusive", pra: "A ORKA feita sob medida para você.", mensal: 907, botao: "Falar com a ORKA", premium: true, selo: "Sob medida", nota: "Implantação presencial inclusa" }
         ];
-        // Recursos: [nome, dica, essencial, pro, enterprise, corporativo]. true = tem, false = não tem, texto = o que vale.
+        // Recursos: [nome, dica, essencial, pro, enterprise, exclusive]. true = tem, false = não tem, texto = o que vale.
         var BR = '<span class="breve">em breve</span>';
         var RECURSOS = [
           ["Produção", [
@@ -217,7 +229,9 @@
             ["Modo TV para a fábrica", "", false, true, true, true],
             ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
             ["Metas e desempenho das vendedoras", "", false, true, true, true],
-            ["Relatórios em PDF e planilha", "", "Básicos", true, true, true]
+            ["Relatórios em PDF e planilha", "", "Básicos", true, true, true],
+            ["Relatórios montados para a sua operação", "", false, false, false, true],
+            ["Visão de todas as unidades juntas", "Compare as fábricas no mesmo painel", false, false, false, true]
           ]],
           ["Pedidos", [
             ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
@@ -230,19 +244,24 @@
             ["Logo e cores da sua empresa", "", false, false, true, true],
             ["Nome do sistema definido por você", "A marca ORKA sai da tela", false, false, true, true],
             ["Ficha de impressão com a sua logo", "", false, false, true, true],
+            ["Endereço próprio", "sistema.suaempresa.com.br", false, false, true, true],
+            ["App no celular com o seu ícone", "", false, false, true, true],
             ["Temas e cores de pedras para cada pessoa", "", true, true, true, true]
           ]],
           ["Equipe e segurança", [
             ["Pessoas usando", "", "Até 5", "Até 15", "Até 40", "Ilimitado"],
-            ["Unidades (fábricas)", "", "1", "1", "1", "Até 5"],
+            ["Unidades (fábricas)", "", "1", "1", "1", "Quantas precisar"],
             ["Permissões por pessoa", "Cada um vê só as telas dele", true, true, true, true],
             ["Login com app autenticador", "", true, true, true, true],
             ["Histórico de quem fez o quê", "", "30 dias", "1 ano", "Completo", "Completo"]
           ]],
           ["Atendimento", [
-            ["Suporte", "", "E-mail", "WhatsApp", "WhatsApp prioritário", "Gerente de conta"],
+            ["Suporte", "", "E-mail", "WhatsApp", "WhatsApp prioritário", "Gerente de conta só seu"],
+            ["Tempo de resposta", "", "Até 2 dias úteis", "No mesmo dia", "Até 2 horas", "Até 30 minutos"],
             ["Implantação", "Ajuda para colocar a fábrica no sistema", "Guiada por vídeo", "Online", "Online, acompanhada", "Presencial"],
             ["Treinamento da equipe", "", false, "1 sessão", "Ilimitado", "Ilimitado"],
+            ["Reunião de resultados", "Os números da fábrica revisados com você", false, false, "A cada 3 meses", "Todo mês"],
+            ["Telas feitas sob medida", "Pensadas para o jeito da sua fábrica", false, false, false, true],
             ["Acesso antecipado aos recursos novos", "", false, false, true, true]
           ]]
         ];
@@ -255,11 +274,11 @@
           return v;
         };
         function cabecalho() {
-          var h = '<div class="nome-col"></div>';
+          var h = '<div class="nome-col"><p class="cab-nota">Preços por mês.<br />30 dias grátis em todos.</p></div>';
           PLANOS.forEach(function (p) {
             var mes = ciclo === "anual" ? Math.round((p.mensal * 10) / 12) : p.mensal;
-            var nota = ciclo === "anual" ? reais(p.mensal * 10) + " por ano" : (p.id === "enterprise" ? "Só R$ 102 a mais que o Pro" : "");
-            h += '<div class="plano' + (p.alvo ? " alvo" : "") + '" data-p="' + p.id + '">' +
+            var nota = ciclo === "anual" ? reais(p.mensal * 10) + " por ano" : (p.id === "enterprise" ? "Só R$ 102 a mais que o Pro" : (p.nota || ""));
+            h += '<div class="plano' + (p.alvo ? " alvo" : "") + (p.premium ? " premium" : "") + '" data-p="' + p.id + '">' +
               '<span class="selo' + (p.selo ? "" : " vazio") + '">' + (p.selo || "-") + "</span>" +
               "<h2>" + p.nome + '</h2><p class="pra">' + p.pra + "</p>" +
               '<p class="preco">' + reais(mes) + "<small>/mês</small></p>" +
