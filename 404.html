@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+  <head>
+    <meta charset="UTF-8" />
+    <script>try { if (localStorage.getItem("orka-tema") === "escuro") delete document.documentElement.dataset.tema; } catch (e) {}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada | ORKA</title>
+    <link rel="icon" href="/img/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      .nao-achou { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 32px 20px; }
+      .nao-achou > div { max-width: 460px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .nao-achou img.orki { width: 180px; height: auto; }
+      .nao-achou h1 { font-family: Sora, Inter, sans-serif; font-size: clamp(26px, 4vw, 34px); margin: 0; }
+      .nao-achou p { margin: 0; opacity: .8; line-height: 1.6; }
+      .nao-achou .bts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <main class="nao-achou">
+      <div>
+        <a href="/" aria-label="ORKA, página inicial"><img class="so-escuro" src="/img/logo-branca.svg" alt="ORKA" width="110" height="25" /><img class="so-claro" src="/img/logo-oceano.svg" alt="ORKA" width="110" height="25" /></a>
+        <img class="orki" src="/img/mascotes/orki-procurando.png" alt="" width="512" height="512" />
+        <h1>Essa página não existe</h1>
+        <p>O Orki procurou por todo canto e não achou. O endereço pode ter sido digitado errado, ou a página mudou de lugar.</p>
+        <div class="bts"><a class="botao" href="/">Ir para o início</a><a class="botao botao-contorno" href="/compare">Ver os planos</a></div>
+      </div>
+    </main>
+  </body>
+</html>

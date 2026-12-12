@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_print.html
+
+Sitemap: https://usaorka.com.br/sitemap.xml
