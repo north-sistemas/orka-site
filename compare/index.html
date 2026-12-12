@@ -151,6 +151,7 @@
     
       .topo-menu a { white-space: nowrap; }
       @media (min-width: 1101px) and (max-width: 1240px) { .topo-menu { gap: 14px; font-size: 13px; } }
+      @media (max-width: 860px) { .cta-curto { display: inline; } }
     </style>
   </head>
   <body>
@@ -192,7 +193,7 @@
         <h2>Teste 30 dias com os seus pedidos.</h2>
         <p>Sem cartão de crédito. A gente ajuda a colocar a sua fábrica no sistema e você decide o plano no fim do teste.</p>
         <div class="botoes">
-          <a href="/#contato" class="botao">Começar o teste grátis</a>
+          <a href="/teste" class="botao">Começar o teste grátis</a>
           <a href="/conheca" class="botao botao-contorno">Conhecer a ORKA</a>
         </div>
       </section>
@@ -292,7 +293,7 @@
               "<h2>" + p.nome + '</h2><p class="pra">' + p.pra + "</p>" +
               '<p class="preco">' + reais(mes) + "<small>/mês</small></p>" +
               '<p class="preco-nota">' + nota + "</p>" +
-              '<a class="botao' + (p.alvo ? "" : " botao-contorno") + '" href="/#contato">' + p.botao + "</a></div>";
+              '<a class="botao' + (p.alvo ? "" : " botao-contorno") + '" href="' + (p.premium ? "/#contato" : "/teste") + '">' + p.botao + "</a></div>";
           });
           document.getElementById("planos").innerHTML = h;
         }
