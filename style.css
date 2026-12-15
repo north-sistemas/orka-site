@@ -1688,3 +1688,25 @@ details p {
 .comparar-botao { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--aurora); color: #0b1b1e; font-weight: 700; font-size: 15px; white-space: nowrap; flex: none; }
 .comparar-botao svg { width: 18px; height: 18px; transition: transform 0.3s; }
 @media (max-width: 720px) { .comparar-faixa { flex-direction: column; align-items: stretch; text-align: center; padding: 24px 20px; } .comparar-icones { margin: 0 auto; } .comparar-texto { text-align: center; } .comparar-botao { justify-content: center; } }
+
+/* ========== NOVO: Análise de vendas e Previsão ========== */
+.novo-grade { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.novo-texto h2 span { background: linear-gradient(90deg, var(--aurora, #34d3b1), var(--aurora-clara, #7cf2d0)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.novo-texto > p:not(.secao-etiqueta):not(.novo-planos) { margin-top: 16px; color: var(--texto-2); font-size: 17px; line-height: 1.6; }
+.novo-lista { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+.novo-lista li { position: relative; padding-left: 30px; color: var(--texto-2); line-height: 1.5; }
+.novo-lista li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 6px; background: color-mix(in srgb, var(--destaque) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--destaque); }
+.novo-lista li::after { content: ""; position: absolute; left: 6px; top: 8px; width: 5px; height: 8px; border: solid var(--destaque); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.novo-lista b { color: var(--texto); }
+.novo-planos { margin-top: 22px; font-size: 13px; color: var(--suave); }
+.novo-print { margin: 0; position: relative; }
+.novo-print img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--linha); box-shadow: 0 40px 80px -40px var(--sombra); }
+.novo-print figcaption { position: absolute; right: 14px; bottom: 14px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(11, 27, 30, 0.78); color: #f4f7f6; }
+.novo-ramos { margin-top: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: clamp(24px, 4vw, 40px); border-radius: var(--raio); background: var(--vidro); border: 1px solid var(--linha); }
+.novo-ramos h3 { font-family: "Sora", sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.01em; }
+.novo-ramos p:not(.secao-etiqueta) { margin-top: 12px; color: var(--texto-2); line-height: 1.6; }
+.novo-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.novo-chips span { padding: 10px 16px; border-radius: 999px; background: var(--vidro-2); border: 1px solid var(--linha); font-weight: 600; font-size: 14.5px; }
+.novo-chips span:last-child { background: color-mix(in srgb, var(--destaque) 16%, transparent); border-color: color-mix(in srgb, var(--destaque) 45%, transparent); color: var(--destaque); }
+@media (max-width: 900px) { .novo-grade, .novo-ramos { grid-template-columns: 1fr; } }
+.novo-texto h2 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1.1; }
