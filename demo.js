@@ -34,9 +34,9 @@
     { n: "1864", cli: "Isabela Gomes", peca: "Pingente coração · Prata 995", etapa: "separacao", com: "", prev: "08/12", vend: "Lívia" },
   ];
   const FRASES = [
-    "Tudo o que a mente humana pode conceber e acreditar, ela pode alcançar. (Napoleon Hill)",
-    "Os detalhes não são detalhes. Eles fazem o design. (Charles Eames)",
-    "Bem feito é melhor do que bem dito. (Benjamin Franklin)",
+    ["Uma jornada de mil quilômetros começa com um único passo.", "Lao-Tsé"],
+    ["Os detalhes não são detalhes. Eles fazem o design.", "Charles Eames"],
+    ["Bem feito é melhor do que bem dito.", "Benjamin Franklin"],
   ];
 
   // Orca oficial da marca (contorno simplificado do ícone)
@@ -78,7 +78,7 @@
         <label class="d-busca">${svg("busca", 16)}<input type="search" placeholder="Buscar pedido ou cliente" aria-label="Buscar pedido ou cliente" /></label>
         <span class="d-relogio" aria-hidden="true">30/11/2026, 11:39:01</span>
         <button type="button" class="d-sino" aria-label="3 avisos" data-acao="avisos">${svg("sino", 17)}<i>3</i></button>
-        <span class="d-avatar" aria-hidden="true">AN</span>
+        <span class="d-avatar" aria-hidden="true">A</span>
       </header>
       <div class="d-corpo">
         <aside class="d-lado" aria-label="Menu">
@@ -128,46 +128,45 @@
   // ---------- Telas ----------
   const TELAS = {
     inicio() {
-      const barras = [62, 58, 74, 55, 47, 3, 44, 51, 53, 70, 65, 46, 44, 38];
-      const dias = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
-      const alertas = PEDIDOS.filter((p) => p.alerta);
+      // Igual ao Painel do gestor da ORKA: o que precisa de atenção agora e as saídas da semana
+      const saidas = [["ter", 5], ["qua", 7], ["qui", 6], ["sex", 3], ["sáb", 8], ["dom", 9], ["hoje", 4]];
+      const mx = Math.max(...saidas.map((x) => x[1]));
+      const kpi = (cor, filtro, rot, val, sub, cls) => `<button type="button" class="d-kpi" style="--k:${cor}" data-filtro="${filtro}"><span>${rot}</span><b${cls ? ` class="${cls}"` : ""}>${val}</b><small>${sub}</small></button>`;
       return `
         <div class="d-ola">
-          <h3>Bom dia!</h3>
-          <p>segunda-feira, 30 de novembro · <span class="d-frase">${FRASES[estado.frase]}</span></p>
-        </div>
-        <div class="d-acoes">
-          <label class="d-bipar">${svg("codigo", 16)}<input inputmode="numeric" enterkeyhint="go" placeholder="Bipar pedido (tente 1823)" aria-label="Bipar pedido" /></label>
-          <button type="button" class="d-btn" data-acao="resumo">Resumo do dia</button>
-          <button type="button" class="d-btn" data-acao="personalizar">Personalizar painel</button>
-          <button type="button" class="d-btn" data-aba="tv">Modo TV</button>
+          <div class="d-ola-txt">
+            <h3>Bom dia, Ana!</h3>
+            <p>Segunda-feira, 30 de novembro · atualiza sozinho</p>
+            <blockquote class="d-frase"><span aria-hidden="true">&ldquo;</span><div><i>${FRASES[estado.frase][0]}</i><small>${FRASES[estado.frase][1]}</small></div></blockquote>
+          </div>
+          <div class="d-acoes">
+            <label class="d-bipar">${svg("codigo", 16)}<input inputmode="numeric" enterkeyhint="go" placeholder="Bipar pedido (tente 1823)" aria-label="Bipar pedido" /></label>
+            <button type="button" class="d-btn" data-acao="meta">Meta do dia</button>
+            <button type="button" class="d-btn" data-acao="resumo">Resumo do dia</button>
+            <button type="button" class="d-btn d-btn-ac" data-aba="tv">Modo TV</button>
+          </div>
         </div>
         <div class="d-kpis">
-          <button type="button" class="d-kpi" style="--k:var(--d-e-prod)" data-filtro="producao">${svg("chave", 15)}<span>Em produção</span><b>46</b><small>5 entraram hoje</small></button>
-          <button type="button" class="d-kpi" style="--k:var(--d-e-rev)" data-filtro="revisao">${svg("lupa", 15)}<span>Em revisão</span><b>14</b><small>0 em retrabalho</small></button>
-          <button type="button" class="d-kpi" style="--k:var(--d-e-pronto)" data-filtro="pronto">${svg("check", 15)}<span>Prontos hoje</span><b>18</b><small class="bom">+18 em relação a ontem</small></button>
-          <button type="button" class="d-kpi" style="--k:var(--d-alerta)" data-filtro="atrasados">${svg("relogio", 15)}<span>Urgentes e em andamento</span><b class="ruim">9</b><small>4 vencem hoje</small></button>
-          <div class="d-kpi d-kpi-meta" style="--k:#e3b341">${svg("sobe", 15)}<span>Faturamento do dia</span><b>R$ 18.450</b><i class="d-meta"><em style="width:74%"></em></i><small>74% da meta de R$ 25.000</small></div>
+          ${kpi("var(--d-e-sep)", "separacao", "Para liberar", "9", "em Separação esperando")}
+          ${kpi("var(--d-e-rev)", "producao", "Na produção", "26", "6 sem ninguém · 20 na bancada")}
+          ${kpi("var(--d-alerta)", "atrasados", "Atrasados", "3", "prazo já passou", "ruim")}
+          ${kpi("#e3b341", "atrasados", "Vencem hoje", "3", "1 vence amanhã", "amarelo")}
+          ${kpi("var(--d-e-pronto)", "revisao", "Saíram hoje", '4<small class="d-de">/ 8</small>', "da produção para Revisão")}
+          ${kpi("var(--d-ac)", "revisao", "Na revisão", "7", "6 revisadas hoje")}
         </div>
         <div class="d-grade">
           <section class="d-caixa">
-            <header><b>Produção concluída por dia</b><small>Últimos 14 dias</small></header>
-            <div class="d-barras">${barras.map((v, i) => `<div title="${dias[i]}/11: ${v} peças"><i style="height:${v}%"${i === 13 ? ' class="hoje"' : ""}></i><span>${dias[i]}</span></div>`).join("")}</div>
-            <small class="d-nota">Barra clara: hoje, ainda parcial.</small>
+            <header><b>Precisa de você agora</b><small>atualizado às 11:39</small></header>
+            <div class="d-precisa">
+              <button type="button" style="--c:var(--d-e-rev)" data-filtro="producao"><b>6</b><span><strong>Pedidos sem ninguém</strong><small>distribuir para a bancada</small></span>›</button>
+              <button type="button" style="--c:var(--d-e-prod)" data-filtro="separacao"><b>9</b><span><strong>Pedidos esperando liberação</strong><small>liberar para a produção na Separação</small></span>›</button>
+              <button type="button" style="--c:var(--d-alerta)" data-pedido="1823"><b>3</b><span><strong>Atrasados na produção</strong><small>o mais antigo venceu em 27/11/2026</small></span>›</button>
+            </div>
           </section>
           <section class="d-caixa">
-            <header><b>Pedidos por status</b></header>
-            <div class="d-rosca"><div><b>69</b><small>ativos</small></div></div>
-            <ul class="d-legenda"><li style="--c:var(--d-ac)">Produção <b>46</b></li><li style="--c:var(--d-ac-2)">Revisão <b>14</b></li><li style="--c:var(--d-ac-3)">Prontos <b>9</b></li></ul>
-          </section>
-          <section class="d-caixa">
-            <header><b>Alertas operacionais</b><button type="button" class="d-link" data-filtro="atrasados">Ver pedidos</button></header>
-            <div class="d-alertas">${alertas.map((p) => `<button type="button" data-pedido="${p.n}"><span class="d-tag ${p.alerta.startsWith("Parado") ? "amarelo" : p.alerta.startsWith("Vence") ? "vermelho" : "laranja"}">${p.alerta.split(" ")[0]}</span><span><b>#${p.n}</b> ${p.alerta.toLowerCase()}</span></button>`).join("")}</div>
-          </section>
-          <section class="d-caixa">
-            <header><b>Separação</b><button type="button" class="d-link" data-filtro="separacao">Abrir</button></header>
-            <div class="d-sep"><b>12</b><span>aprovados esperando</span></div>
-            <div class="d-sep-rodape"><span class="ruim">1 atrasado</span><span>19 liberados hoje</span></div>
+            <header><b>Saídas da produção · últimos 7 dias</b><small>42 peças na semana</small></header>
+            <div class="d-barras d-barras-7">${saidas.map(([d, v], i) => `<div title="${d}: ${v} peças"><em>${v}</em><i style="height:${Math.round((v * 100) / mx)}%"${i === 6 ? ' class="hoje"' : ""}></i><span>${d}</span></div>`).join("")}</div>
+            <small class="d-nota">Meta: 8 por dia. Hoje faltam 4.</small>
           </section>
         </div>`;
     },
@@ -329,7 +328,8 @@
     const ac = t.closest("[data-acao]"); if (!ac) return;
     const a = ac.dataset.acao;
     if (a === "personalizar") return abrirGaveta();
-    if (a === "resumo") return toast("Resumo do dia: 18 prontos, 14 em revisão, 9 urgentes. Às 18h ele chega no celular do gestor.");
+    if (a === "resumo") return toast("Resumo do dia: 4 saíram da produção, 6 revisadas, 3 atrasados. Às 18h ele chega no celular do gestor.");
+    if (a === "meta") return toast("Meta do dia: 8 peças saindo da produção. Hoje já saíram 4.");
     if (a === "avisos") return toast("3 avisos: #1823 parado, #1831 vence hoje, #1840 com prazo curto.");
     if (a === "restaurar") {
       Object.assign(estado, { tema: "oceano", cor: "aurora", nome: "Joalheria Exemplo" });
