@@ -289,7 +289,9 @@ if (relogio) {
   const inicio = Date.now();
   setInterval(() => {
     const s = Math.floor((Date.now() - inicio) / 1000);
-    relogio.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    const t = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    // Number pop-in (transitions.dev): só os dígitos que mudam trocam, num tambor
+    if (window.ttDigitos) window.ttDigitos(relogio, t); else relogio.textContent = t;
   }, 1000);
 }
 

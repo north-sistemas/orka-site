@@ -1,6 +1,26 @@
 /* Transições do transitions.dev no site: icon swap no botão de tema, accordion nas perguntas e learn more nos links com seta. */
 (function () {
   var raiz = document.documentElement;
+  // Number pop-in: os dígitos que mudaram trocam num tambor 3D (o velho sobe, o novo entra e assenta)
+  window.ttDigitos = function (el, str) {
+    str = String(str);
+    var atual = el.dataset.ttNum != null ? el.dataset.ttNum : el.textContent.replace(/\s+/g, "");
+    el.dataset.ttNum = str;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || atual === str) { el.textContent = str; return; }
+    el.classList.add("t-digit-group"); el.setAttribute("aria-label", str);
+    var same = 0; while (same < atual.length && same < str.length && atual[same] === str[same]) same++;
+    el.classList.remove("is-animating"); el.textContent = "";
+    str.split("").forEach(function (ch, i) {
+      var novo = document.createElement("span"); novo.className = "t-digit"; novo.textContent = ch;
+      if (i < same || !/\d/.test(ch)) { novo.dataset.same = ""; el.appendChild(novo); return; }
+      var slot = document.createElement("span"); slot.className = "t-digit-slot";
+      var fim = str.length - 1 - i; if (fim === 1) slot.dataset.stagger = "1"; else if (fim === 0) slot.dataset.stagger = "2";
+      var velho = atual[atual.length - (str.length - i)];
+      if (velho && /\d/.test(velho)) { var o = document.createElement("span"); o.className = "t-digit-old"; o.setAttribute("aria-hidden", "true"); o.textContent = velho; slot.appendChild(o); }
+      slot.appendChild(novo); el.appendChild(slot);
+    });
+    void el.offsetHeight; el.classList.add("is-animating");
+  };
   // Icon swap: lua e sol no mesmo lugar, trocando com desfoque e escala
   var tb = document.getElementById("tema-botao");
   if (tb) {

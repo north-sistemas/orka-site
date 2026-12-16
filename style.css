@@ -1732,8 +1732,8 @@ details p {
 /* Magic Bento (React Bits): luz que segue o mouse e acende a borda dos cartões */
 .mb-cartao { position: relative; isolation: isolate; }
 .mb-luz, .mb-borda { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-.mb-luz { z-index: -1; background: radial-gradient(var(--mb-raio, 260px) circle at var(--mb-x, -999px) var(--mb-y, -999px), rgba(var(--mb-rgb), calc(0.12 * var(--mb-dentro, 0))), transparent 70%); }
-.mb-borda { z-index: 3; padding: 1.5px; background: radial-gradient(calc(var(--mb-raio, 260px) * 0.75) circle at var(--mb-x, -999px) var(--mb-y, -999px), rgba(var(--mb-rgb), calc(0.95 * var(--mb-perto, 0))), rgba(var(--mb-rgb), calc(0.35 * var(--mb-perto, 0))) 45%, transparent 75%);
+.mb-luz { z-index: -1; background: radial-gradient(var(--mb-raio, 260px) circle at var(--mb-x, -999px) var(--mb-y, -999px), rgba(var(--mb-rgb), calc(0.045 * var(--mb-dentro, 0))), transparent 70%); }
+.mb-borda { z-index: 3; padding: 1px; background: radial-gradient(calc(var(--mb-raio, 260px) * 0.75) circle at var(--mb-x, -999px) var(--mb-y, -999px), rgba(var(--mb-rgb), calc(0.5 * var(--mb-perto, 0))), rgba(var(--mb-rgb), calc(0.12 * var(--mb-perto, 0))) 40%, transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .mb-faiscas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
 @media (prefers-reduced-motion: reduce) { .revelar { filter: none; transform: none; } }
