@@ -1743,3 +1743,7 @@ details p {
 .counter .counter-fita > span { display: block !important; height: 1.1em !important; }
 .caso-n b.counter { display: flex; justify-content: center; }
 .counter, .caso-n b.counter { align-items: flex-start !important; } .counter .counter-janela { vertical-align: top !important; }
+
+/* Pixel Card (React Bits) */
+.px-cartao { isolation: isolate; }
+.px-tela { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; z-index: -1; opacity: .9; }

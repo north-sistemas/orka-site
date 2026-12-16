@@ -643,10 +643,11 @@
       // Cartões com luz que segue o mouse (Magic Bento) e faíscas no clique dos botões (Click Spark)
       (function () {
         if (!window.orkaEfeitos) return;
-        [[".problema-grade", ".cartao"], [".planos", ".plano"], [".caso-numeros", ".caso-n"], [".passos", ":scope > *"]].forEach(function (p) {
+        [[".problema-grade", ".cartao"], [".caso-numeros", ".caso-n"], [".passos", ":scope > *"]].forEach(function (p) {
           document.querySelectorAll(p[0]).forEach(function (g) { orkaEfeitos.bento(g, p[1], { tilt: 0, raio: 300 }); });
         });
         orkaEfeitos.ligarFaiscas(".botao:not(.botao-contorno)");
+        document.querySelectorAll(".planos .plano").forEach(function (c) { orkaEfeitos.pixel(c, { gap: 8 }); });
       })();
     </script>
     <script>

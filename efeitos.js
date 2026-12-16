@@ -133,5 +133,54 @@
     });
   }
 
-  g.orkaEfeitos = { bento, faisca, ligarFaiscas, reordenar };
+  // ---------- Pixel Card (React Bits): ao passar o mouse, pixels acendem a partir de onde o mouse entrou e cintilam ----------
+  function pixel(cartao, opcoes) {
+    if (!cartao || cartao._pixel || reduz.matches) return;
+    cartao._pixel = true;
+    const o = Object.assign({ gap: 7, tam: 2.4, velocidade: 0.035, cores: null }, opcoes || {});
+    const cs = getComputedStyle(cartao);
+    const ac = cs.getPropertyValue('--ac').trim() || '#34d3b1';
+    const cores = o.cores || [ac, 'color-mix(in srgb, ' + ac + ' 55%, #fff)', 'color-mix(in srgb, ' + ac + ' 35%, transparent)'];
+    const tela = document.createElement('canvas'); tela.className = 'px-tela'; tela.setAttribute('aria-hidden', 'true');
+    if (getComputedStyle(cartao).position === 'static') cartao.style.position = 'relative';
+    cartao.classList.add('px-cartao'); cartao.prepend(tela);
+    const ctx = tela.getContext('2d');
+    // As cores com color-mix são convertidas uma vez para rgb
+    const sonda = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const rgbDe = c => { sonda.clearRect(0, 0, 1, 1); sonda.fillStyle = '#000'; sonda.fillStyle = c; sonda.fillRect(0, 0, 1, 1); const d = sonda.getImageData(0, 0, 1, 1).data; return `rgba(${d[0]},${d[1]},${d[2]},${(d[3] / 255).toFixed(2)})`; };
+    const paleta = cores.map(rgbDe);
+    let px = [], raf = 0, modo = 'parado', w = 0, h = 0;
+    const montar = (ox, oy) => {
+      const r = cartao.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; tela.width = w * d; tela.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      px = [];
+      for (let x = 0; x < w; x += o.gap) for (let y = 0; y < h; y += o.gap) {
+        const dist = Math.hypot(x - ox, y - oy);
+        px.push({ x, y, cor: paleta[Math.floor(Math.random() * paleta.length)], atraso: dist * 0.9, tam: 0, max: o.tam * (0.5 + Math.random() * 0.7), vel: (0.4 + Math.random() * 0.8) * o.velocidade, fase: Math.random() * Math.PI * 2, nasce: 0 });
+      }
+    };
+    const desenhar = t => {
+      raf = 0; ctx.clearRect(0, 0, w, h); let vivo = false;
+      for (const p of px) {
+        if (modo === 'entra') {
+          if (t - p.nasce < p.atraso) { vivo = true; continue; }
+          const alvo = p.max * (0.75 + 0.25 * Math.sin(t * p.vel * 0.12 + p.fase));
+          p.tam += (alvo - p.tam) * 0.18; vivo = true;
+        } else if (modo === 'sai') {
+          if (p.tam > 0.05) { p.tam -= Math.max(0.06, p.tam * 0.12); vivo = true; } else p.tam = 0;
+        }
+        if (p.tam > 0.05) { const m = (o.tam - p.tam) / 2; ctx.fillStyle = p.cor; ctx.fillRect(p.x + m, p.y + m, p.tam, p.tam); }
+      }
+      if (vivo) raf = requestAnimationFrame(desenhar); else if (modo === 'sai') modo = 'parado';
+    };
+    cartao.addEventListener('pointerenter', e => {
+      const r = cartao.getBoundingClientRect();
+      if (modo === 'parado' || !px.length) montar(e.clientX - r.left, e.clientY - r.top);
+      const t0 = performance.now(); px.forEach(p => { p.nasce = t0; });
+      modo = 'entra'; if (!raf) raf = requestAnimationFrame(desenhar);
+    });
+    cartao.addEventListener('pointerleave', () => { modo = 'sai'; if (!raf) raf = requestAnimationFrame(desenhar); });
+  }
+
+  g.orkaEfeitos = { bento, faisca, ligarFaiscas, reordenar, pixel };
 })(window);
