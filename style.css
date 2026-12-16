@@ -1806,7 +1806,7 @@ details.t-acc .t-acc-panel-inner p { padding-bottom: 20px; }
 .rg-pergunta { margin: 0; font: 500 clamp(17px, 2vw, 21px)/1.4 Inter, sans-serif; color: rgba(244, 247, 246, .78); }
 .rg-pergunta span { color: #fff; font-weight: 700; }
 /* Língua: brilho na cor de cada ramo, muro de palavras no fim e a ORKA acesa */
-.lingua { --tinta: #34d3b1; background: radial-gradient(120% 140% at 85% 110%, color-mix(in srgb, var(--tinta) 30%, transparent), transparent 60%), #0b1b1e; transition: background .5s ease; }
+.lingua { background: #0b1b1e; }
 .lingua > *:not(.lingua-muro) { position: relative; z-index: 1; }
 .lingua-muro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; opacity: 0; filter: blur(2px); transition: opacity .8s ease; pointer-events: none; font: 800 22px/1.25 "Sora", sans-serif; color: rgba(244, 247, 246, .07); white-space: nowrap; }
 .lingua-muro div { animation: lingua-corre 18s linear infinite; animation-direction: normal; }
@@ -1814,5 +1814,5 @@ details.t-acc .t-acc-panel-inner p { padding-bottom: 20px; }
 @keyframes lingua-corre { from { transform: translateX(0); } to { transform: translateX(-33.33%); } }
 .lingua.lingua-final .lingua-muro { opacity: 1; }
 .lingua-palco img.vem { filter: drop-shadow(0 0 28px rgba(52, 211, 177, .55)); }
-.lingua-palco span.vem { text-shadow: 0 0 40px color-mix(in srgb, var(--tinta) 45%, transparent); }
+
 @media (prefers-reduced-motion: reduce) { .lingua-muro div { animation: none; } }

@@ -321,7 +321,7 @@ document.querySelectorAll("[data-ate]").forEach((el) => {
   const palco = caixa.querySelector(".lingua-palco"), topo = caixa.querySelector(".lingua-topo");
   const RAMOS = ["da joalheria.", "dos calçados.", "da confecção.", "das bolsas.", "dos móveis.", "dos cosméticos.", "dos alimentos.", "da gráfica.", "de todo mundo.", "da sua fábrica."];
   // Cada ramo pinta o fundo com uma cor própria; no fim, todas as palavras viram um muro atrás e a ORKA aparece na frente
-  const CORES = ["#c9a227", "#b0603a", "#d94f7a", "#8a5a3c", "#6f8f5a", "#c86fa0", "#e08a2e", "#3d7fd9", "#34d3b1", "#34d3b1"];
+  const CORES = ["#e0b43a", "#d9845a", "#ef6f9a", "#c08a62", "#93b87a", "#e08fc0", "#f2a24a", "#6fa3f0", "#34d3b1", "#34d3b1"];
   const muro = document.createElement("div"); muro.className = "lingua-muro"; muro.setAttribute("aria-hidden", "true");
   const palavras = ["joalheria", "calçados", "confecção", "bolsas", "móveis", "cosméticos", "alimentos", "gráfica", "aro", "numeração", "grade", "gravação", "par", "tamanho"];
   muro.innerHTML = [0, 1, 2, 3, 4].map((l) => '<div style="--d:' + (l % 2 ? -1 : 1) + '">' + Array(3).fill(palavras.slice(l * 2).concat(palavras.slice(0, l * 2)).join(" · ")).join(" · ") + "</div>").join("");
@@ -336,7 +336,7 @@ document.querySelectorAll("[data-ate]").forEach((el) => {
     for (let i = 0; i < RAMOS.length; i++) {
       if (meu !== id) return;
       const sp = document.createElement("span"); sp.textContent = RAMOS[i]; if (i >= RAMOS.length - 2) sp.className = "fim";
-      palco.appendChild(sp); caixa.style.setProperty("--tinta", CORES[i]); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add("vem")));
+      palco.appendChild(sp); sp.style.color = CORES[i]; requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add("vem")));
       // Começa devagar, acelera no meio e segura nas duas últimas
       await espera(i < 2 ? 900 : i < RAMOS.length - 2 ? 520 : 1500);
       sp.classList.add("vai"); setTimeout(() => sp.remove(), 300);
