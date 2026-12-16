@@ -1759,3 +1759,9 @@ details.t-acc .t-acc-panel-inner p { padding-bottom: 20px; }
 .t-learn { display: inline-flex; align-items: center; gap: 2px; }
 /* Icon swap (transitions.dev) no botão de tema */
 .tema-botao .t-icon-swap svg { display: block !important; }
+
+/* Ajustes do checador do taste-skill: títulos na mesma escala e luzes de fundo sem vazar da seção */
+.caso-caixa h2 { font-size: clamp(30px, 4vw, 46px); }
+.novo-ramos h3 { font-size: clamp(20px, 2.2vw, 24px); }
+.aurora { overflow: hidden; }
+.hero.com-grao .aurora { display: none; }

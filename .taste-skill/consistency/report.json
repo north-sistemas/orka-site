@@ -1,0 +1,3238 @@
+{
+ "page": "/home/claude/orka-site/index.html",
+ "url": "http://127.0.0.1:5200/index.html",
+ "at": "2026-12-16T01:05:09.432Z",
+ "out": "/home/claude/orka-site/.taste-skill/consistency",
+ "widths": [
+  {
+   "width": 1440,
+   "height": 900,
+   "screens": 16,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "assets",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "stop": null,
+     "msg": "the stylesheet https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap did not load (ERR_BLOCKED_BY_ORB): everything here was measured without it",
+     "fix": "fix the path, or remove the reference"
+    },
+    {
+     "check": "empty-visual",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(1) > canvas.px-tela",
+     "text": "",
+     "stop": 10,
+     "msg": "the canvas shows nothing here: with it hidden the screen looks the same (it draws nothing over its ground), so the visitor sees only the ground behind it (and 2 more like it: canvas.px-tela, canvas.px-tela)",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 0,
+     "msg": "the nav has no bar, and its pieces sit past the content's edges (72-1368px against 140-1300px)",
+     "crop": "1440-01-nav.jpg",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 260px past the right edge of the panel it sits on (main > section.hero.escura > div.aurora > span:nth-of-type(1))",
+     "stop": 0,
+     "crop": "1440-02-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 425px past the right edge of the panel it sits on (main > section.hero.escura > div.aurora > span:nth-of-type(1))",
+     "stop": 0,
+     "crop": "1440-03-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 74px past the bottom edge of the panel it sits on (main > section.hero.escura > div.aurora > span:nth-of-type(1))",
+     "stop": 0,
+     "crop": "1440-04-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.aurora.aurora-baixa > span:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 522px past the right edge of the panel it sits on (section#recursos > div.aurora.aurora-baixa > span:nth-of-type(1))",
+     "stop": 7,
+     "crop": "1440-77-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "b.counter > span.counter-janela:nth-of-type(2) > span.counter-fita > span:nth-of-type(7)",
+     "text": "6",
+     "msg": "cut 75px at the bottom by the overflow of div.caso-numeros > div.caso-n:nth-of-type(1) > b.counter > span.counter-janela:nth-of-type(2)",
+     "stop": 9,
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar",
+     "text": "O PROBLEMA Você já deveria saber onde está esse ",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-36-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(1)",
+     "text": "01 O pedido não saiu E o gestor só descobriu qua",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-37-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(2)",
+     "text": "02 A produção depende de papel Uma tabela precis",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-38-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.cartao-conversa",
+     "text": "03 Ninguém sabe onde a informação se perdeu Você",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-39-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(4)",
+     "text": "04 O cliente ameaça ir ao Procon E você fica sem",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-40-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > p.problema-fecho.revelar",
+     "text": "Sua produção precisa estar visível.",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-41-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > p.relogio.revelar",
+     "text": "Você está nesta página há 1:04. Hoje, quanto tem",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 2,
+     "crop": "1440-42-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos",
+     "text": "01 Bipa O funcionário escaneia o código de barra",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver) on article.passo.revelar:nth-of-type(1)",
+     "stop": 3,
+     "crop": "1440-52-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.secao-topo.revelar",
+     "text": "COMO FUNCIONA Três passos. Pedido andando. Simpl",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "1440-53-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > p.passos-fecho.revelar",
+     "text": "Bipou. Informou. Concluiu.",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "1440-54-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.secao-topo.revelar",
+     "text": "O SISTEMA Cada pessoa vê o que precisa.",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "1440-60-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(1)",
+     "text": "Painel do gestor A produção inteira em uma tela:",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "1440-61-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(2)",
+     "text": "Bipar pedido Terminei App da bancada No celular ",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "1440-62-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(3)",
+     "text": "Modo TV Uma tela grande na parede da fábrica com",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "1440-63-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > div.novo-texto.revelar",
+     "text": "NOVO NA ORKA Saiba o que vende. E o que vem pela",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 5,
+     "crop": "1440-66-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > figure.novo-print.revelar",
+     "text": "Dados de exemplo",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 5,
+     "crop": "1440-67-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar",
+     "text": "PARA QUALQUER FÁBRICA A ORKA fala a língua do se",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 6,
+     "crop": "1440-73-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.secao-topo.revelar",
+     "text": "RECURSOS Tudo que a sua produção precisa, no mes",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 6,
+     "crop": "1440-74-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.abas.revelar",
+     "text": "Produção Gestão Integração",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 6,
+     "crop": "1440-75-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.recursos-grupo.ativo",
+     "text": "Código de barras em todas as etapas App da banca",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 7,
+     "crop": "1440-78-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.origem > div.origem-caixa.escura",
+     "text": "NOSSA ORIGEM A ORKA nasceu dentro de uma fábrica",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 7,
+     "crop": "1440-79-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar",
+     "text": "A PRIMEIRA FÁBRICA Uma semana de ORKA, em número",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 8,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.secao-topo.revelar",
+     "text": "PLANOS Um plano para cada tamanho de operação. C",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 9,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(1)",
+     "text": "Essencial Para organizar a produção. Pedidos e e",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 10,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(2)",
+     "text": "Pro Mais controle sobre toda a operação. Tudo do",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 10,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque",
+     "text": "Melhor escolha Enterprise O sistema com a identi",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 10,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > a.comparar-faixa.revelar",
+     "text": "Compare todos os planos lado a lado Essencial, P",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 10,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.secao-topo.revelar",
+     "text": "INDIQUE UMA FÁBRICA Fábrica conhece fábrica. Que",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-link.revelar",
+     "text": "usaorka.com.br/?i=SUAFABRICA Copiar Copiado!",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(1)",
+     "text": "1 Mande o seu link Cada cliente tem um link próp",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(2)",
+     "text": "2 A fábrica assina Quem chega pelo seu link ganh",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(3)",
+     "text": "3 Você paga menos A partir do primeiro pagamento",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > p.indica-nota.revelar",
+     "text": "O desconto vale enquanto você e as fábricas indi",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#perguntas > div.secao-topo.revelar",
+     "text": "PERGUNTAS FREQUENTES Dúvidas? Vamos direto ao po",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 12,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#perguntas > div.lista-perguntas.revelar",
+     "text": "A ORKA funciona para qualquer fábrica? Foi feita",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 12,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#contato > div.contato-caixa.escura",
+     "text": "CONTATO Vamos conhecer sua fábrica? Conte um pou",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 13,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema",
+     "text": "Você já deveria saber onde está esse pedido.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 2,
+     "crop": "1440-43-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#como-funciona",
+     "text": "Três passos. Pedido andando.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 3,
+     "crop": "1440-55-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#recursos",
+     "text": "Tudo que a sua produção precisa, no mesmo lugar.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 7,
+     "crop": "1440-80-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#indique",
+     "text": "Fábrica conhece fábrica. Quem indica paga menos.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 11,
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade",
+     "text": "01 O pedido não saiu E o gestor só descobriu qua",
+     "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 2,
+     "crop": "1440-44-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos",
+     "text": "1 Mande o seu link Cada cliente tem um link próp",
+     "msg": "3 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 11,
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "nesting",
+     "sev": "FAIL",
+     "sel": "div.d-app > div.d-corpo > main.d-main > div.d-ola",
+     "text": "Bom dia, Ana!",
+     "msg": "3 boxes deep: figure.painel-previa.revelar > div.d-app > div.d-ola (text in a box in a box)",
+     "stop": 1,
+     "crop": "1440-28-nesting.jpg",
+     "fix": "two levels at most: a card holds a lit picture (no lines, dots or plain box behind the UI), the picture holds the UI"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "(one screen)",
+     "text": "",
+     "stop": 0,
+     "msg": "3 button styles on one screen: pill, fill #34d3b1 (\"Testar 30 dias grátis\"); pill, fill #172123 (\"Meta do dia\"); pill, fill #25d366 (\"Fale com a gente\"); the odd one out: \"Fale com a gente\"",
+     "crop": "1440-05-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "stop": 0,
+     "msg": "3 button styles on the page: pill, fill #34d3b1 x5 (\"Testar 30 dias grátis\"); pill, fill #172123 x2 (\"Meta do dia\"); pill, fill #25d366 x1 (\"Fale com a gente\")",
+     "crop": "1440-06-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque > a.botao",
+     "text": "Testar 30 dias grátis",
+     "stop": 10,
+     "msg": "one button style (pill, fill #34d3b1) in 4 heights: 38, 47, 52, 54px (\"Testar 30 dias grátis\" 54px, \"Modo TV\" 38px)",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "copy-headings",
+     "sev": "FAIL",
+     "sel": "main.d-main > div.d-ola > div.d-ola-txt > h3",
+     "text": "Bom dia, Ana!",
+     "msg": "\"Bom dia, Ana!\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Você já deveria saber on\", \"Três passos. Pedido anda\", \"Cada pessoa vê o que pre\", \"Saiba o que vende. E o q\", ...)",
+     "stop": 0,
+     "crop": "1440-07-copy-headings.jpg",
+     "fix": "name the thing in every heading: the product, a part, the place or a section noun"
+    },
+    {
+     "check": "copy-actions",
+     "sev": "FAIL",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn:nth-of-type(1)",
+     "text": "Meta do dia",
+     "msg": "5 actions in the hero (\"Testar 30 dias grátis\", \"3\", \"Meta do dia\", \"Resumo do dia\", \"Modo TV\"); at most 2",
+     "stop": 0,
+     "crop": "1440-08-copy-actions.jpg",
+     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar > h2",
+     "text": "Uma semana de ORKA, em números.",
+     "msg": "h2 headings in 3 sizes, 42px (\"Saiba o que vende. E o q\") to 56px (x1.33)",
+     "stop": 8,
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar > div:nth-of-type(1) > h3",
+     "text": "A ORKA fala a língua do seu ramo.",
+     "msg": "h3 headings in 3 sizes, 20px (\"Solicite uma demonstraçã\") to 30px (x1.50)",
+     "stop": 6,
+     "crop": "1440-76-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "top-stagger",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos",
+     "text": "Essencial Para organizar a produção. Pedidos e e",
+     "msg": "3 boxes side by side start at different heights (+9, +9, +0px)",
+     "stop": 10,
+     "fix": "align the tops of the boxes in the row (one floor, one ceiling)"
+    },
+    {
+     "check": "right-edge",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque",
+     "text": "Melhor escolha Enterprise O sistema com a identi",
+     "stop": 10,
+     "msg": "its right edge runs 6px past the content's right edge (1300px, where 4 boxes end)",
+     "fix": "end it on the content's right edge, like the other blocks of its section"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar",
+     "text": "A PRIMEIRA FÁBRICA Uma semana de ORKA, em número",
+     "msg": "centred text 20px right of the middle of its page (740px against 720px)",
+     "stop": 8,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "contrast",
+     "sev": "FAIL",
+     "sel": "div.d-ola-txt > blockquote.d-frase > div > small",
+     "text": "LAO-TSÉ",
+     "stop": 1,
+     "msg": "body text over a effect reads at 4.0:1 at its worst tenth (needs 4.5:1) (and 9 more like it: \"em Separação esperando\", \"6 sem ninguém · 20 na ba\", \"prazo já passou\", \"1 vence amanhã\", ...)",
+     "crop": "1440-29-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "nav#menu > a:nth-of-type(1)",
+     "text": "Conheça",
+     "stop": 0,
+     "msg": "a caption, label or muted line in #82939b on #34d3b1 reads 1.68:1 (needs 4.5:1); 8 like it, like \"Como funciona\", \"O sistema\", \"Análise\"",
+     "crop": "1440-09-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "nav#menu > a:nth-of-type(9)",
+     "text": "Dúvidas",
+     "stop": 0,
+     "msg": "a caption, label or muted line in #82939b on #12a88f reads 1.06:1 (needs 4.5:1)",
+     "crop": "1440-10-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.hero-conteudo > p.selo",
+     "text": "Feito dentro de uma fábrica em Franca, SP",
+     "stop": 0,
+     "msg": "a caption, label or muted line in #f4f7f6 on #34d3b1 reads 1.76:1 (needs 4.5:1); 2 like it, like \"Sua produção inteira. \"",
+     "crop": "1440-11-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.hero-conteudo > p.hero-nota",
+     "text": "30 dias grátis, sem cartão. Para fábricas de joi",
+     "stop": 0,
+     "msg": "body text in #82939b on #0b1b1e reads 5.54:1 (needs 7:1)",
+     "crop": "1440-12-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.d-grade > section.d-caixa:nth-of-type(1) > header > small",
+     "text": "atualizado às 11:39",
+     "stop": 1,
+     "msg": "a caption, label or muted line in #788080 on #172123 reads 4.04:1 (needs 4.5:1); 10 like it, like \"42 peças na semana\", \"ter\", \"qua\"",
+     "crop": "1440-30-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.d-grade > section.d-caixa:nth-of-type(1) > div.d-precisa > button:nth-of-type(1)",
+     "text": "6 Pedidos sem ninguém distribuir para a bancada ",
+     "stop": 1,
+     "msg": "a caption, label or muted line in #7b8383 on #1c2829 reads 3.92:1 (needs 4.5:1); 3 like it, like \"9 Pedidos esperando li\", \"3 Atrasados na produçã\"",
+     "crop": "1440-31-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar > p.secao-etiqueta",
+     "text": "O PROBLEMA",
+     "stop": 1,
+     "msg": "a caption, label or muted line in #0f9e80 on #f4f7f6 reads 3.13:1 (needs 4.5:1); 7 like it, like \"O SISTEMA\", \"NOVO NA ORKA\", \"PARA QUALQUER FÁBRICA\"",
+     "crop": "1440-32-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar > p:nth-of-type(2)",
+     "text": "O cliente está cobrando. O prazo está chegando. ",
+     "stop": 2,
+     "msg": "body text in #5b6c73 on #f4f7f6 reads 5.08:1 (needs 7:1); 6 like it, like \"O funcionário escaneia\", \"Registra o que precisa\", \"Ranking de produtos e \"",
+     "crop": "1440-45-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(1) > span.cartao-numero",
+     "text": "01",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #0f9e80 on #ffffff reads 3.37:1 (needs 4.5:1); 6 like it, like \"02\", \"03\", \"04\"",
+     "crop": "1440-46-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > span.passo-numero",
+     "text": "01",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #e4e8e7 on #f4f7f6 reads 1.15:1 (needs 3:1); 2 like it, like \"02\"",
+     "crop": "1440-56-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(3) > span.passo-numero",
+     "text": "03",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #d4e5e1 on #e3f4f0 reads 1.15:1 (needs 3:1)",
+     "crop": "1440-57-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(3) > p:nth-of-type(1)",
+     "text": "A etapa termina, o pedido avança, e a próxima pe",
+     "stop": 3,
+     "msg": "body text in #5b6c73 on #e3f4f0 reads 4.81:1 (needs 7:1)",
+     "crop": "1440-58-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(1) > p",
+     "text": "A produção inteira em uma tela: pedidos, etapas,",
+     "stop": 4,
+     "msg": "body text in #5b6c73 on #ffffff reads 5.47:1 (needs 7:1); 7 like it, like \"No celular do funcioná\", \"Uma tela grande na par\", \"Comece com o que sua f\"",
+     "crop": "1440-64-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > div.novo-texto.revelar > p:nth-of-type(2)",
+     "text": "A Análise de vendas mostra quais produtos fazem ",
+     "stop": 5,
+     "msg": "body text in #4c595a on #f4f7f6 reads 6.78:1 (needs 7:1); 6 like it, like \"Curva ABC dos produtos\", \"Previsão de vendas. Qu\", \"Previsão de produção. \"",
+     "crop": "1440-68-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "header#topo > a.logo",
+     "text": "ORKA, voltar ao início",
+     "msg": "\"ORKA, voltar ao início\" goes to \"#\", nowhere",
+     "stop": 0,
+     "crop": "1440-13-links.jpg",
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "links",
+     "sev": "FAIL",
+     "sel": "a#link-whatsapp",
+     "text": "Conversar pelo WhatsApp",
+     "msg": "\"Conversar pelo WhatsApp\" goes to \"#\", nowhere",
+     "stop": 13,
+     "fix": "point every link at a real section, page or file"
+    },
+    {
+     "check": "visual-caption",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > figure.novo-print.revelar > figcaption",
+     "text": "Dados de exemplo",
+     "msg": "a figcaption under the picture analise-previsao.jpg: \"Dados de exemplo\"; no caption or description under any image, render or visual (house rule)",
+     "stop": 5,
+     "crop": "1440-69-visual-caption.jpg",
+     "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line"
+    },
+    {
+     "check": "phone-number",
+     "sev": "FAIL",
+     "sel": "a.zap-flutuante",
+     "text": "https://wa.me/5516992407453?text=Ol%C3%A",
+     "stop": 0,
+     "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5516992407453?text=Ol%C3%A\"; a visitor can dial it and reach a stranger",
+     "crop": "1440-14-phone-number.jpg",
+     "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number"
+    },
+    {
+     "check": "section-tile",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema",
+     "text": "Você já deveria saber onde está esse ped",
+     "shows": "section#como-funciona",
+     "msg": "the section is 964px tall (1.07 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 2307px) shows none of it and 830px of the next section, its heading \"Três passos. Pedido andando.\" on screen",
+     "stop": 2,
+     "crop": "1440-47-section-tile.jpg",
+     "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb"
+    },
+    {
+     "check": "section-tile",
+     "sev": "FAIL",
+     "sel": "section#analise",
+     "text": "Saiba o que vende. E o que vem pela fren",
+     "shows": "section#recursos",
+     "msg": "the section is 1076px tall (1.20 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 4833px) shows 109px of it and 724px of the next section, its heading \"Tudo que a sua produção precis\" on screen",
+     "stop": 19,
+     "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb"
+    },
+    {
+     "check": "field-label",
+     "sev": "FAIL",
+     "sel": "div.d-app > header.d-top > label.d-busca > input",
+     "text": "",
+     "msg": "a input[type=search] without a label you can see: its <label> is hidden",
+     "stop": 0,
+     "crop": "1440-15-field-label.jpg",
+     "fix": "put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label"
+    },
+    {
+     "check": "field-label",
+     "sev": "FAIL",
+     "sel": "div.d-ola:nth-of-type(1) > div.d-acoes:nth-of-type(2) > label.d-bipar > input",
+     "text": "",
+     "msg": "a input[type=text] without a label you can see: its <label> is hidden",
+     "stop": 0,
+     "crop": "1440-16-field-label.jpg",
+     "fix": "put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label"
+    },
+    {
+     "check": "heading-order",
+     "sev": "FAIL",
+     "sel": "main.d-main > div.d-ola:nth-of-type(1) > div.d-ola-txt:nth-of-type(1) > h3",
+     "text": "Bom dia, Ana!",
+     "msg": "\"Bom dia, Ana!\" is an h3 after an h1: a level is skipped",
+     "stop": 0,
+     "crop": "1440-17-heading-order.jpg",
+     "fix": "step down one level at a time (h1, h2, h3): change the tag, not the look; a footer's column heads are h3"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "div.d-app > div.d-corpo:nth-of-type(1) > aside.d-lado > button.on:nth-of-type(1)",
+     "text": "Início",
+     "stop": 24,
+     "msg": "Tab stop 18, button \"Início\": the focus lands on something you cannot see",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.abas.revelar:nth-of-type(3) > button.aba.ativa:nth-of-type(1)",
+     "text": "Produção",
+     "stop": 25,
+     "msg": "Tab stop 36, button \"Produção\": the focus lands on something you cannot see",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.abas.revelar:nth-of-type(3) > button.aba:nth-of-type(2)",
+     "text": "Gestão",
+     "stop": 26,
+     "msg": "Tab stop 37, button \"Gestão\": its focus change is faint: 1.19:1 against the ground, 3:1 needed",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "focus-visible",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.abas.revelar:nth-of-type(3) > button.aba:nth-of-type(3)",
+     "text": "Integração",
+     "stop": 27,
+     "msg": "Tab stop 38, button \"Integração\": its focus change is faint: 1.19:1 against the ground, 3:1 needed",
+     "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus"
+    },
+    {
+     "check": "caption",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura > p.hero-legenda",
+     "text": "Clique à vontade: abra pedidos, troque as telas ",
+     "msg": "a line of words sits right under a picture, like \"Clique à vontade: abra pedidos, troque a\": the section's text says it, or the picture speaks for itself",
+     "stop": 1,
+     "crop": "1440-33-caption.jpg",
+     "fix": "no line under a picture: never how it was made, what it shows, what is missing or what will follow (credits: one footer line)"
+    },
+    {
+     "check": "cut-text",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura > div.hero-conteudo > h1",
+     "text": "Sua produção inteira. Sob controle.",
+     "msg": "sits across the edge of a panel behind it",
+     "stop": 0,
+     "crop": "1440-18-cut-text.jpg",
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "section#telas",
+     "text": "Cada pessoa vê o que precisa.",
+     "msg": "pictures, effects and mocks cover 25% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 4,
+     "crop": "1440-65-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "section#analise",
+     "text": "Saiba o que vende. E o que vem pela frente.",
+     "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 5,
+     "crop": "1440-70-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "text-only",
+     "sev": "WARN",
+     "sel": "section#perguntas",
+     "text": "Dúvidas? Vamos direto ao ponto.",
+     "msg": "the section is only text: no picture, icon, mock or effect in it",
+     "stop": 12,
+     "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground"
+    },
+    {
+     "check": "pricing-tiers",
+     "sev": "WARN",
+     "sel": "section#planos > div.planos",
+     "text": "Essencial Para organizar a produção. Pedidos e e",
+     "msg": "3 priced cards laid out as plans, with no subscription to choose",
+     "stop": 10,
+     "fix": "plan cards only for a subscription: show rooms, dishes or goods as themselves (a photograph, what it is, its price, one action)"
+    },
+    {
+     "check": "copy-headings",
+     "sev": "WARN",
+     "sel": "section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(1) > h3",
+     "text": "O pedido não saiu",
+     "msg": "the card title \"O pedido não saiu\" names no product, part, place or section (7 card titles like it) (and 6 more like it: \"Ninguém sabe onde a info\", \"O cliente ameaça ir ao P\", \"Painel do gestor\", \"App da bancada\", ...)",
+     "stop": 2,
+     "crop": "1440-48-copy-headings.jpg",
+     "fix": "name the thing in every heading: the product, a part, the place or a section noun"
+    },
+    {
+     "check": "copy-buttons",
+     "sev": "WARN",
+     "sel": "header#topo > div.topo-acoes > a.botao.botao-pequeno",
+     "text": "Testar 30 dias grátis",
+     "msg": "\"Testar 30 dias grátis\" does not start with a verb (book, buy, try, start, get, see...) (and 6 more like it: \"3\", \"Meta do dia\", \"Resumo do dia\", \"Modo TV\", ...)",
+     "stop": 0,
+     "crop": "1440-19-copy-buttons.jpg",
+     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
+    },
+    {
+     "check": "copy-actions",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "the main action \"Testar 30 dias grátis\" does not read word for word the same in the closing section",
+     "stop": null,
+     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > span.passo-numero",
+     "text": "01",
+     "msg": "figures in 2 sizes, 30, 42px (\"R$ 99/mês\" at 30px, \"01\" at 42px)",
+     "fix": "set the page's figures (stats, measures, prices) in one or two sizes",
+     "stop": 3,
+     "crop": "1440-59-heading-scale.jpg"
+    },
+    {
+     "check": "stagger",
+     "sev": "WARN",
+     "sel": "div#conversa",
+     "text": "Você não imprimiu. Eu estava ocupada. Cadê o ped",
+     "msg": "3 rows start at 2 different left offsets (+0, +66, +0px)",
+     "stop": 2,
+     "crop": "1440-49-stagger.jpg",
+     "fix": "start every row of the list on one left edge"
+    },
+    {
+     "check": "col-edge",
+     "sev": "WARN",
+     "sel": "section#analise > div.novo-grade > figure.novo-print.revelar",
+     "text": "Dados de exemplo",
+     "msg": "the second column starts at 3 places: 658px (section#analise), 692px (section.hero.escura), 748px (section#contato)",
+     "stop": 5,
+     "crop": "1440-71-col-edge.jpg",
+     "fix": "start the second column of every split on the same one or two grid columns"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura > div.hero-conteudo > p.hero-nota",
+     "text": "30 dias grátis, sem cartão. Para fábricas de joi",
+     "msg": "centred text 8px left of the middle of its page (712px against 720px)",
+     "stop": 0,
+     "crop": "1440-20-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "main > section.secao.problema > p.relogio.revelar > span:nth-of-type(2)",
+     "text": "Você está nesta página há 0:31. Hoje, quanto tem",
+     "msg": "centred text 10px right of the middle of its box (729px against 720px)",
+     "stop": 2,
+     "crop": "1440-50-centre-axis.jpg",
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(10)",
+     "text": "Estoque de material com aviso",
+     "msg": "centred text 8px right of the middle of its page (728px against 720px)",
+     "stop": 7,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "contrast",
+     "sev": "WARN",
+     "sel": "b.counter > span.counter-janela:nth-of-type(1) > span.counter-fita > span:nth-of-type(1)",
+     "text": "0",
+     "stop": 8,
+     "msg": "large text over a effect reads at 1.0:1 at its worst tenth (needs 3:1), on a busy ground (and 12 more like it: \"5\", \"0\", \"3\", \"6\", ...)",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "contrast",
+     "sev": "WARN",
+     "sel": "b.counter > span.counter-janela > span.counter-fita > span:nth-of-type(16)",
+     "text": "5",
+     "stop": 10,
+     "msg": "large text over a effect reads at 1.1:1 at its worst tenth (needs 3:1) (and 5 more like it: \"6\", \"7\", \"8\", \"9\", ...)",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "busy-ground",
+     "sev": "WARN",
+     "sel": "b.counter > span.counter-janela:nth-of-type(1) > span.counter-fita > span:nth-of-type(2)",
+     "text": "1",
+     "stop": 8,
+     "msg": "text over a busy part of a effect (its luminance varies by 0.18 under the words) (and 17 more like it: \"3\", \"6\", \"1\", \"1\", ...)",
+     "fix": "move the text to a calm part of the picture, or put it on a panel"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura / main > section.secao.problema",
+     "text": "",
+     "stop": 1,
+     "msg": "75px between these sections, -53% against the median 160px",
+     "crop": "1440-34-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#recursos / main > section.secao.origem",
+     "text": "",
+     "stop": 7,
+     "msg": "80px between these sections, -50% against the median 160px",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 0,
+     "msg": "the nav's links and actions use 2 type families (Inter, Arial)",
+     "crop": "1440-21-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 2,
+     "msg": "the nav changes form as the page scrolls: its fill changes from none to #f4f7f6",
+     "crop": "1440-51-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "nav-labels",
+     "sev": "WARN",
+     "sel": "nav#menu > a:nth-of-type(2)",
+     "text": "Como funciona",
+     "msg": "\"Como funciona\" opens a section headed \"Três passos. Pedido andando.\"",
+     "stop": 0,
+     "crop": "1440-22-nav-labels.jpg",
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "nav-labels",
+     "sev": "WARN",
+     "sel": "nav#menu > a:nth-of-type(3)",
+     "text": "O sistema",
+     "msg": "\"O sistema\" opens a section headed \"Cada pessoa vê o que precisa.\"",
+     "stop": 0,
+     "crop": "1440-23-nav-labels.jpg",
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "nav-labels",
+     "sev": "WARN",
+     "sel": "nav#menu > a:nth-of-type(5)",
+     "text": "Recursos",
+     "msg": "\"Recursos\" opens a section headed \"Tudo que a sua produção precisa, no mesmo lugar.\"",
+     "stop": 0,
+     "crop": "1440-24-nav-labels.jpg",
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "nav-labels",
+     "sev": "WARN",
+     "sel": "nav#menu > a.menu-so-celular",
+     "text": "Contato",
+     "msg": "\"Contato\" opens a section headed \"Vamos conhecer sua fábrica?\"",
+     "stop": null,
+     "fix": "name each nav link after the heading of the section it opens"
+    },
+    {
+     "check": "fake-button",
+     "sev": "WARN",
+     "sel": "div#demo > div.d-app > header.d-top > div.d-marca",
+     "text": "ORKA | Joalheria Exemplo",
+     "stop": 0,
+     "msg": "\"ORKA | Joalheria Exemplo\" looks like a button (pill, fill #172123, the same look as the page's buttons) but is not a link or a button",
+     "crop": "1440-25-fake-button.jpg",
+     "fix": "make it a real link or button, or drop its button look"
+    },
+    {
+     "check": "fake-button",
+     "sev": "WARN",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque > span.plano-selo",
+     "text": "Melhor escolha",
+     "stop": 9,
+     "msg": "\"Melhor escolha\" looks like a button (pill, fill #34d3b1, the same look as the page's buttons) but is not a link or a button",
+     "fix": "make it a real link or button, or drop its button look"
+    },
+    {
+     "check": "copy-length",
+     "sev": "WARN",
+     "sel": "section#perguntas",
+     "text": "Dúvidas? Vamos direto ao ponto.",
+     "msg": "7 sections over 90 words a screen outside the UI mocks (\"Dúvidas? Vamos direto ao\" 307, \"Saiba o que vende. E o q\" 171, \"Um plano para cada taman\" 143); 118 words a screen across the page (1576 words in 13.3 screens): a tech page says it in about 80 or fewer",
+     "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+     "stop": 12
+    },
+    {
+     "check": "nav-current",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 1,
+     "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+     "crop": "1440-35-nav-current.jpg",
+     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
+    },
+    {
+     "check": "split-align",
+     "sev": "WARN",
+     "sel": "section#analise > div.novo-grade",
+     "text": "Saiba o que vende. E o que vem pela fren",
+     "msg": "the picture beside \"Saiba o que vende. E o que vem\" sits centred on a text column 167px taller: its top and bottom line up with nothing",
+     "fix": "set the picture's top on the heading's top (align-items: start), or let it run the column's full height",
+     "stop": 5,
+     "crop": "1440-72-split-align.jpg"
+    },
+    {
+     "check": "action-count",
+     "sev": "WARN",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque > a.botao",
+     "text": "",
+     "msg": "the main action \"Testar 30 dias grátis\" is on 5 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
+     "stop": 10,
+     "fix": "the main action in the nav, the hero and the closing call; give the other sections their own action"
+    },
+    {
+     "check": "font-load",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura > div.hero-conteudo > h1",
+     "text": "Sora",
+     "msg": "\"Sora\" is asked for by the h1 and the h2s but never loaded (no font link or @font-face loads it): it shows in its fallback",
+     "stop": 0,
+     "crop": "1440-26-font-load.jpg",
+     "fix": "load every family the type asks for: name it in the font link as start.mjs prints it, spelt as Google Fonts spells it, or ask for a family the page loads"
+    },
+    {
+     "check": "hero-enter",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura",
+     "text": "",
+     "msg": "the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)",
+     "fix": "put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter",
+     "stop": 0,
+     "crop": "1440-27-hero-enter.jpg"
+    },
+    {
+     "check": "moment-none",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+     "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+     "stop": null
+    },
+    {
+     "check": "section-tile",
+     "sev": "WARN",
+     "sel": "section#como-funciona",
+     "text": "Três passos. Pedido andando.",
+     "shows": "section#telas",
+     "msg": "the section is 834px tall (0.93 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 767px of it and only 66px of the next section's ground (\"Cada pessoa vê o que precisa.\"), none of its content",
+     "stop": 17,
+     "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb"
+    },
+    {
+     "check": "skip-link",
+     "sev": "WARN",
+     "sel": "header#topo > a.logo",
+     "text": "ORKA, voltar ao início",
+     "msg": "the first Tab stop is \"ORKA, voltar ao início\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+     "stop": null,
+     "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>"
+    },
+    {
+     "check": "form-fields",
+     "sev": "WARN",
+     "sel": "form#formulario",
+     "text": "",
+     "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+     "stop": 13,
+     "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)"
+    },
+    {
+     "check": "gl-fallback",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(1)",
+     "text": "Um plano para cada tamanho de operação.",
+     "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+     "crop": "1440-gl-01-gl-fallback.jpg",
+     "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link"
+    },
+    {
+     "check": "gl-fallback",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(2)",
+     "text": "Um plano para cada tamanho de operação.",
+     "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+     "crop": "1440-gl-02-gl-fallback.jpg",
+     "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link"
+    },
+    {
+     "check": "gl-fallback",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque",
+     "text": "Um plano para cada tamanho de operação.",
+     "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+     "crop": "1440-gl-03-gl-fallback.jpg",
+     "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar > p.secao-etiqueta",
+     "text": "O problema",
+     "msg": "with scripts switched off (a blocked or failed script) 3 lines stay hidden on screen 2, 1.5 s after load (opacity 0): \"Você já deveria sabe\", \"O cliente está cobra\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-01-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(1) > span.cartao-numero",
+     "text": "01",
+     "msg": "with scripts switched off (a blocked or failed script) 20 lines stay hidden on screen 3, 1.5 s after load (opacity 0): \"O pedido não saiu\", \"E o gestor só descob\", \"02\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-02-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > span.passo-numero",
+     "text": "01",
+     "msg": "with scripts switched off (a blocked or failed script) 12 lines stay hidden on screen 4, 1.5 s after load (opacity 0): \"Bipa\", \"O funcionário escane\", \"02\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-03-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(1) > h3",
+     "text": "Painel do gestor",
+     "msg": "with scripts switched off (a blocked or failed script) 20 lines stay hidden on screen 5, 1.5 s after load (opacity 0): \"A produção inteira e\", \"App da bancada\", \"No celular do funcio\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-04-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > div.novo-texto.revelar > p.novo-planos",
+     "text": "Ranking de produtos e vendedores no Pro · análise ",
+     "msg": "with scripts switched off (a blocked or failed script) 13 lines stay hidden on screen 6, 1.5 s after load (opacity 0): \"Para qualquer fábric\", \"A ORKA fala a língua\", \"No primeiro acesso, \": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-05-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section.secao.origem > div.origem-caixa.escura > div:nth-of-type(2) > p.secao-etiqueta",
+     "text": "Nossa origem",
+     "msg": "with scripts switched off (a blocked or failed script) 5 lines stay hidden on screen 7, 1.5 s after load (opacity 0): \"A ORKA nasceu dentro\", \"Em Franca, São Paulo\", \"Foi dessa realidade \": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-06-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar > p.secao-etiqueta",
+     "text": "A primeira fábrica",
+     "msg": "with scripts switched off (a blocked or failed script) 13 lines stay hidden on screen 8, 1.5 s after load (opacity 0): \"Uma semana de ORKA,e\", \"em números.\", \"A primeira semana co\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-07-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#planos > div.secao-topo.revelar > p.secao-etiqueta",
+     "text": "Planos",
+     "msg": "with scripts switched off (a blocked or failed script) 28 lines stay hidden on screen 9, 1.5 s after load (opacity 0): \"Um plano para cada t\", \"Comece com o que sua\", \"Essencial\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-08-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(1) > p.plano-preco",
+     "text": "R$ 99/mês",
+     "msg": "with scripts switched off (a blocked or failed script) 17 lines stay hidden on screen 10, 1.5 s after load (opacity 0): \"/mês\", \"Testar 30 dias gráti\", \"Integração com Tiny \": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-09-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(1) > span.indica-num",
+     "text": "1",
+     "msg": "with scripts switched off (a blocked or failed script) 15 lines stay hidden on screen 11, 1.5 s after load (opacity 0): \"Mande o seu link\", \"Cada cliente tem um \", \"2\": the page shows it only when a script reveals it",
+     "crop": "1440-nojs-10-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "section#perguntas > div.lista-perguntas.revelar > details:nth-of-type(4) > summary",
+     "text": "Meus funcionários precisam saber mexer em sistema?",
+     "msg": "with scripts switched off (a blocked or failed script) 13 lines stay hidden on screen 12, 1.5 s after load (opacity 0): \"Consigo saber onde e\", \"A ORKA integra com o\", \"Posso usar o sistema\": the page shows it only when a script reveals it",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "form#formulario > label:nth-of-type(4)",
+     "text": "Quantos funcionários trabalham na produção?",
+     "msg": "with scripts switched off (a blocked or failed script) 3 lines stay hidden on screen 13, 1.5 s after load (opacity 0): \"Agendar demonstração\", \"Sem compromisso. Uma\": the page shows it only when a script reveals it",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "details.t-acc:nth-of-type(1) > div.t-acc-panel > div.t-acc-panel-inner > p",
+     "text": "Foi feita para pequenas e médias fábricas que prec",
+     "msg": "with reduced motion asked for 2 lines stay hidden on screen 11, 0.7 s after it was scrolled to (opacity 0): \"Não. A ORKA funciona\": the page shows it only when a script reveals it",
+     "crop": "1440-reduced-01-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hidden-content",
+     "sev": "FAIL",
+     "sel": "details.t-acc:nth-of-type(3) > div.t-acc-panel > div.t-acc-panel-inner > p",
+     "text": "Não. Dá para criar a conta com CNPJ ou com CPF, pa",
+     "msg": "with reduced motion asked for 5 lines stay hidden on screen 12, 0.7 s after it was scrolled to (opacity 0): \"Não. O funcionário a\", \"Sim. Você vê a etapa\", \"Hoje integra com o T\": the page shows it only when a script reveals it",
+     "crop": "1440-reduced-02-hidden-content.jpg",
+     "fix": "show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)"
+    },
+    {
+     "check": "hero-screen",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura",
+     "text": "Feito dentro de uma fábrica em Franca, S",
+     "msg": "the hero ends at 1407px on a 900px screen, 507px below the fold: it ends at the fold, 1px either way (SR-1)",
+     "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+     "rule": "SR-1 T1",
+     "crop": "1440-rhythm-01-hero-screen.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.rodape.clara",
+     "text": "Sua produção inteira. Sob controle. Cont",
+     "msg": "the section is 490px tall (0.5 screens), 410px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height",
+     "crop": "1440-rhythm-02-section-height.jpg"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#planos",
+     "text": "Planos Um plano para cada tamanho de ope",
+     "msg": "the section is 1263px tall (1.4 screens), 363px over one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.secao.origem",
+     "text": "Nossa origem A ORKA nasceu dentro de uma",
+     "msg": "the section is 615px tall (0.7 screens), 285px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 9 more like it: \"Novo na ORKA Saiba o que\", \"O sistema Cada pessoa vê\", \"Recursos Tudo que a sua \") (SR-2)",
+     "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+     "rule": "SR-2 T-height"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "main > section.secao.origem",
+     "text": "Nossa origem A ORKA nasceu dentro de uma",
+     "msg": "the section starts at 5808px, 408px below the screen grid (6 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#indique",
+     "text": "Indique uma fábrica Fábrica conhece fábr",
+     "msg": "the section starts at 8594px, 406px above the screen grid (10 x 900px): sections start on whole screens (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#telas",
+     "text": "O sistema Cada pessoa vê o que precisa. ",
+     "msg": "the section starts at 3204px, 396px above the screen grid (4 x 900px): sections start on whole screens (and 9 more like it: \"Perguntas frequentes Dúv\", \"O problema Você já dever\", \"Recursos Tudo que a sua \") (SR-2)",
+     "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+     "rule": "SR-2 T-grid"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "footer.rodape.clara",
+     "text": "Sua produção inteira. Sob controle. Cont",
+     "msg": "the section's content does not fit it: its lowest content ends 459px below its top, past 418px (the section less 72px of bottom padding) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit"
+    },
+    {
+     "check": "section-height",
+     "sev": "FAIL",
+     "sel": "section#recursos",
+     "text": "Recursos Tudo que a sua produção precisa",
+     "msg": "the section's content does not fit it: its content is 141px taller than the section (scrollHeight 940, clientHeight 799) (SR-2)",
+     "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+     "rule": "SR-2 T-fit"
+    },
+    {
+     "check": "section-air",
+     "sev": "FAIL",
+     "sel": "div.d-app > div.d-corpo > aside.d-lado > hr",
+     "text": "",
+     "msg": "a rule (<hr>) between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+     "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+     "rule": "SR-3 T-dividers",
+     "crop": "1440-rhythm-03-section-air.jpg"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section#indique > div.secao-topo.revelar > h2",
+     "text": "Fábrica conhece fábrica.Quem indica paga",
+     "msg": "the screen at scroll 8100px (stride 9) shows 406px of section 10 and the heading of section 10 whole and the content of 2 sections, over 24px each beside section 9: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views",
+     "crop": "1440-rhythm-04-one-section.jpg"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section#telas > div.secao-topo.revelar > h2",
+     "text": "Cada pessoa vê o que precisa.",
+     "msg": "the screen at scroll 2700px (stride 3) shows 396px of section 4 and the heading of section 4 whole and the content of 2 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar > h2",
+     "text": "Você já deveria saber onde está esse ped",
+     "msg": "the screen at scroll 900px (stride 1) shows 393px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (and 16 more like it: scroll 4500px, scroll 10748px, scroll 5400px) (SR-4)",
+     "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+     "rule": "SR-4 T-views"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar",
+     "text": "Para qualquer fábrica A ORKA fala a líng",
+     "msg": "a band: a box 81% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+     "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+     "rule": "SR-4 T-dom"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "main > section.secao.origem > div.origem-caixa.escura",
+     "text": "Nossa origem A ORKA nasceu dentro de uma",
+     "msg": "a band: a box 81% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+     "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+     "rule": "SR-4 T-dom"
+    },
+    {
+     "check": "one-section",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar",
+     "text": "A primeira fábrica Uma semana de ORKA,em",
+     "msg": "a band: a box 81% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (and 1 more like it: \"Contato Vamos conhecer s\") (SR-4)",
+     "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+     "rule": "SR-4 T-dom"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "section#perguntas",
+     "text": "Perguntas frequentes Dúvidas? Vamos dire",
+     "msg": "the content of section 11 runs 340px from the left and 340px from the right (read from its outermost blocks: no .wrap): the page's container starts at 140px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins",
+     "crop": "1440-rhythm-05-container-edges.jpg"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "section#recursos",
+     "text": "Recursos Tudo que a sua produção precisa",
+     "msg": "the content of section 6 runs 310px from the left and 310px from the right (read from its outermost blocks: no .wrap): the page's container starts at 140px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 12 more like it: \"Conheça Como funciona O \", \"Feito dentro de uma fábr\", \"Contato Vamos conhecer s\") (SR-6)",
+     "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+     "rule": "SR-6 T1-margins"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "header#topo",
+     "text": "Conheça Como funciona O sistema Análise ",
+     "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "footer.rodape.clara",
+     "text": "Sua produção inteira. Sob controle. Cont",
+     "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 18 more like it: \"Fale com a gente\", \"Feito dentro de uma fábr\", div#hero-grao) (SR-6)",
+     "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+     "rule": "SR-6 T1-structure"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.aurora.aurora-baixa > span:nth-of-type(1)",
+     "text": "",
+     "msg": "a box runs 15-1040px, outside the container lines of section 6 at 310-1130px: full width is for background layers and grounds only (and 7 more like it: main > section.hero.escura > div.aurora > span:nth-of-type(3), main > section.hero.escura > div.aurora > span:nth-of-type(1), section#recursos > div.aurora.aurora-baixa > span:nth-of-type(2)) (SR-6)",
+     "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+     "rule": "SR-6 T2-containment"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar > p.secao-etiqueta",
+     "text": "A primeira fábrica",
+     "msg": "1 text block starts on a left line at x 643, 503px from the container's left: text starts on the container's left, or on one split line (x 633, 732, 831) (and 40 more like it: x 636, x 556, x 528) (SR-6)",
+     "fix": "start the text on the container's left, or on the one split line every split shares",
+     "rule": "SR-6 T3-left-lines"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > p.problema-fecho.revelar",
+     "text": "Sua produção precisa estar visível.",
+     "msg": "\"Sua produção precisa estar visív\" is set centred across 1160px, over half the 1160px container: text that wide is set left (and 17 more like it: \"Bipou. Informou. Conclui\", \"Uma semana de ORKA,em nú\", \"Números tirados do própr\") (SR-6)",
+     "fix": "set the text left (text-align: start)",
+     "rule": "SR-6 T4-alignment"
+    },
+    {
+     "check": "container-edges",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(3)",
+     "text": "",
+     "msg": "a box over half the container wide runs 646-1440px, not on the container's lines at 170-1270px (and 7 more like it: main > section.hero.escura > div.aurora > span:nth-of-type(4), section#recursos > div.aurora.aurora-baixa > span:nth-of-type(1), main > section.hero.escura > div.aurora > span:nth-of-type(1)) (SR-6)",
+     "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+     "rule": "SR-6 T6-right-edges"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos",
+     "text": "Essencial Para organizar a produção. Ped",
+     "msg": "a row of 2 items: its last item ends at 908px, the container's right line at 1306px; its items are 509/601px tall, not one height (2px either way) (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows",
+     "crop": "1440-rhythm-06-row-lines.jpg"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.recursos-grupo.ativo",
+     "text": "Código de barras em todas as etapas App ",
+     "msg": "a row of 2 items: its first item starts at 448px, the container's left line at 310px; its last item ends at 992px, the container's right line at 1130px (2px either way) (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div.d-app > div.d-corpo > main.d-main > div.d-grade",
+     "text": "Precisa de você agoraatualizado às 11:39",
+     "msg": "a row of 2 items: its first item starts at 265px, the container's left line at 170px; its last item ends at 1247px, the container's right line at 1270px (2px either way) (and 2 more like it: \"1 Mande o seu link Cada \", \"012345678901234567890123\") (SR-7)",
+     "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+     "rule": "SR-7 T-rows"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div.d-corpo > main.d-main > div.d-grade > section.d-caixa:nth-of-type(1)",
+     "text": "Precisa de você agoraatualizado às 11:39",
+     "msg": "a row item is cut by a frame round it: 530 x 248px of its 530 x 256px shows (SR-7)",
+     "fix": "show the row item whole: no frame cutting it",
+     "rule": "SR-7 T-clipped-cards"
+    },
+    {
+     "check": "row-lines",
+     "sev": "FAIL",
+     "sel": "div.d-corpo > main.d-main > div.d-grade > section.d-caixa:nth-of-type(2)",
+     "text": "Saídas da produção · últimos 7 dias42 pe",
+     "msg": "a row item is cut by a frame round it: 442 x 248px of its 442 x 256px shows (SR-7)",
+     "fix": "show the row item whole: no frame cutting it",
+     "rule": "SR-7 T-clipped-cards"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade",
+     "text": "Novo na ORKA Saiba o que vende. E o que ",
+     "msg": "the two columns of the split start 82px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+     "fix": "top-align both columns of the split (align-items: start)",
+     "rule": "SR-8 T-mode",
+     "crop": "1440-rhythm-07-split-pair.jpg"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar",
+     "text": "Para qualquer fábrica A ORKA fala a líng",
+     "msg": "the two columns of the split start 37px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+     "fix": "top-align both columns of the split (align-items: start)",
+     "rule": "SR-8 T-mode"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade",
+     "text": "Novo na ORKA Saiba o que vende. E o que ",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 658, on none of the split lines 633 (k=5), 732 (k=6), 831 (k=7) (SR-8)",
+     "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+     "rule": "SR-8 T-pair"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar",
+     "text": "Para qualquer fábrica A ORKA fala a líng",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 736, the first split's at 658; its right column starts at x 736, on none of the split lines 633 (k=5), 732 (k=6), 831 (k=7) (SR-8)",
+     "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+     "rule": "SR-8 T-pair"
+    },
+    {
+     "check": "split-pair",
+     "sev": "WARN",
+     "sel": "section#contato > div.contato-caixa.escura",
+     "text": "Contato Vamos conhecer sua fábrica? Cont",
+     "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 748, the first split's at 658; its right column starts at x 748, on none of the split lines 633 (k=5), 732 (k=6), 831 (k=7) (it was moving as it was read: told as a WARN, look at it at rest) (SR-8)",
+     "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+     "rule": "SR-8 T-pair"
+    },
+    {
+     "check": "split-pair",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar",
+     "text": "Para qualquer fábrica A ORKA fala a líng",
+     "msg": "the split does not run edge to edge on the container: its left column starts at 181px, the container's left at 140px; its right column ends at 1259px, the container's right at 1300px (SR-8)",
+     "fix": "run the split from the container's left line to its right line",
+     "rule": "SR-8 T-edges"
+    },
+    {
+     "check": "split-pair",
+     "sev": "WARN",
+     "sel": "section#contato > div.contato-caixa.escura",
+     "text": "Contato Vamos conhecer sua fábrica? Cont",
+     "msg": "the split does not run edge to edge on the container: its left column starts at 205px, the container's left at 140px; its right column ends at 1235px, the container's right at 1300px (it was moving as it was read: told as a WARN, look at it at rest) (SR-8)",
+     "fix": "run the split from the container's left line to its right line",
+     "rule": "SR-8 T-edges"
+    }
+   ],
+   "glAsked": 1
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "screens": 25,
+   "held": 0,
+   "errors": [],
+   "findings": [
+    {
+     "check": "empty-visual",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(1) > canvas.px-tela",
+     "text": "",
+     "stop": 16,
+     "msg": "the canvas shows nothing here: with it hidden the screen looks the same (it draws nothing over its ground), so the visitor sees only the ground behind it (and 2 more like it: canvas.px-tela, canvas.px-tela)",
+     "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "nav#menu > a:nth-of-type(1)",
+     "text": "Conheça",
+     "stop": 1,
+     "msg": "\"Conheça\" sits outside the nav bar header#topo (0-390px)",
+     "crop": "390-20-nav.jpg",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "nav",
+     "sev": "FAIL",
+     "sel": "nav#menu > a:nth-of-type(2)",
+     "text": "Como funciona",
+     "stop": 1,
+     "msg": "\"Como funciona\" sits outside the nav bar header#topo (0-390px)",
+     "crop": "390-21-nav.jpg",
+     "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it"
+    },
+    {
+     "check": "nav-covers",
+     "sev": "FAIL",
+     "sel": "a.zap-flutuante",
+     "text": "Fale com a gente",
+     "msg": "sits on top of the text \"Modo TV\" while the page scrolls: part of the line shows beside it",
+     "stop": 0,
+     "crop": "390-01-nav-covers.jpg",
+     "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 73px past the right edge of the panel it sits on (main > section.hero.escura > div.aurora > span:nth-of-type(1))",
+     "stop": 0,
+     "crop": "390-02-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(3)",
+     "text": "",
+     "msg": "runs 115px past the right edge of the panel it sits on (main > section.hero.escura > div.aurora > span:nth-of-type(1))",
+     "stop": 0,
+     "crop": "390-03-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.aurora > span:nth-of-type(4)",
+     "text": "",
+     "msg": "runs 91px past the bottom edge of the panel it sits on (main > section.hero.escura > div.aurora > span:nth-of-type(1))",
+     "stop": 0,
+     "crop": "390-04-spill.jpg",
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "spill",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.aurora.aurora-baixa > span:nth-of-type(2)",
+     "text": "",
+     "msg": "runs 121px past the right edge of the panel it sits on (section#recursos > div.aurora.aurora-baixa > span:nth-of-type(1))",
+     "stop": 12,
+     "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it"
+    },
+    {
+     "check": "collide",
+     "sev": "FAIL",
+     "sel": "header#topo",
+     "text": "Conheça Como funciona O sistema Análise Recursos",
+     "msg": "at the top of the page the fixed bar covers the picture \"\": nothing scrolls it out from under the bar",
+     "rest": "top",
+     "stop": 0,
+     "crop": "390-05-collide.jpg",
+     "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+    },
+    {
+     "check": "tap-size",
+     "sev": "FAIL",
+     "sel": "header#topo > a.logo",
+     "text": "",
+     "msg": "a 259x26px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+     "stop": 0,
+     "crop": "390-06-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "FAIL",
+     "sel": "section.hero.escura > div.hero-conteudo > p.hero-nota > a.t-learn",
+     "text": "Conheça a ORKA em um minuto",
+     "msg": "a 213x21px tap target: 0px from the next one (\"Contato\"), so a thumb lands on the wrong one",
+     "stop": 0,
+     "crop": "390-07-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "FAIL",
+     "sel": "div.d-app > header.d-top > nav.d-abas > button.on",
+     "text": "Início",
+     "msg": "a 75x30px tap target: 2px from the next one (\"Pedidos\"), so a thumb lands on the wrong one",
+     "stop": 0,
+     "crop": "390-08-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "FAIL",
+     "sel": "div.d-app > header.d-top > nav.d-abas > button:nth-of-type(2)",
+     "text": "Pedidos",
+     "msg": "a 75x30px tap target (and 2 more like it on this screen): 2px from the next one (\"Início\"), so a thumb lands on the wrong one",
+     "stop": 0,
+     "crop": "390-09-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "FAIL",
+     "sel": "div.d-ola > div.d-acoes > label.d-bipar > input",
+     "text": "",
+     "msg": "a 242x21px tap target: 0px from the next one (\"Análise\"), so a thumb lands on the wrong one",
+     "stop": 1,
+     "crop": "390-22-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "FAIL",
+     "sel": "footer.rodape.clara > div.rodape-grade > div:nth-of-type(2) > a:nth-of-type(1)",
+     "text": "Conheça a ORKA",
+     "msg": "a 351x24px tap target (and 8 more like it on this screen): 0px from the next one (\"Análise\"), so a thumb lands on the wrong one",
+     "stop": 24,
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "b.counter > span.counter-janela:nth-of-type(2) > span.counter-fita > span:nth-of-type(7)",
+     "text": "6",
+     "msg": "cut 51px at the bottom by the overflow of div.caso-numeros > div.caso-n:nth-of-type(1) > b.counter > span.counter-janela:nth-of-type(2)",
+     "stop": 14,
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "cut-text",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-link.revelar > span.indica-url > b",
+     "text": "SUAFABRICA",
+     "msg": "cut 16px at the right by the overflow of section#indique > div.indica-link.revelar > span.indica-url",
+     "stop": 19,
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar",
+     "text": "O PROBLEMA Você já deveria saber onde está esse ",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "390-37-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(1)",
+     "text": "01 O pedido não saiu E o gestor só descobriu qua",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "390-38-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(2)",
+     "text": "02 A produção depende de papel Uma tabela precis",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 3,
+     "crop": "390-39-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.cartao-conversa",
+     "text": "03 Ninguém sabe onde a informação se perdeu Você",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "390-46-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(4)",
+     "text": "04 O cliente ameaça ir ao Procon E você fica sem",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "390-47-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > p.problema-fecho.revelar",
+     "text": "Sua produção precisa estar visível.",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "390-48-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > p.relogio.revelar",
+     "text": "Você está nesta página há 1:03. Hoje, quanto tem",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 4,
+     "crop": "390-49-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.secao-topo.revelar",
+     "text": "COMO FUNCIONA Três passos. Pedido andando. Simpl",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 5,
+     "crop": "390-51-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1)",
+     "text": "01 Bipa O funcionário escaneia o código de barra",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 5,
+     "crop": "390-52-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(2)",
+     "text": "02 Informa Registra o que precisa daquela etapa:",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 6,
+     "crop": "390-57-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(3)",
+     "text": "03 Conclui A etapa termina, o pedido avança, e a",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 6,
+     "crop": "390-58-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > p.passos-fecho.revelar",
+     "text": "Bipou. Informou. Concluiu.",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 6,
+     "crop": "390-59-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.secao-topo.revelar",
+     "text": "O SISTEMA Cada pessoa vê o que precisa.",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 7,
+     "crop": "390-65-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(1)",
+     "text": "Painel do gestor A produção inteira em uma tela:",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 7,
+     "crop": "390-66-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(2)",
+     "text": "Bipar pedido Terminei App da bancada No celular ",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 8,
+     "crop": "390-68-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(3)",
+     "text": "Modo TV Uma tela grande na parede da fábrica com",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 8,
+     "crop": "390-69-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > div.novo-texto.revelar",
+     "text": "NOVO NA ORKA Saiba o que vende. E o que vem pela",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 9,
+     "crop": "390-71-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > figure.novo-print.revelar",
+     "text": "Dados de exemplo",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 10,
+     "crop": "390-73-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-ramos.revelar",
+     "text": "PARA QUALQUER FÁBRICA A ORKA fala a língua do se",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 10,
+     "crop": "390-74-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.secao-topo.revelar",
+     "text": "RECURSOS Tudo que a sua produção precisa, no mes",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "crop": "390-77-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.recursos-grupo.ativo",
+     "text": "Código de barras em todas as etapas App da banca",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 12,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#recursos > div.abas.revelar",
+     "text": "Produção Gestão Integração",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 11,
+     "crop": "390-78-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "main > section.secao.origem > div.origem-caixa.escura",
+     "text": "NOSSA ORIGEM A ORKA nasceu dentro de uma fábrica",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 13,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#caso > div.caso-caixa.revelar",
+     "text": "A PRIMEIRA FÁBRICA Uma semana de ORKA, em número",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 14,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.secao-topo.revelar",
+     "text": "PLANOS Um plano para cada tamanho de operação. C",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 15,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(1)",
+     "text": "Essencial Para organizar a produção. Pedidos e e",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 16,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.revelar:nth-of-type(2)",
+     "text": "Pro Mais controle sobre toda a operação. Tudo do",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 17,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > div.planos > article.plano.plano-destaque",
+     "text": "Melhor escolha Enterprise O sistema com a identi",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 18,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#planos > a.comparar-faixa.revelar",
+     "text": "Compare todos os planos lado a lado Essencial, P",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 18,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.secao-topo.revelar",
+     "text": "INDIQUE UMA FÁBRICA Fábrica conhece fábrica. Que",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 19,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-link.revelar",
+     "text": "usaorka.com.br/?i=SUAFABRICA Copiar Copiado!",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 19,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(1)",
+     "text": "1 Mande o seu link Cada cliente tem um link próp",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 19,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(2)",
+     "text": "2 A fábrica assina Quem chega pelo seu link ganh",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 20,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos > article.indica-passo.revelar:nth-of-type(3)",
+     "text": "3 Você paga menos A partir do primeiro pagamento",
+     "msg": "starts \"opacity\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 20,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#indique > p.indica-nota.revelar",
+     "text": "O desconto vale enquanto você e as fábricas indi",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 20,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#perguntas > div.secao-topo.revelar",
+     "text": "PERGUNTAS FREQUENTES Dúvidas? Vamos direto ao po",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 21,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#perguntas > div.lista-perguntas.revelar",
+     "text": "A ORKA funciona para qualquer fábrica? Foi feita",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 21,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "FAIL",
+     "sel": "section#contato > div.contato-caixa.escura",
+     "text": "CONTATO Vamos conhecer sua fábrica? Conte um pou",
+     "msg": "starts \"filter\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver)",
+     "stop": 22,
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema",
+     "text": "Você já deveria saber onde está esse pedido.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 3,
+     "crop": "390-40-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#como-funciona",
+     "text": "Três passos. Pedido andando.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 6,
+     "crop": "390-60-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#analise",
+     "text": "Saiba o que vende. E o que vem pela frente.",
+     "msg": "pictures, effects and mocks cover 14% of this section; a feature section needs a visual (about 25% or more)",
+     "stop": 10,
+     "crop": "390-75-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#recursos",
+     "text": "Tudo que a sua produção precisa, no mesmo lugar.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 12,
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "no-visual",
+     "sev": "FAIL",
+     "sel": "section#indique",
+     "text": "Fábrica conhece fábrica. Quem indica paga menos.",
+     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+     "stop": 19,
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.problema-grade",
+     "text": "01 O pedido não saiu E o gestor só descobriu qua",
+     "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 3,
+     "crop": "390-41-card-visual.jpg",
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "section#indique > div.indica-passos",
+     "text": "1 Mande o seu link Cada cliente tem um link próp",
+     "msg": "3 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 20,
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "card-visual",
+     "sev": "FAIL",
+     "sel": "section#perguntas > div.lista-perguntas.revelar",
+     "text": "A ORKA funciona para qualquer fábrica? Foi feita",
+     "msg": "4 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+     "stop": 21,
+     "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons"
+    },
+    {
+     "check": "nesting",
+     "sev": "FAIL",
+     "sel": "div.d-app > div.d-corpo > main.d-main > div.d-ola",
+     "text": "Bom dia, Ana!",
+     "msg": "3 boxes deep: figure.painel-previa.revelar > div.d-app > div.d-ola (text in a box in a box)",
+     "stop": 1,
+     "crop": "390-23-nesting.jpg",
+     "fix": "two levels at most: a card holds a lit picture (no lines, dots or plain box behind the UI), the picture holds the UI"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "(one screen)",
+     "text": "",
+     "stop": 1,
+     "msg": "3 button styles on one screen: pill, fill #34d3b1 (\"Modo TV\"); pill, fill #172123 (\"Meta do dia\"); pill, fill #25d366 (\"Fale com a gente\"); the odd one out: \"Fale com a gente\"",
+     "crop": "390-24-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "(the page)",
+     "text": "",
+     "stop": 0,
+     "msg": "3 button styles on the page: pill, fill #34d3b1 x4 (\"Testar 30 dias grátis\"); pill, fill #25d366 x1 (\"Fale com a gente\"); pill, fill #172123 x2 (\"Meta do dia\")",
+     "crop": "390-10-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "button-styles",
+     "sev": "FAIL",
+     "sel": "section.hero.escura > div.hero-conteudo > div.hero-botoes > a.botao:nth-of-type(1)",
+     "text": "Testar 30 dias grátis",
+     "stop": 0,
+     "msg": "one button style (pill, fill #34d3b1) in 3 heights: 38, 47, 52px (\"Testar 30 dias grátis\" 52px, \"Modo TV\" 38px)",
+     "crop": "390-11-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
+    },
+    {
+     "check": "copy-actions",
+     "sev": "FAIL",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn:nth-of-type(1)",
+     "text": "Meta do dia",
+     "msg": "5 actions in the hero (\"Testar 30 dias grátis\", \"3\", \"Meta do dia\", \"Resumo do dia\", \"Modo TV\"); at most 2",
+     "stop": 1,
+     "crop": "390-25-copy-actions.jpg",
+     "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > h3",
+     "text": "Bipa",
+     "msg": "h3 headings in 4 sizes, 18px (\"O pedido não saiu\") to 24px (x1.33)",
+     "stop": 5,
+     "crop": "390-53-heading-scale.jpg",
+     "fix": "size headings by level: the h1 largest, one size per level, each level below the one above"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > span.passo-numero",
+     "text": "01",
+     "msg": "the figure \"01\" is set at 42px, larger than the h1 (40px) (and 1 more like it: \"02\")",
+     "fix": "set figures below the h1: a stat reads as data, not as the headline",
+     "stop": 5,
+     "crop": "390-54-heading-scale.jpg"
+    },
+    {
+     "check": "contrast",
+     "sev": "FAIL",
+     "sel": "main.d-main > div.d-kpis > button.d-kpi:nth-of-type(1) > small",
+     "text": "em Separação esperando",
+     "stop": 1,
+     "msg": "body text over a effect reads at 4.0:1 at its worst tenth (needs 4.5:1) (and 8 more like it: \"6 sem ninguém · 20 na ba\", \"prazo já passou\", \"1 vence amanhã\", \"/ 8\", ...)",
+     "crop": "390-26-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.hero.escura > div.hero-conteudo > p.hero-nota",
+     "text": "30 dias grátis, sem cartão. Para fábricas de joi",
+     "stop": 0,
+     "msg": "body text in #82939b on #0b1b1e reads 5.54:1 (needs 7:1)",
+     "crop": "390-12-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.d-grade > section.d-caixa:nth-of-type(1) > header > small",
+     "text": "atualizado às 11:39",
+     "stop": 1,
+     "msg": "a caption, label or muted line in #788080 on #172123 reads 4.04:1 (needs 4.5:1); 10 like it, like \"42 peças na semana\", \"ter\", \"qua\"",
+     "crop": "390-27-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "div.d-grade > section.d-caixa:nth-of-type(1) > div.d-precisa > button:nth-of-type(1)",
+     "text": "6 Pedidos sem ninguém distribuir para a bancada ",
+     "stop": 2,
+     "msg": "a caption, label or muted line in #7b8383 on #1c2829 reads 3.92:1 (needs 4.5:1); 3 like it, like \"9 Pedidos esperando li\", \"3 Atrasados na produçã\"",
+     "crop": "390-35-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar > p.secao-etiqueta",
+     "text": "O PROBLEMA",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #0f9e80 on #f4f7f6 reads 3.13:1 (needs 4.5:1); 7 like it, like \"O SISTEMA\", \"NOVO NA ORKA\", \"PARA QUALQUER FÁBRICA\"",
+     "crop": "390-42-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "main > section.secao.problema > div.secao-topo.revelar > p:nth-of-type(2)",
+     "text": "O cliente está cobrando. O prazo está chegando. ",
+     "stop": 3,
+     "msg": "body text in #5b6c73 on #f4f7f6 reads 5.08:1 (needs 7:1); 6 like it, like \"O funcionário escaneia\", \"Registra o que precisa\", \"Ranking de produtos e \"",
+     "crop": "390-43-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section.secao.problema > div.problema-grade > article.cartao.revelar:nth-of-type(1) > span.cartao-numero",
+     "text": "01",
+     "stop": 3,
+     "msg": "a caption, label or muted line in #0f9e80 on #ffffff reads 3.37:1 (needs 4.5:1); 6 like it, like \"02\", \"03\", \"04\"",
+     "crop": "390-44-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > span.passo-numero",
+     "text": "01",
+     "stop": 5,
+     "msg": "a caption, label or muted line in #e4e8e7 on #f4f7f6 reads 1.15:1 (needs 3:1); 2 like it, like \"02\"",
+     "crop": "390-55-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(3) > span.passo-numero",
+     "text": "03",
+     "stop": 6,
+     "msg": "a caption, label or muted line in #d4e5e1 on #e3f4f0 reads 1.15:1 (needs 3:1)",
+     "crop": "390-61-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(3) > p:nth-of-type(1)",
+     "text": "A etapa termina, o pedido avança, e a próxima pe",
+     "stop": 6,
+     "msg": "body text in #5b6c73 on #e3f4f0 reads 4.81:1 (needs 7:1)",
+     "crop": "390-62-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#telas > div.telas > article.tela.revelar:nth-of-type(1) > p",
+     "text": "A produção inteira em uma tela: pedidos, etapas,",
+     "stop": 7,
+     "msg": "body text in #5b6c73 on #ffffff reads 5.47:1 (needs 7:1); 7 like it, like \"No celular do funcioná\", \"Uma tela grande na par\", \"Comece com o que sua f\"",
+     "crop": "390-67-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "text-contrast",
+     "sev": "FAIL",
+     "sel": "section#analise > div.novo-grade > div.novo-texto.revelar > p:nth-of-type(2)",
+     "text": "A Análise de vendas mostra quais produtos fazem ",
+     "stop": 9,
+     "msg": "body text in #4c595a on #f4f7f6 reads 6.78:1 (needs 7:1); 6 like it, like \"Curva ABC dos produtos\", \"Previsão de vendas. Qu\", \"Previsão de produção. \"",
+     "crop": "390-72-text-contrast.jpg",
+     "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels"
+    },
+    {
+     "check": "menu-toggle",
+     "sev": "FAIL",
+     "sel": "button#menu-botao",
+     "text": "Abrir menu",
+     "msg": "the menu button (\"Abrir menu\") has no aria-expanded: a screen reader cannot tell the menu is open or shut",
+     "stop": 0,
+     "crop": "390-13-menu-toggle.jpg",
+     "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "button#tema-botao",
+     "text": "",
+     "msg": "a 40x40px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-14-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "button#menu-botao",
+     "text": "",
+     "msg": "a 40x40px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-15-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div#demo > div.d-app > header.d-top > button.d-sino",
+     "text": "3",
+     "msg": "a 38x38px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-16-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn:nth-of-type(1)",
+     "text": "Meta do dia",
+     "msg": "a 144x38px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+     "stop": 1,
+     "crop": "390-28-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn.d-btn-ac",
+     "text": "Modo TV",
+     "msg": "a 295x38px tap target: under the 44px a phone needs",
+     "stop": 1,
+     "crop": "390-29-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "section#recursos > div.abas.revelar > button.aba.ativa",
+     "text": "Produção",
+     "msg": "a 105x40px tap target: under the 44px a phone needs",
+     "stop": 11,
+     "crop": "390-79-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "section#recursos > div.abas.revelar > button.aba:nth-of-type(2)",
+     "text": "Gestão",
+     "msg": "a 88x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+     "stop": 11,
+     "crop": "390-80-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "footer.rodape.clara > div.rodape-grade > div:nth-of-type(2) > a:nth-of-type(8)",
+     "text": "Blog",
+     "msg": "a 351x24px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+     "stop": 24,
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "cut-text",
+     "sev": "WARN",
+     "sel": "section#indique > div.indica-link.revelar > span.indica-url",
+     "text": "usaorka.com.br/?i=SUAFABRICA",
+     "msg": "shortened with an ellipsis",
+     "stop": 19,
+     "fix": "give the text room: no overflow clipping a line, no line past its box"
+    },
+    {
+     "check": "text-only",
+     "sev": "WARN",
+     "sel": "section#perguntas",
+     "text": "Dúvidas? Vamos direto ao ponto.",
+     "msg": "the section is only text: no picture, icon, mock or effect in it",
+     "stop": 21,
+     "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground"
+    },
+    {
+     "check": "cta",
+     "sev": "WARN",
+     "sel": "main > section.secao.problema",
+     "text": "Você já deveria saber onde está esse pedido.",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 3,
+     "crop": "390-45-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "WARN",
+     "sel": "section#como-funciona",
+     "text": "Três passos. Pedido andando.",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 6,
+     "crop": "390-63-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "WARN",
+     "sel": "section#telas",
+     "text": "Cada pessoa vê o que precisa.",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 8,
+     "crop": "390-70-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "WARN",
+     "sel": "section#analise",
+     "text": "Saiba o que vende. E o que vem pela frente.",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 10,
+     "crop": "390-76-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "cta",
+     "sev": "WARN",
+     "sel": "section#indique",
+     "text": "Fábrica conhece fábrica. Quem indica paga menos.",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 19,
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "heading-scale",
+     "sev": "WARN",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(1) > span.passo-numero",
+     "text": "01",
+     "msg": "figures in 2 sizes, 30, 42px (\"R$ 99/mês\" at 30px, \"01\" at 42px)",
+     "fix": "set the page's figures (stats, measures, prices) in one or two sizes",
+     "stop": 5,
+     "crop": "390-56-heading-scale.jpg"
+    },
+    {
+     "check": "stagger",
+     "sev": "WARN",
+     "sel": "div#conversa",
+     "text": "Você não imprimiu. Eu estava ocupada. Cadê o ped",
+     "msg": "3 rows start at 2 different left offsets (+0, +139, +0px)",
+     "stop": 4,
+     "crop": "390-50-stagger.jpg",
+     "fix": "start every row of the list on one left edge"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(1)",
+     "text": "Código de barras em todas as etapas",
+     "msg": "centred text 8px right of the middle of its page (203px against 195px)",
+     "stop": 11,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(2)",
+     "text": "App da bancada no celular",
+     "msg": "centred text 7px right of the middle of its page (202px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(3)",
+     "text": "Aviso na hora que o pedido chega",
+     "msg": "centred text 8px right of the middle of its page (203px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(4)",
+     "text": "Distribuição de pedidos",
+     "msg": "centred text 8px right of the middle of its page (203px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(5)",
+     "text": "Balcão: passar o pedido para o próximo",
+     "msg": "centred text 7px right of the middle of its page (202px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(6)",
+     "text": "Controle de peso e material",
+     "msg": "centred text 7px right of the middle of its page (202px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(7)",
+     "text": "Revisão de qualidade",
+     "msg": "centred text 7px right of the middle of its page (202px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(8)",
+     "text": "Expedição com confirmação dupla",
+     "msg": "centred text 8px right of the middle of its page (203px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(9)",
+     "text": "Ficha impressa com a sua logo",
+     "msg": "centred text 7px right of the middle of its page (202px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "centre-axis",
+     "sev": "WARN",
+     "sel": "section#recursos > div.recursos-grupo.ativo > span.recurso:nth-of-type(10)",
+     "text": "Estoque de material com aviso",
+     "msg": "centred text 8px right of the middle of its page (203px against 195px)",
+     "stop": 12,
+     "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid"
+    },
+    {
+     "check": "contrast",
+     "sev": "WARN",
+     "sel": "b.counter > span.counter-janela:nth-of-type(1) > span.counter-fita > span:nth-of-type(2)",
+     "text": "1",
+     "stop": 14,
+     "msg": "large text over a effect reads at 2.4:1 at its worst tenth (needs 3:1), on a busy ground (and 2 more like it: \"0\", \"3\")",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main > section.hero.escura / main > section.secao.problema",
+     "text": "",
+     "stop": 2,
+     "msg": "56px between these sections, -53% against the median 120px",
+     "crop": "390-36-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#recursos / main > section.secao.origem",
+     "text": "",
+     "stop": 12,
+     "msg": "60px between these sections, -50% against the median 120px",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 0,
+     "msg": "the nav's links and actions use 2 type families (Inter, Arial)",
+     "crop": "390-17-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 0,
+     "msg": "the nav's links come in 2 sizes (17, 13px)",
+     "crop": "390-18-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "nav-family",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 1,
+     "msg": "the nav changes form as the page scrolls: its fill changes from #0b1b1e to #f4f7f6",
+     "crop": "390-30-nav-family.jpg",
+     "fix": "keep one nav on every screen: the same bar, fill, links and type"
+    },
+    {
+     "check": "fake-button",
+     "sev": "WARN",
+     "sel": "div#demo > div.d-app > header.d-top > div.d-marca",
+     "text": "ORKA | Joalheria Exemplo",
+     "stop": 0,
+     "msg": "\"ORKA | Joalheria Exemplo\" looks like a button (pill, fill #172123, the same look as the page's buttons) but is not a link or a button",
+     "crop": "390-19-fake-button.jpg",
+     "fix": "make it a real link or button, or drop its button look"
+    },
+    {
+     "check": "nav-current",
+     "sev": "WARN",
+     "sel": "header#topo",
+     "text": "",
+     "stop": 1,
+     "msg": "the nav stays on screen with 6 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+     "crop": "390-31-nav-current.jpg",
+     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
+    },
+    {
+     "check": "grounds",
+     "sev": "WARN",
+     "sel": "section#como-funciona > div.passos > article.passo.revelar:nth-of-type(3)",
+     "text": "03 Conclui A etapa termina, o pedido ava",
+     "msg": "4 flat grounds across the page (#0b1b1e section x4, #f4f7f6 section x10, #ffffff band x12, #e3f4f0 band): three at most (the base, a surface, an inverse)",
+     "stop": 6,
+     "crop": "390-64-grounds.jpg",
+     "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them"
+    },
+    {
+     "check": "fold-action",
+     "sev": "WARN",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn:nth-of-type(1)",
+     "text": "",
+     "msg": "the hero's second button \"Meta do dia\" starts 158px below the first screen (844px tall): it is not seen on load",
+     "stop": 1,
+     "crop": "390-32-fold-action.jpg",
+     "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons"
+    },
+    {
+     "check": "fold-action",
+     "sev": "WARN",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn:nth-of-type(2)",
+     "text": "",
+     "msg": "the hero's second button \"Resumo do dia\" starts 158px below the first screen (844px tall): it is not seen on load",
+     "stop": 1,
+     "crop": "390-33-fold-action.jpg",
+     "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons"
+    },
+    {
+     "check": "fold-action",
+     "sev": "WARN",
+     "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn.d-btn-ac",
+     "text": "",
+     "msg": "the hero's second button \"Modo TV\" starts 204px below the first screen (844px tall): it is not seen on load",
+     "stop": 1,
+     "crop": "390-34-fold-action.jpg",
+     "fix": "bring the hero's buttons onto the first screen: a shorter headline or line, the picture under the buttons"
+    }
+   ],
+   "glAsked": 1
+  }
+ ],
+ "notChecked": [
+  "scroll-linked (stepping)",
+  "scroll-reveal (the reveal walk; IntersectionObserver reveals are read)",
+  "hover-spill",
+  "hidden-visual",
+  "loop-pause",
+  "forms",
+  "reduced-motion",
+  "the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion)",
+  "hover-move"
+ ],
+ "shaders": 6,
+ "glFallback": {
+  "hosts": 3,
+  "asked": 1,
+  "empty": 3
+ },
+ "hidden": {
+  "screens": 26,
+  "quick": true
+ },
+ "sweep": {
+  "widths": [
+   1280,
+   1152,
+   1024,
+   896,
+   768
+  ],
+  "errors": [],
+  "findings": []
+ },
+ "narrow": {
+  "width": 320,
+  "height": 640,
+  "errors": [],
+  "findings": [
+   {
+    "check": "collide",
+    "sev": "FAIL",
+    "sel": "header#topo",
+    "text": "Conheça Como funciona O sistema Análise Recursos",
+    "msg": "at the top of the page the fixed bar covers the picture \"\": nothing scrolls it out from under the bar",
+    "rest": "top",
+    "crop": "narrow-320-01-collide.jpg",
+    "width": 320,
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)"
+   },
+   {
+    "check": "tap-size",
+    "sev": "FAIL",
+    "sel": "header#topo > a.logo",
+    "text": "",
+    "msg": "a 196x26px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+    "crop": "narrow-320-02-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "button#tema-botao",
+    "text": "",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-03-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "button#menu-botao",
+    "text": "",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-04-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "FAIL",
+    "sel": "section.hero.escura > div.hero-conteudo > p.hero-nota > a.t-learn",
+    "text": "Conheça a ORKA em um minuto",
+    "msg": "a 213x21px tap target: 0px from the next one (\"\"), so a thumb lands on the wrong one",
+    "crop": "narrow-320-05-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "FAIL",
+    "sel": "div.d-app > header.d-top > nav.d-abas > button.on",
+    "text": "Início",
+    "msg": "a 54x30px tap target: 0px from the next one (\"O sistema\"), so a thumb lands on the wrong one",
+    "crop": "narrow-320-06-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "FAIL",
+    "sel": "div.d-app > header.d-top > nav.d-abas > button:nth-of-type(2)",
+    "text": "Pedidos",
+    "msg": "a 70x30px tap target (and 2 more like it on this screen): 0px from the next one (\"O sistema\"), so a thumb lands on the wrong one",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div#demo > div.d-app > header.d-top > button.d-sino",
+    "text": "3",
+    "msg": "a 38x38px tap target: under the 44px a phone needs",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "FAIL",
+    "sel": "div.d-ola > div.d-acoes > label.d-bipar > input",
+    "text": "",
+    "msg": "a 180x21px tap target: 0px from the next one (\"Recursos\"), so a thumb lands on the wrong one",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn:nth-of-type(1)",
+    "text": "Meta do dia",
+    "msg": "a 104x38px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "main.d-main > div.d-ola > div.d-acoes > button.d-btn.d-btn-ac",
+    "text": "Modo TV",
+    "msg": "a 232x38px tap target: under the 44px a phone needs",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "section#recursos > div.abas.revelar > button.aba.ativa",
+    "text": "Produção",
+    "msg": "a 105x40px tap target: under the 44px a phone needs",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "section#recursos > div.abas.revelar > button.aba:nth-of-type(2)",
+    "text": "Gestão",
+    "msg": "a 88x40px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "FAIL",
+    "sel": "footer.rodape.clara > div.rodape-grade > div:nth-of-type(2) > a:nth-of-type(1)",
+    "text": "Conheça a ORKA",
+    "msg": "a 288x24px tap target (and 8 more like it on this screen): 0px from the next one (\"Recursos\"), so a thumb lands on the wrong one",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   }
+  ]
+ },
+ "counts": {
+  "FAIL": 230,
+  "WARN": 86
+ },
+ "checks": {
+  "assets": "FAIL",
+  "shader-lint": "PASS",
+  "gl-fallback": "FAIL",
+  "empty-visual": "FAIL",
+  "hero-fill": "PASS",
+  "flush": "PASS",
+  "placeholder": "PASS",
+  "sample-label": "PASS",
+  "caption": "WARN",
+  "credit-wall": "PASS",
+  "nav": "FAIL",
+  "nav-covers": "FAIL",
+  "spill": "FAIL",
+  "off-viewport": "PASS",
+  "fold-card": "PASS",
+  "hover-spill": "not checked",
+  "overlap-text": "PASS",
+  "collide": "FAIL",
+  "tap-size": "FAIL",
+  "row-gap": "PASS",
+  "cut-text": "FAIL",
+  "fold-cut": "PASS",
+  "marquee": "PASS",
+  "scroll-linked": "not checked",
+  "scroll-reveal": "FAIL",
+  "pinned": "PASS",
+  "loop-pause": "not checked",
+  "reduced-motion": "not checked",
+  "hidden-content": "FAIL",
+  "webgl": "PASS",
+  "no-visual": "FAIL",
+  "text-only": "WARN",
+  "card-visual": "FAIL",
+  "hidden-visual": "not checked",
+  "card-family": "PASS",
+  "card-layout": "PASS",
+  "nesting": "FAIL",
+  "effect-repeat": "PASS",
+  "ui-fit": "PASS",
+  "ui-centre": "PASS",
+  "dark-ground": "PASS",
+  "button-styles": "FAIL",
+  "button-shape": "PASS",
+  "same-action": "PASS",
+  "button-picture": "PASS",
+  "cta": "WARN",
+  "pricing-tiers": "WARN",
+  "copy-headline": "PASS",
+  "copy-fact": "PASS",
+  "copy-headings": "FAIL",
+  "copy-buttons": "WARN",
+  "copy-actions": "FAIL",
+  "heading-scale": "FAIL",
+  "stagger": "WARN",
+  "top-stagger": "FAIL",
+  "off-grid": "PASS",
+  "col-edge": "WARN",
+  "right-edge": "FAIL",
+  "centre-axis": "FAIL",
+  "tilt": "PASS",
+  "contrast": "FAIL",
+  "text-contrast": "FAIL",
+  "body-size": "PASS",
+  "busy-ground": "WARN",
+  "section-gaps": "WARN",
+  "proximity": "PASS",
+  "hole": "PASS",
+  "links": "FAIL",
+  "forms": "not checked",
+  "photo-upscale": "PASS",
+  "photo-set": "PASS",
+  "photo-credit": "PASS",
+  "nav-family": "WARN",
+  "nav-labels": "WARN",
+  "link-styles": "PASS",
+  "heading-align": "PASS",
+  "label-centre": "PASS",
+  "fake-button": "WARN",
+  "stranded-action": "PASS",
+  "orphan": "PASS",
+  "unit-break": "PASS",
+  "tab-wrap": "PASS",
+  "effects-fit": "PASS",
+  "fade-cut": "PASS",
+  "photo-weight": "PASS",
+  "copy-length": "WARN",
+  "nav-current": "WARN",
+  "progress-bar": "PASS",
+  "photo-repeat": "PASS",
+  "button-contrast": "PASS",
+  "photo-print": "PASS",
+  "grounds": "WARN",
+  "split-align": "WARN",
+  "fact-agree": "PASS",
+  "fold-action": "WARN",
+  "action-count": "WARN",
+  "one-screen": "PASS",
+  "hover": "not checked",
+  "hover-move": "not checked",
+  "product-shown": "PASS",
+  "same-object": "PASS",
+  "font-load": "WARN",
+  "visual-caption": "FAIL",
+  "visual-empty": "PASS",
+  "effect-kind": "PASS",
+  "hero-enter": "WARN",
+  "moment-none": "WARN",
+  "street-number": "PASS",
+  "postcode": "PASS",
+  "coordinates": "PASS",
+  "company-number": "PASS",
+  "phone-number": "FAIL",
+  "hero-screen": "FAIL",
+  "section-height": "FAIL",
+  "section-air": "FAIL",
+  "one-section": "FAIL",
+  "one-heading": "PASS",
+  "container-edges": "FAIL",
+  "row-lines": "FAIL",
+  "split-pair": "FAIL",
+  "motion-layer": "PASS",
+  "count-text": "PASS",
+  "loop-cycle": "PASS",
+  "section-tile": "FAIL",
+  "empty-area": "PASS",
+  "a11y-name": "PASS",
+  "img-alt": "PASS",
+  "field-label": "FAIL",
+  "heading-order": "FAIL",
+  "tabindex": "PASS",
+  "focus-ring": "PASS",
+  "focus-visible": "FAIL",
+  "focus-hidden": "PASS",
+  "skip-link": "WARN",
+  "menu-toggle": "FAIL",
+  "lang": "PASS",
+  "page-meta": "PASS",
+  "share-meta": "PASS",
+  "action-repeat": "PASS",
+  "map-link": "PASS",
+  "open-now": "PASS",
+  "assumed": "PASS",
+  "run-on": "PASS",
+  "form-fields": "WARN",
+  "form-send": "PASS"
+ }
+}
