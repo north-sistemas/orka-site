@@ -84,6 +84,18 @@
       [data-tema="claro"] .cat[data-c="novidade"] { --c: #0b7c66; }
       .post.destaque .cat[data-c="novidade"] { --c: #7cf2d0; }
       .rod { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--suave); font-weight: 600; }
+      .post { position: relative; }
+      .post h2 a.post-link { color: inherit; text-decoration: none; }
+      .post h2 a.post-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+      .post h2 a.post-link:focus-visible { outline: none; } .post:has(a.post-link:focus-visible) { outline: 2px solid var(--ac); outline-offset: 3px; }
+      .post .t-like { position: relative; z-index: 2; }
+      .t-like.t-like-mini { height: 34px; padding: 0 12px 0 10px; font-size: 13px; gap: 6px; }
+      .post.destaque .t-like:not([data-liked="true"]) { color: rgba(244, 247, 246, 0.75); border-color: rgba(244, 247, 246, 0.25); }
+      .post .t-learn { display: inline-flex; align-items: center; gap: 2px; }
+      .post:hover .t-learn-chevron { transform: translateX(var(--learn-shift)); transition-duration: var(--learn-in); }
+      .post:hover .t-learn-arm { transition-duration: var(--learn-in); }
+      .post:hover .t-learn-arm-top { transform: rotate(var(--learn-spread)); }
+      .post:hover .t-learn-arm-bot { transform: rotate(calc(var(--learn-spread) * -1)); }
       .rod .cor { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; } .rod .cor svg { width: 15px; height: 15px; }
       .vazio { text-align: center; padding: 70px 20px; color: var(--texto-2); } .vazio img { width: 120px; display: block; margin: 0 auto 14px; }
       .ler { max-width: 720px; margin: 0 auto; animation: entra 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -150,6 +162,7 @@
         var M = document.getElementById("blog"), posts = [], cats = {}, filtro = "";
         var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
         var CORACAO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg>';
+        var CHEV = '<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span>';
         var data = function (d) { return d ? new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }) : ""; };
         var meta = function (p) { return '<div class="meta"><span class="cat" data-c="' + p.categoria + '">' + esc(p.categoria_nome) + "</span><span>" + data(p.data) + "</span><span>· " + p.minutos + " min de leitura</span></div>"; };
         function api(c, o) { return fetch(API + c, o).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.erro || "Erro"); return j; }); }); }
@@ -160,10 +173,15 @@
           M.innerHTML = '<div class="abre"><h1>Blog da ORKA</h1><p>Novidades, curiosidades e atualizações do sistema que organiza a produção da sua fábrica.</p><div class="filtros">' +
             f.map(function (x) { return '<button type="button" data-f="' + x[0] + '" class="' + (x[0] === filtro ? "on" : "") + '">' + esc(x[1]) + "</button>"; }).join("") + "</div></div>" +
             (vis.length ? '<div class="grade">' + vis.map(function (p, i) {
-              return '<a class="post' + (i === 0 && !filtro ? " destaque" : "") + '" style="--i:' + i + '" href="?p=' + encodeURIComponent(p.slug) + '" data-s="' + esc(p.slug) + '">' + meta(p) + "<h2>" + esc(p.titulo) + "</h2>" + (p.resumo ? "<p>" + esc(p.resumo) + "</p>" : "") +
-                '<div class="rod"><span>Ler o post</span><span class="cor"' + (p.curti ? ' style="color:var(--like-color)"' : "") + ">" + CORACAO + p.curtidas + "</span></div></a>";
+              // O cartão inteiro abre o post (link esticado) e o coração curte direto da lista
+              return '<article class="post' + (i === 0 && !filtro ? " destaque" : "") + '" style="--i:' + i + '">' + meta(p) + '<h2><a class="post-link" href="?p=' + encodeURIComponent(p.slug) + '" data-s="' + esc(p.slug) + '">' + esc(p.titulo) + "</a></h2>" + (p.resumo ? "<p>" + esc(p.resumo) + "</p>" : "") +
+                '<div class="rod"><span class="t-learn">Ler o post' + CHEV + '</span>' + blogCurtir.botao(p.curti, p.curtidas).replace('class="t-like"', 'class="t-like t-like-mini" data-curtir="' + esc(p.slug) + '"') + "</div></article>";
             }).join("") + "</div>" : '<div class="vazio"><img src="/img/mascotes/orki-procurando.png" alt="" />Ainda não tem post aqui. Logo aparece novidade.</div>') + chamada;
           document.title = "Blog | ORKA";
+          M.querySelectorAll("[data-curtir]").forEach(function (b) {
+            var slug = b.dataset.curtir;
+            blogCurtir.ligar(b, function (quer) { return api("/api/blog/" + encodeURIComponent(slug) + "/curtir", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ curtir: quer }) }).then(function (r) { var p = posts.filter(function (x) { return x.slug === slug; })[0]; if (p) { p.curtidas = r.curtidas; p.curti = r.curti; } return r; }); });
+          });
         }
         function ler(slug) {
           api("/api/blog/" + encodeURIComponent(slug)).then(function (r) {
