@@ -1397,15 +1397,18 @@ details p {
 /* Começa invisível e um pouco abaixo. O JavaScript coloca a classe
    "visivel" quando o bloco entra na tela. */
 
+/* Animated Content (React Bits): sobe, perde o desfoque e cresce um pouco ao entrar na tela */
 .revelar {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(44px) scale(0.97);
+  filter: blur(8px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .revelar.visivel {
   opacity: 1;
   transform: translateY(0);
+  filter: none;
 }
 
 .plano-destaque.revelar.visivel {
@@ -1710,3 +1713,33 @@ details p {
 .novo-chips span:last-child { background: color-mix(in srgb, var(--destaque) 16%, transparent); border-color: color-mix(in srgb, var(--destaque) 45%, transparent); color: var(--destaque); }
 @media (max-width: 900px) { .novo-grade, .novo-ramos { grid-template-columns: 1fr; } }
 .novo-texto h2 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1.1; }
+
+/* ---------- Fundo grainient (React Bits, refeito sem React) no lugar da aurora ---------- */
+.grainient-container { position: relative; overflow: hidden; }
+.grainient-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hero-grao { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 92%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 92%); }
+.hero-grao.pronto { opacity: 1; }
+.hero.com-grao .aurora { opacity: 0; transition: opacity 1.2s ease; }
+
+/* Counter (React Bits): dígitos em fitas que rolam */
+.counter { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.counter-janela { display: inline-block; height: 1.1em; line-height: 1.1em; overflow: hidden; vertical-align: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.counter-fita { display: flex; flex-direction: column; will-change: transform; }
+.counter-fita > span { height: 1.1em; display: block; text-align: center; }
+
+/* Magic Bento (React Bits): luz que segue o mouse e acende a borda dos cartões */
+.mb-cartao { position: relative; isolation: isolate; }
+.mb-luz, .mb-borda { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.mb-luz { z-index: -1; background: radial-gradient(var(--mb-raio, 260px) circle at var(--mb-x, -999px) var(--mb-y, -999px), rgba(var(--mb-rgb), calc(0.12 * var(--mb-dentro, 0))), transparent 70%); }
+.mb-borda { z-index: 3; padding: 1.5px; background: radial-gradient(calc(var(--mb-raio, 260px) * 0.75) circle at var(--mb-x, -999px) var(--mb-y, -999px), rgba(var(--mb-rgb), calc(0.95 * var(--mb-perto, 0))), rgba(var(--mb-rgb), calc(0.35 * var(--mb-perto, 0))) 45%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.mb-faiscas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+@media (prefers-reduced-motion: reduce) { .revelar { filter: none; transform: none; } }
+.counter .counter-janela, .counter .counter-fita, .counter .counter-fita > span, .counter .counter-sep { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; margin: 0 !important; padding: 0 !important; line-height: 1.1em !important; }
+.counter .counter-janela { display: inline-block !important; height: 1.1em !important; }
+.counter .counter-fita { display: flex !important; }
+.counter .counter-fita > span { display: block !important; height: 1.1em !important; }
+.caso-n b.counter { display: flex; justify-content: center; }
+.counter, .caso-n b.counter { align-items: flex-start !important; } .counter .counter-janela { vertical-align: top !important; }

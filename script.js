@@ -298,7 +298,9 @@ document.querySelectorAll("[data-ate]").forEach((el) => {
   const o = new IntersectionObserver((es) => {
     if (!es[0].isIntersecting) return;
     o.disconnect();
-    const fim = +el.dataset.ate, t0 = performance.now(), dur = 1400;
+    const fim = +el.dataset.ate;
+    if (window.orkaCounter) { orkaCounter(el, fim); return; }
+    const t0 = performance.now(), dur = 1400;
     const passo = (t) => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(fim * e).toLocaleString("pt-BR");

@@ -85,6 +85,7 @@
     <main>
       <!-- ========== 01. HERO ========== -->
       <section class="hero escura">
+        <div class="hero-grao" id="hero-grao" aria-hidden="true"></div>
         <div class="aurora" aria-hidden="true">
           <span></span>
           <span></span>
@@ -634,7 +635,28 @@
     </footer>
 
     <script src="demo.js" defer></script>
+    <script src="efeitos.js"></script>
+    <script src="counter.js"></script>
     <script src="script.js"></script>
-      <script src="/zap.js" defer></script>
+      <script src="/grainient.js"></script>
+    <script>
+      // Cartões com luz que segue o mouse (Magic Bento) e faíscas no clique dos botões (Click Spark)
+      (function () {
+        if (!window.orkaEfeitos) return;
+        [[".problema-grade", ".cartao"], [".planos", ".plano"], [".caso-numeros", ".caso-n"], [".passos", ":scope > *"]].forEach(function (p) {
+          document.querySelectorAll(p[0]).forEach(function (g) { orkaEfeitos.bento(g, p[1], { tilt: 0, raio: 300 }); });
+        });
+        orkaEfeitos.ligarFaiscas(".botao:not(.botao-contorno)");
+      })();
+    </script>
+    <script>
+      // Fundo do topo: gradiente com grão nas cores da ORKA, que mexe com o mouse. Sem WebGL, fica a aurora.
+      (function () {
+        var el = document.getElementById("hero-grao"); if (!el || !window.orkaGrainient) return;
+        var parar = orkaGrainient(el, { colors: ["#040c0d", "#061719", "#0c302e", "#165a4e", "#0a2424", "#040c0d"], angle: 205, flow: 0.9, speed: 0.8, silk: 0.4, softness: 1, grainAmount: 0.07, contrast: 1, saturation: 0.95, stir: 1.2 });
+        if (parar) { requestAnimationFrame(function () { el.classList.add("pronto"); el.parentElement.classList.add("com-grao"); }); }
+      })();
+    </script>
+    <script src="/zap.js" defer></script>
   </body>
 </html>
