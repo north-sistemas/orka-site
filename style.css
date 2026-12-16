@@ -1747,3 +1747,15 @@ details p {
 /* Pixel Card (React Bits) */
 .px-cartao { isolation: isolate; }
 .px-tela { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; z-index: -1; opacity: .9; }
+
+/* Accordion (transitions.dev) nas perguntas: o painel cresce e encolhe e o "+" vira "x" */
+details.t-acc[data-open="false"] { border-color: var(--linha); }
+details.t-acc[data-open="false"] summary::after { transform: translateY(-50%); }
+details.t-acc[data-open="true"] { border-color: rgba(52, 211, 177, 0.35); }
+details.t-acc[data-open="true"] summary::after { transform: translateY(-50%) rotate(45deg); }
+details.t-acc summary::after { transition: transform var(--acc-chevron, .3s) var(--acc-ease, ease); }
+details.t-acc .t-acc-panel-inner p { padding-bottom: 20px; }
+/* Learn more hover (transitions.dev) nos links com seta */
+.t-learn { display: inline-flex; align-items: center; gap: 2px; }
+/* Icon swap (transitions.dev) no botão de tema */
+.tema-botao .t-icon-swap svg { display: block !important; }
