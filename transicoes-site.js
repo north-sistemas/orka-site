@@ -35,7 +35,7 @@
     }
   }
   // Accordion: as perguntas abrem e fecham com a altura animada
-  document.querySelectorAll(".lista-perguntas details").forEach(function (d) {
+  document.querySelectorAll(".lista-perguntas details, .perg details").forEach(function (d) {
     var sm = d.querySelector("summary"); if (!sm) return;
     var painel = document.createElement("div"); painel.className = "t-acc-panel";
     var dentro = document.createElement("div"); dentro.className = "t-acc-panel-inner";

@@ -291,7 +291,9 @@ if (relogio) {
     const s = Math.floor((Date.now() - inicio) / 1000);
     const t = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
     // Number pop-in (transitions.dev): só os dígitos que mudam trocam, num tambor
-    if (window.ttDigitos) window.ttDigitos(relogio, t); else relogio.textContent = t;
+    // Spinning counter (transitions.dev): cada segundo, o dígito que muda rola no tambor (diferente das fitas do Counter lá embaixo)
+    if (window.orkaReel) { relogio.classList.add("t-reel"); const de = relogio.dataset.t || "0:00"; relogio.dataset.t = t; if (relogio._parar) relogio._parar(); relogio._parar = orkaReel.rolar(relogio, de, t); }
+    else relogio.textContent = t;
   }, 1000);
 }
 
@@ -312,3 +314,44 @@ document.querySelectorAll("[data-ate]").forEach((el) => {
   }, { threshold: 0.5 });
   o.observe(el);
 });
+
+// ---------- "A ORKA fala a língua de todo mundo": palavras entram desfocadas e no fim aparece a ORKA ----------
+(function () {
+  const caixa = document.getElementById("lingua"); if (!caixa) return;
+  const palco = caixa.querySelector(".lingua-palco"), topo = caixa.querySelector(".lingua-topo");
+  const RAMOS = ["da joalheria.", "dos calçados.", "da confecção.", "das bolsas.", "dos móveis.", "dos cosméticos.", "dos alimentos.", "da gráfica.", "de todo mundo.", "da sua fábrica."];
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const logo = document.createElement("img"); logo.src = "img/logo-branca.svg"; logo.alt = "";
+  let id = 0, rodando = false;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function rodar() {
+    if (rodando) return; rodando = true; const meu = ++id;
+    topo.style.opacity = 1;
+    for (let i = 0; i < RAMOS.length; i++) {
+      if (meu !== id) return;
+      const sp = document.createElement("span"); sp.textContent = RAMOS[i]; if (i >= RAMOS.length - 2) sp.className = "fim";
+      palco.appendChild(sp); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add("vem")));
+      // Começa devagar, acelera no meio e segura nas duas últimas
+      await espera(i < 2 ? 900 : i < RAMOS.length - 2 ? 520 : 1500);
+      sp.classList.add("vai"); setTimeout(() => sp.remove(), 300);
+    }
+    topo.style.opacity = 0; palco.appendChild(logo); requestAnimationFrame(() => requestAnimationFrame(() => logo.classList.add("vem")));
+    await espera(2600);
+    logo.classList.remove("vem"); await espera(500); logo.remove();
+    rodando = false; if (visivel && meu === id) rodar();
+  }
+  let visivel = false;
+  if (reduz) { topo.style.opacity = 1; palco.innerHTML = '<span class="vem fim">de todo mundo.</span>'; return; }
+  topo.style.transition = "opacity .4s ease";
+  new IntersectionObserver((es) => es.forEach((e) => { visivel = e.isIntersecting; if (visivel) rodar(); }), { threshold: 0.5 }).observe(caixa);
+})();
+
+// ---------- Lista da Análise: o check se desenha, item por item (checkbox check do transitions.dev) ----------
+(function () {
+  const ul = document.querySelector(".novo-lista"); if (!ul) return;
+  ul.classList.add("ck");
+  const itens = [...ul.querySelectorAll("li")];
+  itens.forEach((li) => li.insertAdjacentHTML("afterbegin", '<span class="ck-desenho" aria-hidden="true"><svg viewBox="0 0 10.1668 10.1668"><path d="M1 5.52L3.92 9.17L9.17 1"/></svg></span>'));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { itens.forEach((li) => li.classList.add("marcado")); return; }
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (!e.isIntersecting) return; o.disconnect(); itens.forEach((li, i) => setTimeout(() => li.classList.add("marcado"), 250 + i * 260)); }), { threshold: 0.5 }).observe(ul);
+})();
