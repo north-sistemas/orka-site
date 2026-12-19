@@ -6,7 +6,7 @@
   var ZAP = "5516992407453";
   var PERGUNTAS = [
     { id: "ramo", t: "O que a sua fábrica produz?", o: ["Joias", "Calçados", "Bolsas e couro", "Roupas e uniformes", "Outra coisa"] },
-    { id: "pessoas", t: "Quantas pessoas trabalham na produção?", o: ["Até 5", "De 6 a 15", "De 16 a 40", "Mais de 40"] },
+    { id: "pessoas", t: "Quantas pessoas trabalham na empresa?", o: ["Até 5", "De 6 a 10", "De 11 a 20", "Mais de 20"] },
     { id: "pedidos", t: "Quantos pedidos entram por dia?", o: ["Até 10", "De 10 a 50", "De 50 a 150", "Mais de 150"] },
     { id: "controle", t: "Como vocês controlam a produção hoje?", o: ["Papel e caneta", "Planilha", "No ERP (Tiny, Bling...)", "Na memória de alguém"] },
     { id: "caca", t: "Quantas vezes por dia você sai caçando um pedido pela fábrica?", o: ["Nenhuma, aqui tudo tem lugar", "Uma ou duas, faz parte", "Perdi as contas", "Já tem trilha marcada no chão"] },
@@ -21,14 +21,14 @@
   };
   var r = {}, passo = 0, raiz = null, ultimoFoco = null;
 
+  // Plano pelo tamanho da equipe: até 5 Essencial, até 10 Pro, 11 ou mais Enterprise.
+  // Sinais de operação maior (muito pedido, ERP com equipe, querer a marca própria) sobem um degrau: a meta é o Enterprise.
+  var ORDEM = ["Essencial", "Pro", "Enterprise"];
   function indicar() {
-    var pts = 0, pes = PERGUNTAS[1].o.indexOf(r.pessoas), ped = PERGUNTAS[2].o.indexOf(r.pedidos);
-    if (pes >= 2) pts += 2; else if (pes === 1) pts += 1;
-    if (ped >= 2) pts += 2; else if (ped === 1) pts += 1;
-    if (r.controle === PERGUNTAS[3].o[2]) pts += 1;
-    if (r.dor === PERGUNTAS[7].o[0] || r.dor === PERGUNTAS[7].o[2]) pts += 1;
-    if (r.dor === PERGUNTAS[7].o[3]) return "Enterprise";
-    return pts >= 4 ? "Enterprise" : pts >= 1 ? "Pro" : "Essencial";
+    var pes = PERGUNTAS[1].o.indexOf(r.pessoas), ped = PERGUNTAS[2].o.indexOf(r.pedidos);
+    var n = pes <= 0 ? 0 : pes === 1 ? 1 : 2;
+    if (ped >= 2 || r.dor === PERGUNTAS[7].o[3] || (r.controle === PERGUNTAS[3].o[2] && pes >= 1)) n += 1;
+    return ORDEM[Math.min(2, n)];
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function barra() {
@@ -48,7 +48,8 @@
     } else {
       var pl = indicar(), d = PLANOS[pl];
       h = '<p class="qz-num">Resultado' + (r.empresa ? ' para ' + esc(r.empresa) : '') + '</p><div class="qz-plano"><span>Plano indicado</span><b>' + pl + "</b><em>" + d.preco + "</em><p>" + d.por + "</p></div>" +
-        '<p class="qz-nota">Todos os planos com 30 dias grátis, sem cartão. Na região de Franca, a implantação é presencial.</p>' +
+        (pl !== "Enterprise" ? '<div class="qz-upsell"><span>Vale olhar também</span><b>Enterprise <em>R$ 299/mês</em></b><p>' + (pl === "Pro" ? "Por R$ 102 a mais: o sistema com a logo, as cores e o nome da sua empresa, análise de vendas completa e atendimento prioritário." : "O sistema completo: painel do gestor, alertas, revisão, integração com o Tiny e a cara da sua empresa.") + '</p></div>' : "") +
+        '<p class="qz-nota">Todos os planos com 30 dias grátis, sem cartão. No teste você usa os recursos do Enterprise. Na região de Franca, a implantação é presencial.</p>' +
         '<a class="qz-zap" href="' + linkZap(pl) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar com a ORKA no WhatsApp</a>' +
         '<button type="button" class="qz-refazer">Refazer o questionário</button>';
     }

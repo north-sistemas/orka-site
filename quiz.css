@@ -58,3 +58,9 @@ html.qz-aberto { overflow: hidden; }
 @media (max-width: 600px) { .qz-op { font-size: 16px; min-height: 58px; padding-left: 20px; } .qz-topo { padding: 14px 16px; } }
 @media (prefers-reduced-motion: reduce) { .qz, .qz-corpo, .qz-op, .qz-plano, .qz-barra i::after { animation: none !important; transition: none !important; } }
 .qz-topo button[hidden] { display: none; }
+
+.qz-upsell { padding: 16px 20px; border-radius: 20px; border: 1px dashed rgba(244, 247, 246, .28); margin-bottom: 16px; animation: qz-op .5s .35s cubic-bezier(.16, 1, .3, 1) both; }
+.qz-upsell span { font: 600 12px "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #82939b; }
+.qz-upsell b { display: block; margin: 4px 0; font: 800 22px "Sora", sans-serif; }
+.qz-upsell b em { font: 600 15px "Inter", sans-serif; font-style: normal; color: #34d3b1; margin-left: 6px; }
+.qz-upsell p { margin: 0; font: 500 14.5px/1.5 "Inter", sans-serif; color: rgba(244, 247, 246, .78); }
