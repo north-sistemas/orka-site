@@ -64,3 +64,17 @@ html.qz-aberto { overflow: hidden; }
 .qz-upsell b { display: block; margin: 4px 0; font: 800 22px "Sora", sans-serif; }
 .qz-upsell b em { font: 600 15px "Inter", sans-serif; font-style: normal; color: #34d3b1; margin-left: 6px; }
 .qz-upsell p { margin: 0; font: 500 14.5px/1.5 "Inter", sans-serif; color: rgba(244, 247, 246, .78); }
+
+/* Tudo o que vem no plano indicado */
+.qz-rec { margin: 26px 0 8px; padding-top: 22px; border-top: 1px solid rgba(244, 247, 246, .12); animation: qz-plano .6s .25s cubic-bezier(.16, 1, .3, 1) both; }
+.qz-rec-tit { margin: 0 0 14px; font: 700 13px "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(244, 247, 246, .7); }
+.qz-rec-grade { columns: 2 260px; column-gap: 28px; }
+.qz-rec-g { break-inside: avoid; margin-bottom: 18px; }
+.qz-rec-g h3 { margin: 0 0 8px; font: 700 15px "Sora", sans-serif; color: #f4f7f6; }
+.qz-rec-g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.qz-rec-g li { display: flex; gap: 10px; align-items: flex-start; font: 400 14.5px/1.4 "Inter", sans-serif; color: rgba(244, 247, 246, .86); }
+.qz-rec-g li i { flex: 0 0 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: rgba(52, 211, 177, .18); position: relative; }
+.qz-rec-g li i::after { content: ""; position: absolute; left: 6px; top: 3.5px; width: 4px; height: 8px; border: solid #34d3b1; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.qz-rec-g li small { color: rgba(244, 247, 246, .55); font-size: 12.5px; }
+.qz-rec-g li em { font-style: normal; font-size: 11px; font-weight: 600; color: #0b1b1e; background: #ffd166; border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+.qz-rec-link { display: inline-block; margin-top: 4px; color: #34d3b1; font: 600 14px "Inter", sans-serif; text-decoration: underline; text-underline-offset: 3px; }

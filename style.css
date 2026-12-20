@@ -1816,3 +1816,9 @@ details.t-acc .t-acc-panel-inner p { padding-bottom: 20px; }
 .lingua-palco img.vem { filter: drop-shadow(0 0 28px rgba(52, 211, 177, .55)); }
 
 @media (prefers-reduced-motion: reduce) { .lingua-muro div { animation: none; } }
+
+/* Fatos da origem: três números curtos abaixo do texto */
+.origem-fatos { list-style: none; margin: 22px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.origem-fatos li { flex: 1 1 150px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(52, 211, 177, .28); background: rgba(52, 211, 177, .07); }
+.origem-fatos b { display: block; font: 800 26px/1.1 "Sora", sans-serif; letter-spacing: -.02em; color: #34d3b1; }
+.origem-fatos span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.35; opacity: .8; }

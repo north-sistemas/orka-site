@@ -214,82 +214,10 @@
 
     <footer class="rodape">ORKA · Controle de produção para fábricas · <a href="/">usaorka.com.br</a></footer>
 
+    <script src="/planos.js"></script>
     <script>
       (function () {
-        // Planos: mudar preço ou nome é aqui.
-        var PLANOS = [
-          { id: "essencial", nome: "Essencial", pra: "Para organizar a produção.", mensal: 99, botao: "Testar grátis" },
-          { id: "pro", nome: "Pro", pra: "Controle de toda a operação.", mensal: 197, botao: "Testar grátis" },
-          { id: "enterprise", nome: "Enterprise", pra: "Tudo, com a marca da sua empresa.", mensal: 299, botao: "Testar grátis", alvo: true, selo: "Melhor escolha" },
-          { id: "exclusive", nome: "Exclusive", pra: "A ORKA feita sob medida para você.", mensal: 907, botao: "Falar com a ORKA", premium: true, selo: "Sob medida", nota: "Implantação presencial inclusa" }
-        ];
-        // Recursos: [nome, dica, essencial, pro, enterprise, exclusive, "breve"]. true = tem, false = não tem, texto = o que vale. "breve" no fim = ainda vai ser lançado.
-        var BR = '<span class="breve">em breve</span>';
-        var RECURSOS = [
-          ["Produção", [
-            ["Pedidos e etapas da produção", "Cada pedido com etapa, prazo e quem está com ele", true, true, true, true],
-            ["Código de barras em todas as etapas", "Bipou, a etapa muda na hora", true, true, true, true],
-            ["App da bancada no celular", "", true, true, true, true],
-            ["Distribuição de tarefas", "", true, true, true, true],
-            ["Revisão de qualidade", "", false, true, true, true],
-            ["Controle de peso e material", "", false, true, true, true],
-            ["Estoque de material", "Contagem, aviso quando acabar e lista de compras por e-mail", false, true, true, true],
-            ["Calendário de pedidos", "", true, true, true, true]
-          ]],
-          ["Gestão", [
-            ["Painel do gestor completo", "Números, gráficos e alertas em tempo real", false, true, true, true],
-            ["Alertas de pedidos atrasados e parados", "", false, true, true, true],
-            ["Resumo do dia às 18h no celular", "", false, true, true, true],
-            ["Modo TV para a fábrica", "", false, true, true, true],
-            ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
-            ["Metas e desempenho das vendedoras", "", false, true, true, true],
-            ["Relatórios em PDF e planilha", "", "Básicos", true, true, true],
-            ["Relatório por data prevista", "Os pedidos de cada dia de prazo, com a etapa em que estão", true, true, true, true],
-            ["Recados da equipe", "Conversa com uma pessoa ou com um grupo, dentro da ORKA", true, true, true, true],
-            ["Análise de vendas", "Ranking de produtos com curva ABC e de vendedores, comparado com o período anterior", false, true, true, true],
-            ["Análise completa", "Mês a mês contra o ano anterior, temporadas e vendas por canal", false, false, true, true],
-            ["Previsão de vendas e de produção", "Em faixa, com a taxa de acerto na tela e se a bancada dá conta", false, false, false, true],
-            ["Relatórios montados para a sua operação", "", false, false, false, true, "breve"],
-            ["Visão de todas as unidades juntas", "Compare as fábricas no mesmo painel", false, false, false, true, "breve"]
-          ]],
-          ["Pedidos", [
-            ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
-            ["Cadastro de clientes", "CPF ou CNPJ, contato, endereço e histórico de pedidos", true, true, true, true],
-            ["Aviso no WhatsApp para o cliente", "Um clique abre a conversa com a mensagem pronta", true, true, true, true],
-            ["Aviso automático no WhatsApp", "Enviado pela API oficial, sem ninguém clicar", false, false, false, true, "breve"],
-            ["Importação por planilha", "", true, true, true, true],
-            ["Integração com Tiny (Olist)", "Pedidos, clientes e produtos chegam sozinhos. A ORKA só lê o Tiny", false, true, true, true],
-            ["Conferência com o Tiny", "Mostra o que não chegou, o que foi cancelado e o valor diferente", false, true, true, true],
-            ["Lojas virtuais e Mercado Livre", "Nuvemshop, Shopify, WooCommerce, Tray, Irroba e Mercado Livre", false, true, true, true, "breve"],
-            ["Integração com Bling", "", false, true, true, true, "breve"],
-            ["API e webhooks", "Para ligar a ORKA a outros sistemas da sua empresa", false, false, true, true, "breve"],
-            ["Integrações sob medida", "", false, false, false, true, "breve"]
-          ]],
-          ["Sua marca", [
-            ["Logo e cores da sua empresa", "As cores do sistema saem da sua logo", false, false, true, true],
-            ["Nome do sistema definido por você", "A marca ORKA sai das telas, fica só um selo discreto", false, false, true, true],
-            ["Ficha de impressão com a sua logo", "", false, false, true, true],
-            ["Endereço próprio", "sistema.suaempresa.com.br, configurado no seu domínio", false, false, true, true, "breve"],
-            ["Temas e cores de pedras para cada pessoa", "", true, true, true, true]
-          ]],
-          ["Equipe e segurança", [
-            ["Pessoas usando", "", "Até 5", "Até 15", "Até 40", "Ilimitado"],
-            ["Unidades (fábricas)", "Mais de uma unidade chega em breve", "1", "1", "Até 5", "Quantas precisar", "breve"],
-            ["Permissões por pessoa", "Cada um vê só as telas dele", true, true, true, true],
-            ["Login com app autenticador", "", true, true, true, true],
-            ["Várias contas no mesmo navegador", "Uma por aba, cada uma com o seu tema", true, true, true, true],
-            ["Histórico de quem fez o quê", "", "30 dias", "1 ano", "Completo", "Completo"]
-          ]],
-          ["Atendimento", [
-            ["Suporte", "", "E-mail", "WhatsApp", "WhatsApp prioritário", "Gerente de conta só seu"],
-            ["Tempo de resposta", "Em horário comercial", "Até 2 dias úteis", "No mesmo dia", "Até 4 horas", "Até 2 horas"],
-            ["Implantação", "Presencial só na região de Franca (SP). No resto do Brasil, por chamada de vídeo", "Guiada por vídeo", "Online", "Online, acompanhada", "Presencial ou online, acompanhada"],
-            ["Treinamento da equipe", "", false, "1 sessão", "Ilimitado", "Ilimitado"],
-            ["Reunião de resultados", "Os números da fábrica revisados com você", false, false, "A cada 3 meses", "Todo mês"],
-            ["Telas feitas sob medida", "Pensadas para o jeito da sua fábrica", false, false, false, true],
-            ["Acesso antecipado aos recursos novos", "", false, false, true, true]
-          ]]
-        ];
+        var PLANOS = ORKA_PLANOS.planos, RECURSOS = ORKA_PLANOS.recursos, BR = ORKA_PLANOS.BR;
 
         var ciclo = "mensal", ver = ["pro", "enterprise"];
         var reais = function (n) { return "R$ " + n.toLocaleString("pt-BR"); };

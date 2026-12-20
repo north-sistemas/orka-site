@@ -30,6 +30,20 @@
     if (ped >= 2 || r.dor === PERGUNTAS[7].o[3] || (r.controle === PERGUNTAS[3].o[2] && pes >= 1)) n += 1;
     return ORDEM[Math.min(2, n)];
   }
+  // Tudo o que vem no plano, pela mesma lista do comparativo (/compare). Mostra cada recurso, sem "tudo do plano anterior".
+  function recursos(pl) {
+    var P = window.ORKA_PLANOS; if (!P) return "";
+    var col = { Essencial: 2, Pro: 3, Enterprise: 4 }[pl];
+    var grupos = P.recursos.map(function (g) {
+      var itens = g[1].filter(function (x) { return x[col]; });
+      if (!itens.length) return "";
+      return '<div class="qz-rec-g"><h3>' + esc(g[0]) + "</h3><ul>" + itens.map(function (x) {
+        var v = x[col], breve = x[6] === "breve";
+        return "<li><i></i><span>" + esc(x[0]) + (typeof v === "string" ? " <small>" + esc(v) + "</small>" : "") + (breve ? ' <em>em breve</em>' : "") + "</span></li>";
+      }).join("") + "</ul></div>";
+    }).join("");
+    return '<div class="qz-rec"><p class="qz-rec-tit">Tudo o que vem no ' + pl + '</p><div class="qz-rec-grade">' + grupos + '</div><a class="qz-rec-link" href="/compare" target="_blank" rel="noopener">Comparar todos os planos</a></div>';
+  }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function barra() {
     return '<div class="qz-barra" aria-hidden="true">' + PERGUNTAS.concat([{}]).map(function (_, i) { return '<i class="' + (i < passo ? "ok" : i === passo ? "agora" : "") + '"></i>'; }).join("") + "</div>";
@@ -51,6 +65,7 @@
         (pl !== "Enterprise" ? '<div class="qz-upsell"><span>Vale olhar também</span><b>Enterprise <em>R$ 299/mês</em></b><p>' + (pl === "Pro" ? "Por R$ 102 a mais: o sistema com a logo, as cores e o nome da sua empresa, análise de vendas completa e atendimento prioritário." : "O sistema completo: painel do gestor, alertas, revisão, integração com o Tiny e a cara da sua empresa.") + '</p></div>' : "") +
         '<p class="qz-nota">Todos os planos com 30 dias grátis, sem cartão. No teste você usa os recursos do Enterprise. Na região de Franca, a implantação é presencial.</p>' +
         '<a class="qz-zap" href="' + linkZap(pl) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Falar com a ORKA no WhatsApp</a>' +
+        recursos(pl) +
         '<button type="button" class="qz-refazer">Refazer o questionário</button>';
     }
     corpo.classList.remove("vem", "volta"); void corpo.offsetWidth;
