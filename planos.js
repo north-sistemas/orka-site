@@ -46,7 +46,9 @@
       ["Conferência com o Tiny", "Mostra o que não chegou, o que foi cancelado e o valor diferente", false, true, true, true],
       ["Lojas virtuais e Mercado Livre", "Nuvemshop, Shopify, WooCommerce, Tray, Irroba e Mercado Livre", false, true, true, true, "breve"],
       ["Integração com Bling", "", false, true, true, true, "breve"],
-      ["API e webhooks", "Para ligar a ORKA a outros sistemas da sua empresa", false, false, true, true, "breve"],
+      ["API e webhooks", "Para ligar a ORKA a outros sistemas da sua empresa", false, false, true, true],
+      ["Ficha técnica com baixa do material", "O material de cada peça sai do estoque sozinho", true, true, true, true],
+      ["Cadastro pelo CEP e pelo CNPJ", "Endereço e dados da Receita preenchidos sozinhos", true, true, true, true],
       ["Integrações sob medida", "", false, false, false, true, "breve"]
     ]],
     ["Sua marca", [
