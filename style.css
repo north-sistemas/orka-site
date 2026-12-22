@@ -1357,6 +1357,7 @@ details p {
 }
 
 .rodape-pequeno {
+  margin-top: 8px;
   font-size: 14px;
   color: var(--suave) !important;
 }
@@ -1687,7 +1688,7 @@ details p {
 .comparar-icones i:nth-child(1) { height: 14px; } .comparar-icones i:nth-child(2) { height: 22px; } .comparar-icones i:nth-child(3) { height: 40px; opacity: 1; } .comparar-icones i:nth-child(4) { height: 30px; }
 .comparar-texto { flex: 1; text-align: left; }
 .comparar-texto b { display: block; font-family: "Sora", sans-serif; font-size: clamp(18px, 2.2vw, 22px); letter-spacing: -0.02em; }
-.comparar-texto small { display: block; margin-top: 4px; font-size: 14px; color: rgba(244, 247, 246, 0.72); line-height: 1.45; }
+.comparar-texto small { display: block; margin-top: 7px; font-size: 14px; color: rgba(244, 247, 246, 0.72); line-height: 1.45; }
 .comparar-botao { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--aurora); color: #0b1b1e; font-weight: 700; font-size: 15px; white-space: nowrap; flex: none; }
 .comparar-botao svg { width: 18px; height: 18px; transition: transform 0.3s; }
 @media (max-width: 720px) { .comparar-faixa { flex-direction: column; align-items: stretch; text-align: center; padding: 24px 20px; } .comparar-icones { margin: 0 auto; } .comparar-texto { text-align: center; } .comparar-botao { justify-content: center; } }
@@ -1821,4 +1822,4 @@ details.t-acc .t-acc-panel-inner p { padding-bottom: 20px; }
 .origem-fatos { list-style: none; margin: 22px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .origem-fatos li { flex: 1 1 150px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(52, 211, 177, .28); background: rgba(52, 211, 177, .07); }
 .origem-fatos b { display: block; font: 800 26px/1.1 "Sora", sans-serif; letter-spacing: -.02em; color: #34d3b1; }
-.origem-fatos span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.35; opacity: .8; }
+.origem-fatos span { display: block; margin-top: 7px; font-size: 13.5px; line-height: 1.35; opacity: .8; }

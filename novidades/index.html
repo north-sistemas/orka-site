@@ -93,7 +93,7 @@
       .prazo { margin-left: auto; font-size: 13.5px; font-weight: 600; color: var(--texto-2); }
       .fase-sub { margin-top: 6px; font-size: 14.5px; color: var(--suave); }
       .itens { list-style: none; margin-top: 16px; display: grid; gap: 2px; }
-      .itens li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linha); }
+      .itens li { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linha); }
       .itens b { font-size: 15.5px; font-weight: 600; }
       .itens small { grid-column: 1; font-size: 13px; color: var(--suave); line-height: 1.4; }
       .planos-tag { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
@@ -130,7 +130,7 @@
       @media (max-width: 640px) {
         .prazo { margin-left: 0; width: 100%; }
         .itens li { grid-template-columns: 1fr; }
-        .planos-tag { grid-row: auto; grid-column: 1; justify-content: flex-start; }
+        .planos-tag { grid-row: auto; grid-column: 1; justify-content: flex-start; margin-top: 6px; }
         .linha-tempo { --trilho: 26px; --eixo: 7px; --bola: 16px; }
       }
       @media (max-width: 640px) { .lancados .orki { width: 110px; top: -50px; right: -6px; } .lancados h2, .lancados > p { max-width: calc(100% - 80px); } }
