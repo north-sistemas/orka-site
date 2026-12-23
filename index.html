@@ -47,6 +47,9 @@
       } catch (e) {}
     </script>
       <link rel="stylesheet" href="/transicoes.css" />
+      <link rel="stylesheet" href="/esteira.css" />
+    <link rel="stylesheet" href="/ancora.css" />
+    <link rel="stylesheet" href="/botoes.css" />
   </head>
 
   <body>
@@ -118,6 +121,7 @@
         </div>
 
         <!-- Print do painel do gestor (dados fictícios) -->
+        <div class="relevo" data-relevo>
         <figure class="painel-previa revelar">
           <div class="painel-barra" aria-hidden="true">
             <span class="ponto"></span><span class="ponto"></span><span class="ponto"></span>
@@ -131,6 +135,7 @@
             </noscript>
           </div>
         </figure>
+        </div>
         <p class="hero-legenda">Clique à vontade: abra pedidos, troque as telas e personalize. Os dados são de exemplo.</p>
       </section>
 
@@ -324,54 +329,9 @@
           <h2>Tudo que a sua produção precisa, <span>no mesmo lugar.</span></h2>
         </div>
 
-        <!-- Abas: o JavaScript mostra só o grupo da aba escolhida -->
-        <div class="abas revelar" role="tablist">
-          <span class="aba-pilula" aria-hidden="true"></span>
-          <button class="aba ativa" data-aba="producao" role="tab">Produção</button>
-          <button class="aba" data-aba="gestao" role="tab">Gestão</button>
-          <button class="aba" data-aba="integracao" role="tab">Integração</button>
-        </div>
-
-        <div class="recursos-grupo ativo revelar" data-grupo="producao">
-          <span class="recurso">Código de barras em todas as etapas</span>
-          <span class="recurso">App da bancada no celular</span>
-          <span class="recurso">Aviso na hora que o pedido chega</span>
-          <span class="recurso">Distribuição de pedidos</span>
-          <span class="recurso">Balcão: passar o pedido para o próximo</span>
-          <span class="recurso">Controle de peso e material</span>
-          <span class="recurso">Revisão de qualidade</span>
-          <span class="recurso">Expedição com confirmação dupla</span>
-          <span class="recurso">Ficha impressa com a sua logo</span>
-          <span class="recurso">Estoque de material com aviso</span>
-          <span class="recurso">Calendário dos prazos</span>
-        </div>
-        <div class="recursos-grupo" data-grupo="gestao">
-          <span class="recurso">Painel em tempo real</span>
-          <span class="recurso">Modo TV para a fábrica</span>
-          <span class="recurso">Resumo do dia</span>
-          <span class="recurso">Pedidos parados e atrasados</span>
-          <span class="recurso">Histórico de cada pedido</span>
-          <span class="recurso">Metas das vendedoras</span>
-          <span class="recurso">Recados da equipe</span>
-          <span class="recurso">Duas telas lado a lado</span>
-          <span class="recurso">Relatório por data prevista</span>
-          <span class="recurso">Permissões por pessoa</span>
-          <span class="recurso">Telas da produção sem preços</span>
-          <span class="recurso">Análise de vendas e curva ABC</span>
-          <span class="recurso">Previsão de vendas e de produção</span>
-          <span class="recurso">Cadastro de clientes</span>
-          <span class="recurso">Aviso no WhatsApp para o cliente</span>
-        </div>
-        <div class="recursos-grupo" data-grupo="integracao">
-          <span class="recurso">Tiny (Olist)</span>
-          <span class="recurso recurso-breve">Bling · em breve</span>
-          <span class="recurso">Pedidos entram sozinhos</span>
-          <span class="recurso">Clientes e produtos puxados do Tiny</span>
-          <span class="recurso">Histórico de vendas para a análise</span>
-          <span class="recurso">Conferência entre a ORKA e o Tiny</span>
-          <span class="recurso">Só leitura: nada muda no seu ERP</span>
-          <span class="recurso recurso-breve">Lojas virtuais e Mercado Livre · em breve</span>
-        </div>
+        <!-- Esteira: os cartões são montados pelo esteira.js -->
+        <div class="esteira" data-esteira aria-label="Recursos da ORKA"></div>
+        <div class="recursos-mais revelar"><a href="/compare" class="botao botao-contorno">Ver todos os recursos, plano por plano</a></div>
       </section>
 
       <!-- ========== 06. ORIGEM ========== -->
@@ -439,55 +399,37 @@
           <button type="button" class="qz-chamada" data-quiz>Em dúvida? Descubra o plano da sua fábrica <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
 
-        <div class="planos">
-          <article class="plano revelar">
-            <h3>Essencial</h3>
-            <p class="plano-resumo">Para organizar a produção.</p>
-            <ul>
-              <li>Pedidos e etapas da produção</li>
-              <li>Código de barras em todas as etapas</li>
-              <li>App da bancada no celular</li>
-              <li>Distribuição de tarefas</li>
-              <li>Quem está com cada pedido</li>
-              <li>Cadastro de clientes e aviso no WhatsApp</li>
-            </ul>
-            <p class="plano-preco">R$ 99<small>/mês</small></p>
-            <a href="/teste" class="botao botao-contorno">Testar 30 dias grátis</a>
-          </article>
-
-          <article class="plano revelar">
-            <h3>Pro</h3>
-            <p class="plano-resumo">Mais controle sobre toda a operação.</p>
-            <ul>
-              <li>Tudo do Essencial</li>
-              <li>Painel do gestor completo</li>
-              <li>Modo TV para a fábrica</li>
-              <li>Alertas de pedidos atrasados e parados</li>
-              <li>Controle de peso e material</li>
-              <li>Revisão de qualidade</li>
-              <li>Análise de vendas: ranking de produtos (curva ABC) e vendedores</li>
-              <li>Integração com Tiny (Olist). Bling em breve.</li>
-            </ul>
-            <p class="plano-preco">R$ 197<small>/mês</small></p>
-            <a href="/teste" class="botao botao-contorno">Testar 30 dias grátis</a>
-          </article>
-
-          <article class="plano plano-destaque revelar">
-            <span class="plano-selo">Melhor escolha</span>
-            <h3>Enterprise</h3>
-            <p class="plano-resumo">O sistema com a identidade da sua empresa.</p>
-            <ul>
-              <li>Tudo do Pro</li>
-              <li>Logo e cores da sua empresa</li>
-              <li>Nome do sistema definido por você</li>
-              <li>A marca ORKA sai da tela</li>
-              <li>Análise completa: mês a mês, temporadas e canais</li>
-              <li>Acesso antecipado aos recursos novos</li>
-              <li>Atendimento prioritário</li>
-            </ul>
-            <p class="plano-preco">R$ 299<small>/mês</small></p>
-            <a href="/teste" class="botao">Testar 30 dias grátis</a>
-          </article>
+        <div class="ancora revelar" data-ancora>
+          <div class="ancora-topo">
+            <p class="ancora-frase"></p>
+            <div class="ancora-seletor" role="radiogroup" aria-label="Escolha o plano"><span class="ancora-pilula" aria-hidden="true"></span></div>
+          </div>
+          <div class="ancora-preco-linha">
+            <div>
+              <div class="ancora-preco"><span class="ancora-rs">R$</span><span class="ancora-numero"></span><span class="ancora-mes">/mês</span><span class="ancora-preco-leitor sr-only" aria-live="polite"></span></div>
+              <p class="ancora-nota"></p>
+            </div>
+            <div class="ancora-ciclo">
+              <b data-ciclo-txt="mensal">Mensal</b>
+              <button type="button" class="ancora-chave" role="switch" aria-checked="false" aria-label="Pagar por ano"></button>
+              <b data-ciclo-txt="anual" class="desliga">Anual</b>
+              <span class="ancora-gratis">2 meses grátis</span>
+            </div>
+          </div>
+          <div class="ancora-corpo">
+            <div>
+              <p class="ancora-titulo">O que vem no plano</p>
+              <ul class="ancora-lista"></ul>
+            </div>
+            <div>
+              <p class="ancora-titulo">Equipe e atendimento</p>
+              <dl class="ancora-detalhes"></dl>
+            </div>
+          </div>
+          <div class="ancora-rodape">
+            <p><b>Você sabe o preço antes de falar com alguém.</b><br />Todos os planos têm 30 dias grátis, sem cartão.</p>
+            <a href="/teste" class="botao ancora-cta">Testar 30 dias grátis</a>
+          </div>
         </div>
 
         <a href="/compare" class="comparar-faixa revelar">
@@ -679,6 +621,9 @@
     </script>
     <script src="/zap.js" defer></script>
     <script src="/planos.js" defer></script>
+    <script src="/ancora.js" defer></script>
+    <script src="/esteira.js" defer></script>
+    <script src="/relevo.js" defer></script>
     <script src="/quiz.js" defer></script>
       <script src="/transicoes-site.js" defer></script>
 </body>

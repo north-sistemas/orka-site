@@ -1,0 +1,132 @@
+/* =========================================================
+   ORKA · botões
+   Principal: pílula clara com a seta num círculo verde, que desliza no hover.
+   Secundário: vidro escuro com borda clara e um brilho em cima.
+   Carregado por último em todas as páginas, para valer igual no site inteiro.
+   ========================================================= */
+
+.botao {
+  --b-fundo: #f4f7f6;
+  --b-texto: #0b1b1e;
+  --b-circulo: #34d3b1;
+  --b-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1b1e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --b-altura: 50px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--b-altura);
+  padding: 0 calc(var(--b-altura) + 4px) 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--b-fundo);
+  color: var(--b-texto);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, background 0.25s, border-color 0.25s, padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* o círculo com a seta */
+.botao::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  margin-top: calc((var(--b-altura) - 12px) / -2);
+  width: calc(var(--b-altura) - 12px);
+  height: calc(var(--b-altura) - 12px);
+  border-radius: 50%;
+  background: var(--b-seta) center / 46% no-repeat, var(--b-circulo);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-position 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 34px -16px rgba(52, 211, 177, 0.55);
+}
+.botao:hover::after {
+  transform: translateX(3px) rotate(-8deg) scale(1.06);
+}
+.botao:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.12s;
+}
+.botao:focus-visible {
+  outline: 2px solid #34d3b1;
+  outline-offset: 3px;
+}
+
+/* o svg de seta que algumas páginas já tinham dentro do botão some: o círculo faz o papel */
+.botao > svg { display: none; }
+
+/* secundário no tema escuro: o contorno transparente de antes, só com o novo formato */
+.botao.botao-contorno {
+  --b-texto: var(--texto, #f4f7f6);
+  padding: 0 26px;
+  background: var(--vidro, rgba(244, 247, 246, 0.04));
+  border-color: var(--contorno, rgba(244, 247, 246, 0.22));
+  box-shadow: none;
+}
+.botao.botao-contorno::after { display: none; }
+.botao.botao-contorno:hover {
+  background: var(--vidro-2, rgba(244, 247, 246, 0.1));
+  box-shadow: none;
+}
+
+/* tamanhos */
+.botao.botao-pequeno {
+  --b-altura: 38px;
+  padding: 0 calc(var(--b-altura) + 2px) 0 16px;
+  font-size: 13.5px;
+}
+.botao.botao-pequeno.botao-contorno { padding: 0 16px; }
+.botao.botao-grande {
+  --b-altura: 58px;
+  padding: 0 calc(var(--b-altura) + 6px) 0 28px;
+  font-size: 16.5px;
+}
+.botao.botao-grande.botao-contorno { padding: 0 30px; }
+
+/* tema claro: o principal vira escuro e o secundário vira vidro claro */
+[data-tema="claro"] .botao {
+  --b-fundo: #0b1b1e;
+  --b-texto: #f4f7f6;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 12px 26px -16px rgba(11, 27, 30, 0.6);
+}
+[data-tema="claro"] .botao:hover {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 18px 32px -16px rgba(15, 158, 128, 0.55);
+}
+[data-tema="claro"] .botao.botao-contorno {
+  --b-texto: #0b1b1e;
+  border-color: rgba(11, 27, 30, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f1 100%);
+  box-shadow: 0 1px 0 #ffffff inset, 0 8px 20px -14px rgba(11, 27, 30, 0.4);
+}
+[data-tema="claro"] .botao.botao-contorno:hover {
+  border-color: rgba(11, 27, 30, 0.24);
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7f6 100%);
+}
+
+/* faixas escuras dentro do tema claro seguem o escuro */
+[data-tema="claro"] .escura .botao {
+  --b-fundo: #f4f7f6;
+  --b-texto: #0b1b1e;
+}
+[data-tema="claro"] .escura .botao.botao-contorno {
+  --b-texto: #f4f7f6;
+  background: rgba(244, 247, 246, 0.04);
+  border-color: rgba(244, 247, 246, 0.22);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao, .botao::after { transition: none; }
+  .botao:hover, .botao:hover::after { transform: none; }
+}
