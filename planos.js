@@ -26,6 +26,8 @@
       ["Resumo do dia às 18h no celular", "", false, true, true, true],
       ["Modo TV para a fábrica", "", false, true, true, true],
       ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
+      ["Painel do dia arrastável", "Monte o seu painel arrastando os cards; os gráficos mostram 7, 14 ou 30 dias", false, true, true, true],
+      ["Ocorrências de cada pedido", "Quem mexeu e tudo que aconteceu, em ordem, com filtro por pessoa", true, true, true, true],
       ["Metas e desempenho das vendedoras", "", false, true, true, true],
       ["Relatórios em PDF e planilha", "", "Básicos", true, true, true],
       ["Relatório por data prevista", "Os pedidos de cada dia de prazo, com a etapa em que estão", true, true, true, true],
@@ -56,7 +58,8 @@
       ["Nome do sistema definido por você", "A marca ORKA sai das telas, fica só um selo discreto", false, false, true, true],
       ["Ficha de impressão com a sua logo", "", false, false, true, true],
       ["Endereço próprio", "sistema.suaempresa.com.br, configurado no seu domínio", false, false, true, true, "breve"],
-      ["Temas e cores de pedras para cada pessoa", "", true, true, true, true]
+      ["Temas e cores de pedras para cada pessoa", "Inclui menu embaixo (vidro líquido no Mac) e o painel Espectro", true, true, true, true],
+      ["Entrada com a sua marca", "Ao entrar no dia, a logo da ORKA se abre na marca da sua empresa", false, false, true, true]
     ]],
     ["Equipe e segurança", [
       ["Pessoas usando", "", "Até 5", "Até 15", "Até 40", "Ilimitado"],
