@@ -218,19 +218,3 @@
   .est-cartao { width: 252px; min-height: 186px; padding: 17px 17px 15px; }
   .est-cartao h3 { font-size: 16px; }
 }
-
-/* ---------- Relevo: o painel de exemplo em perspectiva leve ---------- */
-.relevo {
-  width: 100%;
-  align-self: stretch;
-  perspective: 1600px;
-  perspective-origin: 50% 30%;
-}
-.relevo > .painel-previa {
-  transform-origin: 50% 40%;
-}
-.relevo-palco {
-  width: 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}

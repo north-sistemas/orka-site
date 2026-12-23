@@ -87,34 +87,32 @@
   var parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (parado) { raiz.classList.add("est-parada"); return; }
 
-  // o deslocamento segue a rolagem, com um amortecimento para ficar macio
-  var alvo = 0, rodando = false, visivel = false;
-  function calcular() {
-    var r = raiz.getBoundingClientRect();
-    var meio = r.top + r.height / 2 - innerHeight / 2;
-    alvo = -meio * 0.45;
-  }
-  function passo() {
-    var mexeu = false;
+  // as fileiras andam devagar o tempo todo, uma para cada lado; com o mouse em cima, freiam até parar para ler
+  var VELOCIDADE = 26; // pixels por segundo
+  var visivel = false, ultimo = 0;
+  trilhos.forEach(function (t, i) {
+    t.vel = 1; t.quer = 1;
+    t.atual = i === 0 ? 0 : -t.el.scrollWidth / 4;
+    var faixa = t.el.parentNode;
+    faixa.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") t.quer = 0; });
+    faixa.addEventListener("pointerleave", function () { t.quer = 1; });
+  });
+  function passo(agora) {
+    var dt = ultimo ? Math.min(0.05, (agora - ultimo) / 1000) : 0;
+    ultimo = agora;
     trilhos.forEach(function (t) {
-      var largura = t.el.scrollWidth / 2;
-      var base = t.sentido === -1 ? -largura * 0.18 : -largura * 0.42;
-      var quer = base + alvo * t.sentido;
-      t.atual += (quer - t.atual) * 0.09;
-      if (Math.abs(quer - t.atual) > 0.3) mexeu = true;
+      var metade = t.el.scrollWidth / 2;
+      t.vel += (t.quer - t.vel) * Math.min(1, dt * 4);
+      t.atual += t.sentido * VELOCIDADE * t.vel * dt;
+      if (t.atual <= -metade) t.atual += metade;
+      if (t.atual > 0) t.atual -= metade;
       t.el.style.transform = "translate3d(" + t.atual.toFixed(2) + "px,0,0)";
     });
-    if (mexeu && visivel) requestAnimationFrame(passo); else rodando = false;
+    if (visivel) requestAnimationFrame(passo); else ultimo = 0;
   }
-  function pedir() { calcular(); if (!rodando && visivel) { rodando = true; requestAnimationFrame(passo); } }
-  new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) pedir(); }, { rootMargin: "100px" }).observe(raiz);
-  addEventListener("scroll", pedir, { passive: true });
-  addEventListener("resize", pedir);
-  // posição inicial sem animação
-  calcular();
-  trilhos.forEach(function (t) {
-    var largura = t.el.scrollWidth / 2;
-    t.atual = (t.sentido === -1 ? -largura * 0.18 : -largura * 0.42) + alvo * t.sentido;
-    t.el.style.transform = "translate3d(" + t.atual + "px,0,0)";
-  });
+  new IntersectionObserver(function (es) {
+    var antes = visivel;
+    visivel = es[0].isIntersecting;
+    if (visivel && !antes) requestAnimationFrame(passo);
+  }, { rootMargin: "120px" }).observe(raiz);
 })();

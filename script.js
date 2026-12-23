@@ -208,12 +208,20 @@ if (!matchMedia("(hover: hover)").matches) {
 
 // ---------- Conversa do cartão 03: mensagens trocando ----------
 const CONVERSAS = [
-  ["Você não imprimiu.", "Eu estava ocupada."],
-  ["Cadê o pedido da cliente?", "Achei que já tinha saído."],
-  ["Quem ficou com a peça?", "Passei pro polimento ontem.", "Aqui não chegou nada."],
-  ["O cliente ligou de novo.", "Não tô achando a ficha."],
-  ["Era pra entregar hoje!", "Ninguém me avisou."],
-  ["Já pesou esse pedido?", "Qual pedido?"],
+  ["Você não imprimiu a ficha?", "Imprimi sim, deixei em cima da mesa.", "Qual mesa?"],
+  ["Cadê o pedido da Juliana?", "Achei que já tinha saído ontem."],
+  ["Quem ficou com a peça?", "Passei pro polimento cedo.", "Aqui não chegou nada não."],
+  ["A cliente ligou de novo.", "Fala que sai amanhã.", "Você falou isso ontem."],
+  ["Era pra entregar hoje!", "Ué, ninguém me avisou."],
+  ["Já pesou esse?", "Qual?", "O da caixinha azul.", "Tem três caixinhas azuis."],
+  ["Alguém viu a ficha do 1842?", "Tava na bancada do fundo.", "Não tá mais."],
+  ["Tá pronto aquele par?", "Qual par?", "O que a vendedora pediu de manhã."],
+  ["Liberou pra produção?", "Achei que você tinha liberado."],
+  ["Faltou material de novo.", "Mas quem anotou que tava acabando?", "Ninguém."],
+  ["Posso mandar pro cliente?", "Espera, deixa eu ver se revisaram.", "Ninguém sabe."],
+  ["Mudaram a data desse pedido?", "Mudaram, mas só no caderno da Bia."],
+  ["Já foi pra revisão?", "Foi... eu acho."],
+  ["Quantos saíram hoje?", "Uns dez?", "Uns dez ou dez?"],
 ];
 const conversa = document.getElementById("conversa");
 if (conversa && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

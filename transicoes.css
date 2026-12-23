@@ -1211,3 +1211,5 @@
   .t-mslider-fill,
   .t-mslider-dots--on { transition: none !important; }
 }
+/* Botão de tema: dentro da troca os dois ícones ficam sempre desenhados (as páginas internas escondiam um deles e o botão ficava vazio) */
+#tema-botao .t-icon-swap svg, .tema-botao .t-icon-swap svg { display: block !important; opacity: 1; }
