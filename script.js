@@ -327,7 +327,7 @@ document.querySelectorAll("[data-ate]").forEach((el) => {
 (function () {
   const caixa = document.getElementById("lingua"); if (!caixa) return;
   const palco = caixa.querySelector(".lingua-palco"), topo = caixa.querySelector(".lingua-topo");
-  const RAMOS = ["da joalheria.", "dos calçados.", "da confecção.", "das bolsas.", "dos móveis.", "dos cosméticos.", "dos alimentos.", "da gráfica.", "de todo mundo.", "da sua fábrica."];
+  const RAMOS = ["do ourives.", "do cravador.", "da fundição.", "do polimento.", "da revisão.", "da vendedora.", "do gestor.", "de quem faz aliança.", "da sua fábrica."];
   // Cada ramo pinta o fundo com uma cor própria; no fim, todas as palavras viram um muro atrás e a ORKA aparece na frente
   const CORES = ["#e0b43a", "#d9845a", "#ef6f9a", "#c08a62", "#93b87a", "#e08fc0", "#f2a24a", "#6fa3f0", "#34d3b1", "#34d3b1"];
   const muro = document.createElement("div"); muro.className = "lingua-muro"; muro.setAttribute("aria-hidden", "true");
