@@ -28,6 +28,7 @@
       ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
       ["Painel do dia arrastável", "Monte o seu painel arrastando os cards; os gráficos mostram 7, 14 ou 30 dias", false, true, true, true],
       ["Ocorrências de cada pedido", "Quem mexeu e tudo que aconteceu, em ordem, com filtro por pessoa", true, true, true, true],
+      ["Prioridade e ações em vários pedidos", "Estrela de prioridade, menu de opções em cada pedido e barra para agir em vários de uma vez", true, true, true, true],
       ["Metas e desempenho das vendedoras", "", false, true, true, true],
       ["Relatórios em PDF e planilha", "", "Básicos", true, true, true],
       ["Relatório por data prevista", "Os pedidos de cada dia de prazo, com a etapa em que estão", true, true, true, true],
