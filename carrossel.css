@@ -1,0 +1,57 @@
+/* Seção "Do seu jeito": modos da ORKA num carrossel com profundidade (carrossel.js) */
+.seu-jeito .secao-topo { max-width: 720px; }
+.cm { --cm-ac: #34d3b1; --larg: 300px; --passo: 66%; position: relative; margin-top: 34px; overflow-x: clip; padding: 10px 0 6px; outline: none; }
+.cm-palco { position: relative; perspective: 1400px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cm-item {
+  position: absolute; left: 50%; top: 0; width: var(--larg); translate: -50% 0; padding: 12px 12px 18px; border-radius: 22px;
+  border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); font: inherit; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  transform: translateX(calc((var(--o) - var(--arr, 0)) * var(--passo))) translateZ(calc(var(--a) * -120px)) rotateY(calc(var(--o) * -16deg)) scale(calc(1 - var(--a) * .1));
+  opacity: calc(1 - var(--a) * .28); filter: blur(calc(var(--a) * 1.2px)) saturate(calc(1 - var(--a) * .2));
+  transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .45s ease, filter .45s ease, box-shadow .45s ease, border-color .3s;
+}
+.cm:not(.pronto) .cm-item, .cm-palco.arrastando .cm-item { transition: none; }
+.cm-item.centro { cursor: default; border-color: color-mix(in srgb, var(--cm-ac) 55%, var(--linha)); box-shadow: 0 34px 70px -30px rgba(6, 20, 22, .55), 0 0 0 4px color-mix(in srgb, var(--cm-ac) 14%, transparent); }
+.cm-item.longe { opacity: 0; pointer-events: none; }
+.cm-item:focus-visible { outline: 2px solid var(--cm-ac); outline-offset: 4px; }
+.cm-nome { margin-top: 12px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.cm-d { font-size: 14px; color: var(--texto-2); }
+
+/* mini tela do sistema */
+.cm-tela { display: grid; grid-template-columns: 22% 1fr; gap: 8px; height: 190px; padding: 8px; border-radius: 14px; overflow: hidden; }
+.cm-tela.vidro .cm-lado, .cm-tela.vidro .cm-lista, .cm-tela.vidro .cm-card { backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); }
+.cm-lado { border-radius: 10px; padding: 8px 6px; display: grid; gap: 6px; align-content: start; }
+.cm-lado i { height: 8px; border-radius: 4px; background: var(--cm-t); opacity: .18; }
+.cm-lado i:first-child { opacity: 1; }
+.cm-corpo { display: grid; grid-template-rows: auto auto 1fr; gap: 8px; min-width: 0; }
+.cm-tit { width: 55%; height: 9px; border-radius: 5px; opacity: .8; }
+.cm-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cm-card { height: 44px; border-radius: 9px; padding: 7px; display: flex; flex-direction: column; justify-content: space-between; }
+.cm-card b { height: 6px; border-radius: 3px; opacity: .55; }
+.cm-card s { width: 40%; height: 9px; border-radius: 4px; text-decoration: none; }
+.cm-lista { border-radius: 9px; padding: 7px; display: grid; gap: 5px; align-content: start; }
+.cm-lista i { height: 6px; border-radius: 3px; background: var(--cm-t); opacity: .16; }
+.cm-item.neutro .cm-lado i:first-child, .cm-item.neutro .cm-card s { background: var(--cm-t) !important; }
+
+/* navegação */
+.cm-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }
+.cm-seta { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); cursor: pointer; transition: background .15s, opacity .2s, transform .12s; }
+.cm-seta:hover:not(:disabled) { background: var(--vidro-2); }
+.cm-seta:active:not(:disabled) { transform: scale(.92); }
+.cm-seta:disabled { opacity: .35; cursor: default; }
+.cm-seta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cm-pontos { display: flex; gap: 7px; }
+.cm-pontos button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--contorno); cursor: pointer; transition: width .3s cubic-bezier(.3,1.3,.5,1), background .2s; }
+.cm-pontos button.on { width: 24px; background: var(--cm-ac); }
+.cm-seta:focus-visible, .cm-pontos button:focus-visible, .cm-pedra:focus-visible { outline: 2px solid var(--cm-ac); outline-offset: 3px; }
+
+/* pedras: trocam a cor das prévias */
+.cm-pedras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+.cm-pedra { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); font: 500 14px/1 inherit; font-family: inherit; cursor: pointer; transition: border-color .2s, transform .15s; }
+.cm-pedra i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.cm-pedra:hover { transform: translateY(-1px); }
+.cm-pedra.on { border-color: var(--texto); font-weight: 600; }
+.cm-nota { margin-top: 14px; text-align: center; font-size: 13px; color: var(--suave); }
+
+@media (max-width: 640px) { .cm { --larg: 250px; --passo: 58%; } .cm-tela { height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .cm-item { transition: none !important; filter: none !important; } }

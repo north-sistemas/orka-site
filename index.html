@@ -50,6 +50,7 @@
       <link rel="stylesheet" href="/transicoes.css" />
       <link rel="stylesheet" href="/esteira.css" />
     <link rel="stylesheet" href="/ancora.css" />
+    <link rel="stylesheet" href="/carrossel.css" />
   </head>
 
   <body>
@@ -315,6 +316,18 @@
             <div class="lingua-palco" aria-hidden="true"></div>
           </div>
         </div>
+      </section>
+
+      <!-- ========== DO SEU JEITO: modos num carrossel com profundidade (carrossel.js) ========== -->
+      <section class="secao clara seu-jeito" id="seu-jeito">
+        <div class="secao-topo revelar">
+          <p class="secao-etiqueta">Do seu jeito</p>
+          <h2>Cada pessoa escolhe o visual dela. <span>Sem mexer no de ninguém.</span></h2>
+          <p>Do minimalista ao vidro, claro ou escuro, com a cor de pedra que quiser. O ourives trabalha no escuro, a vendedora no claro, e o gestor deixa o painel colorido.</p>
+        </div>
+        <div class="cm" data-carrossel-modos tabindex="-1" role="region" aria-roledescription="carrossel" aria-label="Modos da ORKA"></div>
+        <div class="cm-pedras" data-pedras aria-label="Cor de destaque"></div>
+        <p class="cm-nota">Toque numa pedra para ver a cor nas telas. Em todos os planos.</p>
       </section>
 
       <!-- ========== 05. RECURSOS ========== -->
@@ -620,6 +633,7 @@
     <script src="/planos.js" defer></script>
     <script src="/ancora.js" defer></script>
     <script src="/esteira.js" defer></script>
+    <script src="/carrossel.js" defer></script>
     <script src="/selecao.js" defer></script>
     <script src="/quiz.js" defer></script>
       <script src="/transicoes-site.js" defer></script>
