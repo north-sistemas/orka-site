@@ -15,8 +15,8 @@
     { id: "dor", t: "O que mais pesa hoje?", o: ["Pedido atrasando", "Não saber quem está com cada peça", "Retrabalho e peça com defeito", "Ter um sistema com a cara da minha empresa"] }
   ];
   var PLANOS = {
-    Essencial: { preco: "R$ 99/mês", por: "Para sair do papel e saber quem está com cada pedido, com o código de barras em todas as etapas." },
-    Pro: { preco: "R$ 197/mês", por: "Painel do gestor, alertas de atrasados e parados, revisão de qualidade e integração com o Tiny." },
+    Essencial: { preco: "R$ 99/mês", por: "Os pedidos do Tiny chegam sozinhos e você sabe quem está com cada um, com o código de barras em todas as etapas." },
+    Pro: { preco: "R$ 197/mês", por: "Painel do gestor, alertas de atrasados e parados, revisão de qualidade, controle de peso e a conferência com o Tiny." },
     Enterprise: { preco: "R$ 299/mês", por: "Tudo do Pro com a logo, as cores e o nome da sua empresa, análise de vendas completa e atendimento prioritário." }
   };
   var r = {}, passo = 0, raiz = null, ultimoFoco = null;

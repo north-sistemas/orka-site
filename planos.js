@@ -45,7 +45,7 @@
       ["Aviso no WhatsApp para o cliente", "Um clique abre a conversa com a mensagem pronta", true, true, true, true],
       ["Aviso automático no WhatsApp", "Enviado pela API oficial, sem ninguém clicar", false, false, false, true, "breve"],
       ["Importação por planilha", "", true, true, true, true],
-      ["Integração com Tiny (Olist)", "Pedidos, clientes e produtos chegam sozinhos. A ORKA só lê o Tiny", false, true, true, true],
+      ["Integração com Tiny (Olist)", "Pedidos, clientes e produtos chegam sozinhos. A ORKA só lê o Tiny", true, true, true, true],
       ["Conferência com o Tiny", "Mostra o que não chegou, o que foi cancelado e o valor diferente", false, true, true, true],
       ["Lojas virtuais e Mercado Livre", "Nuvemshop, Shopify, WooCommerce, Tray, Irroba e Mercado Livre", false, true, true, true, "breve"],
       ["Integração com Bling", "", false, true, true, true, "breve"],
