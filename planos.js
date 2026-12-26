@@ -35,7 +35,9 @@
       ["Recados da equipe", "Conversa com uma pessoa ou com um grupo, dentro da ORKA", true, true, true, true],
       ["Análise de vendas", "Ranking de produtos com curva ABC e de vendedores, comparado com o período anterior", false, true, true, true],
       ["Análise completa", "Mês a mês contra o ano anterior, temporadas e vendas por canal", false, false, true, true],
-      ["Previsão de vendas e de produção", "Em faixa, com a taxa de acerto na tela e se a bancada dá conta", false, false, false, true],
+      ["Relatório de perda de metal", "Quanto ouro e prata caíram entre as pesagens, em qual etapa e com quem, e o balanço da oficina", false, false, true, true],
+      ["Previsão de produção", "Peças e pedidos dos próximos meses, se a bancada dá conta e quanto metal separar", false, false, true, true],
+      ["Previsão de vendas", "Quanto deve vender, em faixa, com a taxa de acerto na tela", false, false, false, true],
       ["Relatórios montados para a sua operação", "", false, false, false, true, "breve"],
       ["Visão de todas as unidades juntas", "Compare as fábricas no mesmo painel", false, false, false, true, "breve"]
     ]],
