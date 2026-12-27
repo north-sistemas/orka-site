@@ -41,6 +41,16 @@
       ["Relatórios montados para a sua operação", "", false, false, false, true, "breve"],
       ["Visão de todas as unidades juntas", "Compare as fábricas no mesmo painel", false, false, false, true, "breve"]
     ]],
+    ["Metal, ourives e mostruário", [
+      ["Cotação do ouro e da prata todo dia", "Cada liga com o teor e o seu preço do grama, a margem que sobra e aviso quando o grama sobe", false, false, false, true],
+      ["Custo do metal de cada pedido", "Peso final mais a perda do caminho, pela cotação do dia", false, false, false, true],
+      ["Compra de metal planejada", "Até quando pedir e quanto, pelo saldo, pelo consumo e pelo prazo do fornecedor", false, false, false, true],
+      ["Fechamento dos ourives", "Por peça ou por grama, com a perda acima da tolerância descontada", false, false, false, true],
+      ["Ourives terceirizados", "Peso que saiu, peso que voltou, prazo e quanto pagar", false, false, false, true],
+      ["Mostruário e consignado", "Maletas com os representantes, vendas, devoluções e acerto com comissão", false, false, false, true],
+      ["Certificado da peça com QR code", "O cliente vê a sua marca, o metal, o teor, o peso e o caminho da peça", false, false, false, true],
+      ["Orki analista", "Pergunte sobre a fábrica em português e receba o resumo da semana", false, false, false, true]
+    ]],
     ["Pedidos", [
       ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
       ["Cadastro de clientes", "CPF ou CNPJ, contato, endereço e histórico de pedidos", true, true, true, true],

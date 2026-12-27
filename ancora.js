@@ -12,13 +12,13 @@
     essencial: ["Pedidos do Tiny chegando sozinhos", "Pedidos e etapas da produção", "Código de barras em todas as etapas", "App da bancada no celular", "Distribuição de tarefas", "Cadastro de clientes e aviso no WhatsApp", "Recados da equipe"],
     pro: ["Tudo do Essencial", "*Painel do gestor completo", "*Modo TV para a fábrica", "*Alertas de pedidos atrasados e parados", "*Controle de peso, material e estoque", "*Revisão de qualidade", "*Conferência com o Tiny", "*Análise de vendas e metas"],
     enterprise: ["Tudo do Pro", "*Logo e cores da sua empresa", "*Nome do sistema definido por você", "*Análise completa: mês a mês, temporadas e canais", "*Relatório de perda de metal", "*Previsão de produção", "*API e webhooks", "*Reunião de resultados a cada 3 meses", "*Acesso antecipado aos recursos novos"],
-    exclusive: ["Tudo do Enterprise", "*Previsão de vendas", "*Telas feitas sob medida", "*Gerente de conta só seu", "*Reunião de resultados todo mês", "*Implantação presencial inclusa"]
+    exclusive: ["Tudo do Enterprise", "*Cotação e margem do metal", "*Fechamento dos ourives e terceirizados", "*Mostruário e consignado", "*Certificado da peça com QR code", "*Orki analista", "*Previsão de vendas", "*Telas feitas sob medida", "*Gerente de conta só seu", "*Reunião de resultados todo mês", "*Implantação presencial inclusa"]
   };
   var FRASES = {
     essencial: "<b>Para organizar a produção.</b> Cada pedido com etapa, prazo e quem está com ele.",
     pro: "<b>Controle de toda a operação.</b> O gestor vê tudo no painel e no celular.",
     enterprise: "<b>Tudo, com a marca da sua empresa.</b> O sistema com a sua logo e as suas cores.",
-    exclusive: "<b>A ORKA feita sob medida.</b> Telas e relatórios pensados para a sua fábrica."
+    exclusive: "<b>O dinheiro da oficina sob controle.</b> Margem do grama pela cotação, ourives, mostruário, certificado da peça e o Orki analista."
   };
   var LINHAS = ["Pessoas usando", "Unidades (fábricas)", "Suporte", "Tempo de resposta", "Implantação"];
 
