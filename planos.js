@@ -14,6 +14,8 @@
       ["Pedidos e etapas da produção", "Cada pedido com etapa, prazo e quem está com ele", true, true, true, true],
       ["Código de barras em todas as etapas", "Bipou, a etapa muda na hora", true, true, true, true],
       ["App da bancada no celular", "", true, true, true, true],
+      ["App da ORKA na loja do iPhone e do Android", "Instala pela App Store e pela Google Play, com aviso no celular", true, true, true, true, "breve"],
+      ["Widget com o progresso do dia", "Na tela do celular: quantos pedidos saíram e quantos faltam", false, true, true, true, "breve"],
       ["Distribuição de tarefas", "", true, true, true, true],
       ["Revisão de qualidade", "", false, true, true, true],
       ["Controle de peso e material", "", false, true, true, true],
@@ -49,7 +51,7 @@
       ["Ourives terceirizados", "Peso que saiu, peso que voltou, prazo e quanto pagar", false, false, false, true],
       ["Mostruário e consignado", "Maletas com os representantes, vendas, devoluções e acerto com comissão", false, false, false, true],
       ["Certificado da peça com QR code", "O cliente vê a sua marca, o metal, o teor, o peso e o caminho da peça", false, false, false, true],
-      ["Orki analista", "Pergunte sobre a fábrica em português e receba o resumo da semana", false, false, false, true]
+      ["Orki analista", "Respostas prontas sobre a fábrica, com recomendação, e o resumo da semana", false, false, false, true]
     ]],
     ["Pedidos", [
       ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
@@ -60,7 +62,9 @@
       ["Integração com Tiny (Olist)", "Pedidos, clientes e produtos chegam sozinhos. A ORKA só lê o Tiny", true, true, true, true],
       ["Conferência com o Tiny", "Mostra o que não chegou, o que foi cancelado e o valor diferente", false, true, true, true],
       ["Lojas virtuais e Mercado Livre", "Nuvemshop, Shopify, WooCommerce, Tray, Irroba e Mercado Livre", false, true, true, true, "breve"],
-      ["Integração com Bling", "", false, true, true, true, "breve"],
+      ["Integração com Bling", "Os pedidos do Bling chegam sozinhos, igual ao Tiny", false, true, true, true, "breve"],
+      ["Shopee, Amazon, Magalu e TikTok Shop direto", "Assim que cada um aprovar a ORKA como parceira. Até lá, entram pelo Tiny", false, true, true, true, "breve"],
+      ["Frete e etiquetas pelo Melhor Envio", "Cota o frete e imprime a etiqueta do pedido pronto", false, true, true, true, "breve"],
       ["API e webhooks", "Para ligar a ORKA a outros sistemas da sua empresa", false, false, true, true],
       ["Ficha técnica com baixa do material", "O material de cada peça sai do estoque sozinho", false, true, true, true],
       ["Cadastro pelo CEP e pelo CNPJ", "Endereço e dados da Receita preenchidos sozinhos", true, true, true, true],
@@ -79,6 +83,8 @@
       ["Unidades (fábricas)", "Mais de uma unidade chega em breve", "1", "1", "Até 5", "Quantas precisar", "breve"],
       ["Permissões por pessoa", "Cada um vê só as telas dele", true, true, true, true],
       ["Login com app autenticador", "", true, true, true, true],
+      ["Entrar com a conta do Google", "", true, true, true, true, "breve"],
+      ["Várias empresas na mesma conta", "Troca de empresa sem sair, para quem cuida de mais de um negócio", false, false, true, true, "breve"],
       ["Várias contas no mesmo navegador", "Uma por aba, cada uma com o seu tema", true, true, true, true],
       ["Histórico de quem fez o quê", "", "30 dias", "1 ano", "Completo", "Completo"]
     ]],
