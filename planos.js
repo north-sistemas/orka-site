@@ -13,6 +13,7 @@
     ["Produção", [
       ["Pedidos e etapas da produção", "Cada pedido com etapa, prazo e quem está com ele", true, true, true, true],
       ["Código de barras em todas as etapas", "Bipou, a etapa muda na hora", true, true, true, true],
+      ["Acompanhamento do pedido para o cliente", "Um link só do pedido: o cliente vê a peça na impressão, na fundição, no acabamento e pronta, e a cada bipe a equipe manda o aviso no WhatsApp com um toque", false, "Etapa atual", "Linha do tempo e frases suas", "Linha do tempo e frases suas"],
       ["App da bancada no celular", "", true, true, true, true],
       ["App da ORKA na loja do iPhone e do Android", "Instala pela App Store e pela Google Play, com aviso no celular", true, true, true, true, "breve"],
       ["Widget com o progresso do dia", "Na tela do celular: quantos pedidos saíram e quantos faltam", false, true, true, true, "breve"],
@@ -28,7 +29,7 @@
       ["Resumo do dia às 18h no celular", "", false, true, true, true],
       ["Modo TV para a fábrica", "", false, true, true, true],
       ["Tela dividida", "Duas telas lado a lado", false, true, true, true],
-      ["Painel do dia arrastável", "Monte o seu painel arrastando os cards; os gráficos mostram 7, 14 ou 30 dias", false, true, true, true],
+      ["Início do seu jeito", "Escolha os cards: meta do mês, destaque do mês, pedidos por etapa, o que vence hoje, e arraste na ordem que quiser", false, true, true, true],
       ["Ocorrências de cada pedido", "Quem mexeu e tudo que aconteceu, em ordem, com filtro por pessoa", true, true, true, true],
       ["Prioridade e ações em vários pedidos", "Estrela de prioridade, menu de opções em cada pedido e barra para agir em vários de uma vez", true, true, true, true],
       ["Metas e desempenho das vendedoras", "", false, true, true, true],
