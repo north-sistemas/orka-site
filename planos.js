@@ -18,6 +18,7 @@
       ["App da ORKA na loja do iPhone e do Android", "Instala pela App Store e pela Google Play, com aviso no celular", true, true, true, true, "breve"],
       ["Widget com o progresso do dia", "Na tela do celular: quantos pedidos saíram e quantos faltam", false, true, true, true, "breve"],
       ["Distribuição de tarefas", "", true, true, true, true],
+      ["Avisar problema na bancada", "Falta material, ferramenta com problema ou dúvida na peça: a gestão recebe na hora", true, true, true, true],
       ["Revisão de qualidade", "", false, true, true, true],
       ["Controle de peso e material", "", false, true, true, true],
       ["Estoque de material", "Contagem, aviso quando acabar e lista de compras por e-mail", false, true, true, true],
@@ -52,7 +53,8 @@
       ["Ourives terceirizados", "Peso que saiu, peso que voltou, prazo e quanto pagar", false, false, false, true],
       ["Mostruário e consignado", "Maletas com os representantes, vendas, devoluções e acerto com comissão", false, false, false, true],
       ["Certificado da peça com QR code", "O cliente vê a sua marca, o metal, o teor, o peso e o caminho da peça", false, false, false, true],
-      ["Orki analista", "Respostas prontas sobre a fábrica, com recomendação, e o resumo da semana", false, false, false, true]
+      ["Orki analista", "Respostas prontas sobre a fábrica, com recomendação, e o resumo da semana", false, false, false, true],
+      ["Fábrica 3D", "A bancada como uma fabriquinha com a placa da sua empresa: um boneco por pessoa, quem está trabalhando, quem avisou um problema e cada peça que fica pronta", false, false, false, true]
     ]],
     ["Pedidos", [
       ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
