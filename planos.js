@@ -80,7 +80,7 @@
       ["Entrada com a sua marca", "Ao entrar no dia, a logo da ORKA se abre na marca da sua empresa", false, false, true, true]
     ]],
     ["Equipe e segurança", [
-      ["Pessoas usando", "", "Até 5", "Até 15", "Até 40", "Ilimitado"],
+      ["Pessoas usando", "Precisa de mais? Pessoa extra por R$ 19 no Essencial e no Pro (até 5) e R$ 15 no Enterprise (até 20)", "Até 5", "Até 15", "Até 40", "Ilimitado"],
       ["Unidades (fábricas)", "Mais de uma unidade chega em breve", "1", "1", "Até 5", "Quantas precisar", "breve"],
       ["Permissões por pessoa", "Cada um vê só as telas dele", true, true, true, true],
       ["Login com app autenticador", "", true, true, true, true],
