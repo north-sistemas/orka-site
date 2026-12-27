@@ -19,6 +19,8 @@
       ["Widget com o progresso do dia", "Na tela do celular: quantos pedidos saíram e quantos faltam", false, true, true, true, "breve"],
       ["Distribuição de tarefas", "", true, true, true, true],
       ["Avisar problema na bancada", "Falta material, ferramenta com problema ou dúvida na peça: a gestão recebe na hora", true, true, true, true],
+      ["Destaques da equipe", "Os prêmios do mês da bancada: mais peças, mais caprichoso, mão mais rápida e uns de brincadeira", true, true, true, true],
+      ["Código de barras na ficha", "Toda ficha sai com o código do pedido, pronta para o leitor", true, true, true, true],
       ["Revisão de qualidade", "", false, true, true, true],
       ["Controle de peso e material", "", false, true, true, true],
       ["Estoque de material", "Contagem, aviso quando acabar e lista de compras por e-mail", false, true, true, true],
@@ -52,9 +54,9 @@
       ["Fechamento dos ourives", "Por peça ou por grama, com a perda acima da tolerância descontada", false, false, false, true],
       ["Ourives terceirizados", "Peso que saiu, peso que voltou, prazo e quanto pagar", false, false, false, true],
       ["Mostruário e consignado", "Maletas com os representantes, vendas, devoluções e acerto com comissão", false, false, false, true],
-      ["Certificado da peça com QR code", "O cliente vê a sua marca, o metal, o teor, o peso e o caminho da peça", false, false, false, true],
+      ["Certificado da peça com QR code", "Emitido sozinho quando a peça fica pronta, com cartão e folha da embalagem: o cliente vê a sua marca, o metal, o teor, o peso e o caminho da peça", false, false, false, true],
       ["Orki analista", "Respostas prontas sobre a fábrica, com recomendação, e o resumo da semana", false, false, false, true],
-      ["Fábrica 3D", "A bancada como uma fabriquinha com a placa da sua empresa: um boneco por pessoa, quem está trabalhando, quem avisou um problema e cada peça que fica pronta", false, false, false, true]
+      ["Fábrica 3D", "A bancada como uma fabriquinha com a placa da sua empresa: um boneco por pessoa, as fichas em cada mesa, quem avisou um problema e cada peça que fica pronta. Você decora com plantas, LED e quadros", false, false, false, true]
     ]],
     ["Pedidos", [
       ["Cadastro de pedidos na ORKA", "Sem precisar de outro sistema", true, true, true, true],
