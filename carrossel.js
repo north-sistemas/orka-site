@@ -13,15 +13,13 @@
     { id: 'onix', nome: 'Ônix', d: 'Escuro com a sua cor', f: '#0f1514', c: '#1a2221', t: '#eef3f2' },
     { id: 'agua-marinha', nome: 'Água-marinha', d: 'Escuro com fundo oceano', f: '#0e1a1d', c: '#16252a', t: '#eef3f2' },
     { id: 'hematita', nome: 'Hematita', d: 'Escuro neutro', f: '#121212', c: '#1c1c1e', t: '#f2f2f2' },
-    { id: 'cristal', nome: 'Cristal', d: 'Vidro líquido', f: 'linear-gradient(135deg,#1c2224,#2b2f3a 55%,#3a2f35)', c: 'rgba(255,255,255,.12)', t: '#ffffff', vidro: true },
-    { id: 'espectro', nome: 'Espectro', d: 'Painel do dia colorido', f: '#f3f6f6', c: '#ffffff', t: '#0b1b1e', espectro: true }
+    { id: 'cristal', nome: 'Cristal', d: 'Vidro líquido', f: 'linear-gradient(135deg,#1c2224,#2b2f3a 55%,#3a2f35)', c: 'rgba(255,255,255,.12)', t: '#ffffff', vidro: true }
   ];
   const PEDRAS = [['ORKA', '#34D3B1'], ['Turmalina', '#2EC4B6'], ['Esmeralda', '#2FBF71'], ['Rosé', '#E3A08F'], ['Coral', '#FF7B57'], ['Rubelita', '#F36BFF'], ['Ametista', '#A238FF'], ['Safira', '#8EAFFF'], ['Rhubya', '#D7193F'], ['Opala', '#DD2A7B']];
-  const ESPECTRO = ['#34d3b1', '#8eafff', '#f5a524', '#f36bff', '#2fbf71', '#ff7a45'];
 
   // mini tela: menu do lado, título, quatro cartões do painel e uma lista
   const tela = m => {
-    const cartao = (k, larg) => `<i class="cm-card" style="background:${m.espectro ? ESPECTRO[k] : m.c};${m.espectro ? 'opacity:.9' : ''}"><b style="background:${m.espectro ? '#fff' : m.t};width:${larg}%"></b><s style="background:${m.espectro ? '#fff' : 'var(--cm-ac)'}"></s></i>`;
+    const cartao = (k, larg) => `<i class="cm-card" style="background:${m.c}"><b style="background:${m.t};width:${larg}%"></b><s style="background:var(--cm-ac)"></s></i>`;
     return `<span class="cm-tela${m.vidro ? ' vidro' : ''}" style="background:${m.f};--cm-t:${m.t};--cm-c:${m.c}">
       <span class="cm-lado" style="background:${m.c}"><i style="background:var(--cm-ac)"></i><i></i><i></i><i></i></span>
       <span class="cm-corpo"><b class="cm-tit" style="background:${m.t}"></b>

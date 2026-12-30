@@ -81,7 +81,7 @@
       ["Nome do sistema definido por você", "A marca ORKA sai das telas, fica só um selo discreto", false, false, true, true],
       ["Ficha de impressão com a sua logo", "", false, false, true, true],
       ["Endereço próprio", "sistema.suaempresa.com.br, configurado no seu domínio", false, false, true, true, "breve"],
-      ["Temas e cores de pedras para cada pessoa", "Inclui menu embaixo (vidro líquido no Mac) e o painel Espectro", true, true, true, true],
+      ["Temas e cores de pedras para cada pessoa", "Inclui menu embaixo (vidro líquido no Mac)", true, true, true, true],
       ["Entrada com a sua marca", "Ao entrar no dia, a logo da ORKA se abre na marca da sua empresa", false, false, true, true]
     ]],
     ["Equipe e segurança", [
