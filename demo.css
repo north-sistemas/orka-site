@@ -101,7 +101,7 @@
 .d-frase { display: flex; gap: 10px; margin: 10px 0 0; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--d-linha); background: color-mix(in srgb, var(--d-bg) 40%, transparent); max-width: 440px; }
 .d-frase > span { font: 800 26px/1 Sora, serif; color: var(--d-ac); }
 .d-frase i { display: block; font-size: 13px; color: var(--d-txt); }
-.d-frase small { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--d-txt-3); }
+.d-frase small { display: block; margin-top: 4px; font-size: 10.5px;  color: var(--d-txt-3); }
 .d-frase small::before { content: ""; display: inline-block; width: 14px; height: 2px; background: var(--d-ac); vertical-align: middle; margin-right: 6px; }
 .d-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 58%; }
 .d-acoes .d-bipar { flex: 0 1 230px; }
@@ -189,7 +189,7 @@ button.d-linha:hover { background: var(--d-card-2); }
 .d-cli { color: var(--d-txt); }
 .d-linha.atras { box-shadow: inset 3px 0 0 var(--d-alerta); }
 .d-linha.atras .d-prev { color: var(--d-alerta); font-weight: 600; }
-.d-cab { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--d-txt-3); background: var(--d-card-2); }
+.d-cab { font-size: 11px; font-weight: 600;  color: var(--d-txt-3); background: var(--d-card-2); }
 .d-cab b { color: var(--d-txt-3); }
 .d-chip { justify-self: start; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); white-space: nowrap; }
 .d-vazio { padding: 28px; text-align: center; color: var(--d-txt-3); }
@@ -243,7 +243,7 @@ button.d-linha:hover { background: var(--d-card-2); }
 .d-ficha-grade > div { padding: 10px 12px; border-radius: 12px; background: var(--d-card-2); border: 1px solid var(--d-linha); min-width: 0; }
 .d-ficha-grade .largo { grid-column: 1 / -1; }
 .d-ficha-grade small, .d-ficha-sub, .d-gav-tit { display: block; font-size: 11.5px; color: var(--d-txt-3); margin-bottom: 3px; }
-.d-ficha-sub { margin: 14px 0 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; }
+.d-ficha-sub { margin: 14px 0 6px; font-weight: 600;  font-size: 10.5px; }
 .d-caminho { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--d-linha); display: grid; gap: 10px; }
 .d-caminho li { position: relative; display: grid; grid-template-columns: 82px 1fr; column-gap: 10px; font-size: 13px; }
 .d-caminho li::before { content: ""; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--d-ac); }

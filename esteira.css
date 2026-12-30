@@ -49,9 +49,7 @@
   margin-bottom: 14px;
 }
 .est-rotulo {
-  font: 600 10.5px/1 "Inter", sans-serif;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 10.5px/1 "Inter", sans-serif; 
   color: #82939b;
 }
 

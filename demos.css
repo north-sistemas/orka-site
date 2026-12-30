@@ -89,7 +89,7 @@
 
 /* ----- bancada ----- */
 .dx-bancada { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 0 56px; background: radial-gradient(70% 90% at 80% 50%, rgba(52, 211, 177, 0.1), transparent 65%); }
-.dx-etiqueta { margin: 0 0 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dx-ac); }
+.dx-etiqueta { margin: 0 0 10px; font-size: 11.5px; font-weight: 700;  color: var(--dx-ac); }
 .dx-texto h3 { margin: 0; font: 700 clamp(22px, 2.6vw, 30px)/1.2 "Sora", sans-serif; letter-spacing: -0.01em; max-width: 420px; }
 .dx-texto > p { margin: 14px 0 0; color: var(--dx-txt-2); font-size: 15px; max-width: 420px; }
 .dx-dicas { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 8px; }
