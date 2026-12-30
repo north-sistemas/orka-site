@@ -39,6 +39,7 @@
       ["Relatórios em PDF e planilha", "", "Básicos", true, true, true],
       ["Relatório por data prevista", "Os pedidos de cada dia de prazo, com a etapa em que estão", true, true, true, true],
       ["Recados da equipe", "Conversa com uma pessoa ou com um grupo, dentro da ORKA", true, true, true, true],
+      ["Pastas e arquivos da empresa", "PDF, imagem e planilha guardados na ORKA, com pastas e permissão por pessoa", "1 GB", "2 GB", "3 GB", "5 GB", "breve"],
       ["Análise de vendas", "Ranking de produtos com curva ABC e de vendedores, comparado com o período anterior", false, true, true, true],
       ["Análise completa", "Mês a mês contra o ano anterior, temporadas e vendas por canal", false, false, true, true],
       ["Relatório de perda de metal", "Quanto ouro e prata caíram entre as pesagens, em qual etapa e com quem, e o balanço da oficina", false, false, true, true],
